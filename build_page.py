@@ -298,6 +298,7 @@ PAGE_TEMPLATE = """<!doctype html>
   --code-bg:#1e212a;
 }}
 * {{ box-sizing:border-box; }}
+html {{ font-size:18px; }}
 body {{ margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); line-height:1.55; }}
 .wrap {{ max-width:980px; margin:0 auto; padding:3rem 1.5rem 6rem; }}
 h1 {{ font-size:2.1rem; margin:0 0 .4rem; letter-spacing:-.02em; text-wrap:balance; }}
