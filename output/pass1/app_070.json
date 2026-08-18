@@ -1,0 +1,39 @@
+{
+  "app_id": 70,
+  "requested_app_name": "Sentry",
+  "source_category": "Developer, Infra and Data platforms",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Sentry",
+    "canonical_url": "https://docs.sentry.io/api/",
+    "category": "devtools",
+    "one_liner": "Manage organizations, teams, projects, and error data programmatically via REST API.",
+    "auth_methods": [
+      "api_key"
+    ],
+    "self_serve": "freemium",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "yes",
+    "composio_toolkit_exists": "yes",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "moderate",
+    "evidence_url": "https://docs.sentry.io/api/",
+    "confidence": 0.95,
+    "notes": "Auth is via Bearer tokens (Personal or Internal Integration tokens), mapped to 'api_key'. Self-serve is freemium as Sentry has a free tier for development/small projects but core usage is paid. API surface is broad covering organizations, teams, projects, events, releases, etc. Composio lists a Sentry toolkit. Official community MCP servers exist (e.g., github.com/sentry-io/sentry-mcp or similar community implementations). Rate limits are generally per-organization and not extremely restrictive for management APIs, but documented as subject to change or dependent on plan; classified as moderate as specific free-tier numbers are not explicitly high (1000+/day) in the general API docs, though typically generous for metadata, stricter for ingestion."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Sentry API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://docs.sentry.io/api/",
+    "https://docs.sentry.io/api/requests/"
+  ],
+  "llm_model": "qwen/qwen3.6-27b",
+  "llm_prompt_tokens": 2881,
+  "llm_completion_tokens": 341,
+  "llm_reasoning_tokens": 0,
+  "generated_at": "2026-08-18T06:51:44.689219+00:00"
+}

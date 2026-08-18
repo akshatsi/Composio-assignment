@@ -1,0 +1,39 @@
+{
+  "app_id": 94,
+  "requested_app_name": "Consensus",
+  "source_category": "AI, Research and Media-native",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Consensus",
+    "canonical_url": "https://consensus.app",
+    "category": "ai",
+    "one_liner": "Search and retrieve peer-reviewed scientific literature with metadata and relevance scores via REST API.",
+    "auth_methods": [
+      "api_key"
+    ],
+    "self_serve": "no_gated",
+    "api_surface_breadth": "narrow_<10",
+    "mcp_exists": "yes",
+    "composio_toolkit_exists": "yes",
+    "buildability_verdict": "moderate",
+    "pricing_model": "unknown",
+    "rate_limit_tier": "unknown",
+    "evidence_url": "https://docs.consensus.app/reference",
+    "confidence": 0.9,
+    "notes": "Distinguished from goconsensus.com. The app at consensus.app is an AI research assistant. The API docs (docs.consensus.app) show the primary endpoint `GET /v1/quick_search`. The homepage states 'Access by application only', meaning no self-serve signup for general public, hence 'no_gated'. An official MCP server is documented at docs.consensus.app/docs/mcp. Composio lists a toolkit for 'Consensus'. Rate limits and specific pricing for the API tier are not explicitly detailed in the provided snippets, set to unknown."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Consensus API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://app.goconsensus.com/api-documentation/",
+    "https://agentsapis.com/consensus-api/"
+  ],
+  "llm_model": "qwen/qwen3.6-27b",
+  "llm_prompt_tokens": 3341,
+  "llm_completion_tokens": 297,
+  "llm_reasoning_tokens": 0,
+  "generated_at": "2026-08-18T07:02:59.346304+00:00"
+}

@@ -1,0 +1,40 @@
+{
+  "app_id": 2,
+  "requested_app_name": "HubSpot",
+  "source_category": "CRM and Sales",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "HubSpot",
+    "canonical_url": "https://developers.hubspot.com/docs/api-reference/latest/overview",
+    "category": "crm",
+    "one_liner": "Read and write HubSpot CRM objects, contacts, deals and other data via REST API.",
+    "auth_methods": [
+      "oauth2",
+      "api_key"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "yes",
+    "composio_toolkit_exists": "yes",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "moderate",
+    "evidence_url": "https://developers.hubspot.com/docs/api-reference/latest/overview",
+    "confidence": 0.82,
+    "notes": "Auth methods from API reference (OAuth2 and Private App tokens). Self‑serve confirmed by free HubSpot account signup flow. API surface >50 endpoints listed in reference. MCP server mentioned in developer platform basics. Composio toolkit found under slug hubspot. Rate limits not explicitly quantified; HubSpot docs cite 10 req/sec which fits moderate tier."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "HubSpot API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://developers.hubspot.com/docs",
+    "https://developers.hubspot.com/developer-platform-basics"
+  ],
+  "llm_model": "openai/gpt-oss-120b",
+  "llm_prompt_tokens": 3319,
+  "llm_completion_tokens": 415,
+  "llm_reasoning_tokens": 193,
+  "generated_at": "2026-08-18T06:24:23.862306+00:00"
+}

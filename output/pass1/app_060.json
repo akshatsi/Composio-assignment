@@ -1,0 +1,39 @@
+{
+  "app_id": 60,
+  "requested_app_name": "Clay",
+  "source_category": "Data, SEO and Scraping",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Clay",
+    "canonical_url": "https://developers.clay.com/",
+    "category": "crm",
+    "one_liner": "Enrich GTM data, search companies/people, and run automated workflows via REST API and agent plugins.",
+    "auth_methods": [
+      "api_key"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "narrow_<10",
+    "mcp_exists": "unknown",
+    "composio_toolkit_exists": "no",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "unknown",
+    "evidence_url": "https://developers.clay.com/public-api/authentication",
+    "confidence": 0.9,
+    "notes": "Documentation confirms API key auth via 'clay-api-key' header. Self-serve signup is possible via Settings > Account. API surface is narrow (Searches, Routines, Tables). 'Tables' are Enterprise-only, indicating a freemium or tiered pricing model. No explicit rate limits found in the provided docs. Composio toolkit search returned no results. No specific MCP server evidence found, though an 'agent plugin' exists for Claude Code/Cursor."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Clay API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://developers.clay.com/",
+    "https://developers.clay.com/quickstart"
+  ],
+  "llm_model": "qwen/qwen3.6-27b",
+  "llm_prompt_tokens": 2988,
+  "llm_completion_tokens": 291,
+  "llm_reasoning_tokens": 0,
+  "generated_at": "2026-08-18T06:47:27.329615+00:00"
+}

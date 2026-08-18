@@ -1,0 +1,39 @@
+{
+  "app_id": 84,
+  "requested_app_name": "Paygent Connect",
+  "source_category": "Finance and Fintech",
+  "pass_number": 2,
+  "status": "ok",
+  "record": {
+    "app_name": "Paygent",
+    "canonical_url": "https://docs.paygent.to/",
+    "category": "ai",
+    "one_liner": "Track and enforce per-user LLM spending limits via a REST API and SDK.",
+    "auth_methods": [
+      "api_key"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "medium_10-50",
+    "mcp_exists": "no",
+    "composio_toolkit_exists": "no",
+    "buildability_verdict": "easy",
+    "pricing_model": "unknown",
+    "rate_limit_tier": "unknown",
+    "evidence_url": "https://docs.paygent.to/reference/api-reference/",
+    "confidence": 0.85,
+    "notes": "Verified self-serve creation via POST /products without auth; bearer-token auth for other endpoints; no MCP or Composio listings found; pricing and rate limits not publicly documented."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Paygent Connect API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://docs.paygent.to/reference/api-reference/",
+    "https://docs.paygent.to/"
+  ],
+  "llm_model": "openai/gpt-oss-20b",
+  "llm_prompt_tokens": 3687,
+  "llm_completion_tokens": 844,
+  "llm_reasoning_tokens": 674,
+  "generated_at": "2026-08-18T09:33:21.510211+00:00"
+}

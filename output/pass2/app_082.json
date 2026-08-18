@@ -1,0 +1,39 @@
+{
+  "app_id": 82,
+  "requested_app_name": "Plaid",
+  "source_category": "Finance and Fintech",
+  "pass_number": 2,
+  "status": "ok",
+  "record": {
+    "app_name": "Plaid",
+    "canonical_url": "https://plaid.com/docs/",
+    "category": "finance",
+    "one_liner": "Retrieve banking, transaction, identity, and payment data via REST API with client_id/secret auth.",
+    "auth_methods": [
+      "api_key"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "no",
+    "composio_toolkit_exists": "no",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "unknown",
+    "evidence_url": "https://plaid.com/docs/api/",
+    "confidence": 0.85,
+    "notes": "Sandbox credentials are self-serve; production access may require review but automated via dashboard. No MCP server found. Rate limits not publicly documented."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Plaid API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://plaid.com/docs/",
+    "https://plaid.com/docs/api/"
+  ],
+  "llm_model": "openai/gpt-oss-20b",
+  "llm_prompt_tokens": 3486,
+  "llm_completion_tokens": 1597,
+  "llm_reasoning_tokens": 1431,
+  "generated_at": "2026-08-18T09:32:42.573435+00:00"
+}

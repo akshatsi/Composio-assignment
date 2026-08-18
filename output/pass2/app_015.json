@@ -1,0 +1,39 @@
+{
+  "app_id": 15,
+  "requested_app_name": "Pylon",
+  "source_category": "Support and Helpdesk",
+  "pass_number": 2,
+  "status": "ok",
+  "record": {
+    "app_name": "Pylon",
+    "canonical_url": "https://usepylon.com",
+    "category": "crm",
+    "one_liner": "Access Pylon CRM data via REST API using bearer token authentication.",
+    "auth_methods": [
+      "api_key"
+    ],
+    "self_serve": "unknown",
+    "api_surface_breadth": "unknown",
+    "mcp_exists": "no",
+    "composio_toolkit_exists": "no",
+    "buildability_verdict": "moderate",
+    "pricing_model": "unknown",
+    "rate_limit_tier": "unknown",
+    "evidence_url": "https://app.getpylon.com/docs/api",
+    "confidence": 0.55,
+    "notes": "API documentation shows bearer token usage and token generation in user settings, but no clear evidence of a self-serve developer signup flow, free tier, or public rate limits. MCP server and Composio toolkit for Pylon not found."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Pylon API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://app.getpylon.com/docs/api",
+    "https://docs.usepylon.com/pylon-docs/developer/api/authentication"
+  ],
+  "llm_model": "openai/gpt-oss-20b",
+  "llm_prompt_tokens": 3406,
+  "llm_completion_tokens": 1406,
+  "llm_reasoning_tokens": 1233,
+  "generated_at": "2026-08-18T09:21:18.723767+00:00"
+}

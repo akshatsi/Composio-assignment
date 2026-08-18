@@ -1,0 +1,39 @@
+{
+  "app_id": 48,
+  "requested_app_name": "Gumroad",
+  "source_category": "Ecommerce",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Gumroad",
+    "canonical_url": "https://app.gumroad.com/api",
+    "category": "ecommerce",
+    "one_liner": "Manage digital products, sales, customers, and license keys via a REST API with OAuth 2.0 authentication.",
+    "auth_methods": [
+      "oauth2"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "medium_10-50",
+    "mcp_exists": "no",
+    "composio_toolkit_exists": "yes",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "unknown",
+    "evidence_url": "https://app.gumroad.com/api/docs",
+    "confidence": 0.9,
+    "notes": "Auth is confirmed OAuth 2.0 per docs. API surface covers products, sales, customers, variants, offer codes, license keys, and webhooks (~15-20 endpoints). Composio toolkit confirmed by slug 'gumroad'. No official MCP server found. Rate limits not explicitly defined in retrieved snippets (returns JSON errors but specific thresholds like req/min are unknown). Self-serve is enabled by registering an app in account settings."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Gumroad API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://apis.io/providers/gumroad/",
+    "https://rollout.com/integration-guides/gumroad/api-essentials"
+  ],
+  "llm_model": "qwen/qwen3.6-27b",
+  "llm_prompt_tokens": 3569,
+  "llm_completion_tokens": 289,
+  "llm_reasoning_tokens": 0,
+  "generated_at": "2026-08-18T06:41:59.935117+00:00"
+}

@@ -1,0 +1,39 @@
+{
+  "app_id": 96,
+  "requested_app_name": "Devin",
+  "source_category": "AI, Research and Media-native",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Devin",
+    "canonical_url": "https://devin.ai",
+    "category": "devtools",
+    "one_liner": "Programmatically create and manage coding sessions on an autonomous AI software engineer.",
+    "auth_methods": [
+      "api_key"
+    ],
+    "self_serve": "no_gated",
+    "api_surface_breadth": "medium_10-50",
+    "mcp_exists": "yes",
+    "composio_toolkit_exists": "yes",
+    "buildability_verdict": "moderate",
+    "pricing_model": "paid_only",
+    "rate_limit_tier": "unknown",
+    "evidence_url": "https://docs.devin.ai/api-reference/overview",
+    "confidence": 0.9,
+    "notes": "Authentication uses service user API keys (Bearer token with 'cog_' prefix). Self-serve is 'no_gated' because while developers can sign up for the product to generate keys, Devin itself is currently invite-only or waitlist-based for general access, and the API is tied to paid org/enterprise accounts. MCP server 'devin_mcp' was found in Composio catalog. API breadth is estimated based on endpoints for sessions, knowledge, playbooks, secrets, and enterprise management (analytics, audit logs, user management), falling into the 10-50 range. Rate limits are not explicitly documented in the provided snippets."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Devin API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://docs.devin.ai/api-reference/overview",
+    "https://docs.devin.ai/api-reference/getting-started/enterprise-quickstart"
+  ],
+  "llm_model": "qwen/qwen3.6-27b",
+  "llm_prompt_tokens": 3392,
+  "llm_completion_tokens": 319,
+  "llm_reasoning_tokens": 0,
+  "generated_at": "2026-08-18T07:03:54.415025+00:00"
+}

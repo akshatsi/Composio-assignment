@@ -1,0 +1,40 @@
+{
+  "app_id": 5,
+  "requested_app_name": "Twenty",
+  "source_category": "CRM and Sales",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Twenty",
+    "canonical_url": "https://docs.twenty.com",
+    "category": "crm",
+    "one_liner": "Provides REST and GraphQL APIs for workspace-specific CRM data and metadata management.",
+    "auth_methods": [
+      "api_key",
+      "oauth2"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "unknown",
+    "mcp_exists": "no",
+    "composio_toolkit_exists": "no",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "generous",
+    "evidence_url": "https://docs.twenty.com/developers/extend/api",
+    "confidence": 0.9,
+    "notes": "Auth methods from API key section and OAuth docs. Self‑serve confirmed by ability to create API key after signup. No public MCP server found. No Composio toolkit listed. API endpoint count not enumerated, so unknown. Rate limit 100 req/min => >1000/day, classified as generous."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Twenty API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://docs.twenty.com/developers/extend/api",
+    "https://docs.twenty.com/llms.txt"
+  ],
+  "llm_model": "openai/gpt-oss-120b",
+  "llm_prompt_tokens": 3314,
+  "llm_completion_tokens": 361,
+  "llm_reasoning_tokens": 164,
+  "generated_at": "2026-08-18T06:25:58.206225+00:00"
+}

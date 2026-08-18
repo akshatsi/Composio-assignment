@@ -1,0 +1,40 @@
+{
+  "app_id": 9,
+  "requested_app_name": "Copper",
+  "source_category": "CRM and Sales",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Copper",
+    "canonical_url": "https://developer.copper.com/",
+    "category": "crm",
+    "one_liner": "Access and manage Copper CRM data—contacts, pipelines, activities—via a RESTful JSON API.",
+    "auth_methods": [
+      "api_key",
+      "oauth2"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "unknown",
+    "composio_toolkit_exists": "no",
+    "buildability_verdict": "easy",
+    "pricing_model": "paid_only",
+    "rate_limit_tier": "unknown",
+    "evidence_url": "https://developer.copper.com/",
+    "confidence": 0.73,
+    "notes": "Auth methods confirmed on developer.copper.com (API keys and OAuth2). No public pricing details for API; Copper is a paid SaaS so API likely gated to paying customers—marked paid_only. Rate limits not documented publicly. No MCP server found. Composio search returned no matching toolkit. Endpoint count appears large (many resources) so broad_50+. Self‑serve sign‑up for API keys is available in system settings."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Copper API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://developer.copper.com/",
+    "https://developer.copper.co/api-reference/getting-started"
+  ],
+  "llm_model": "openai/gpt-oss-120b",
+  "llm_prompt_tokens": 2941,
+  "llm_completion_tokens": 358,
+  "llm_reasoning_tokens": 132,
+  "generated_at": "2026-08-18T06:27:30.059295+00:00"
+}

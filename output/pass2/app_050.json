@@ -1,0 +1,39 @@
+{
+  "app_id": 50,
+  "requested_app_name": "fanbasis",
+  "source_category": "Ecommerce",
+  "pass_number": 2,
+  "status": "ok",
+  "record": {
+    "app_name": "Commas",
+    "canonical_url": "https://commasdocs.com/",
+    "category": "finance",
+    "one_liner": "Create payment links, manage subscriptions, and process webhooks through a REST API that uses an API key.",
+    "auth_methods": [
+      "api_key"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "narrow_<10",
+    "mcp_exists": "no",
+    "composio_toolkit_exists": "no",
+    "buildability_verdict": "moderate",
+    "pricing_model": "unknown",
+    "rate_limit_tier": "unknown",
+    "evidence_url": "https://commasdocs.com/",
+    "confidence": 0.6,
+    "notes": "No evidence of a public MCP server. No Composio toolkit found. Pricing model and rate limits not documented in the public docs."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "fanbasis API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://commasdocs.com/",
+    "https://www.fanbasis.com/"
+  ],
+  "llm_model": "openai/gpt-oss-20b",
+  "llm_prompt_tokens": 3542,
+  "llm_completion_tokens": 1494,
+  "llm_reasoning_tokens": 1331,
+  "generated_at": "2026-08-18T09:28:04.575409+00:00"
+}

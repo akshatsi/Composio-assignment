@@ -1,0 +1,39 @@
+{
+  "app_id": 81,
+  "requested_app_name": "Stripe",
+  "source_category": "Finance and Fintech",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Stripe",
+    "canonical_url": "https://docs.stripe.com/api",
+    "category": "finance",
+    "one_liner": "REST API for processing payments, managing subscriptions, issuing payouts, and handling financial workflows.",
+    "auth_methods": [
+      "api_key"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "yes",
+    "composio_toolkit_exists": "yes",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "generous",
+    "evidence_url": "https://docs.stripe.com/api/authentication",
+    "confidence": 0.98,
+    "notes": "Authentication is explicitly API keys via HTTP Basic Auth or header (sk_test_...). Docs confirm broad API surface (>100 endpoints). Stripe charges per transaction (no monthly fee for API access itself), effectively 'freemium' or pay-per-use. MVC server exists (e.g., laplas-lab/mcp-stripe). Composio lists Stripe. Rate limits are dynamic but generally high for production accounts."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Stripe API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://docs.stripe.com/apis",
+    "https://docs.stripe.com/"
+  ],
+  "llm_model": "qwen/qwen3.6-27b",
+  "llm_prompt_tokens": 3344,
+  "llm_completion_tokens": 271,
+  "llm_reasoning_tokens": 0,
+  "generated_at": "2026-08-18T06:57:17.303766+00:00"
+}

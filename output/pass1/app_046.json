@@ -1,0 +1,40 @@
+{
+  "app_id": 46,
+  "requested_app_name": "Squarespace",
+  "source_category": "Ecommerce",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Squarespace",
+    "canonical_url": "https://developers.squarespace.com/commerce-apis/authentication-and-permissions",
+    "category": "ecommerce",
+    "one_liner": "Manage Squarespace commerce data (products, orders, inventory) via REST APIs.",
+    "auth_methods": [
+      "api_key",
+      "oauth2"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "no",
+    "composio_toolkit_exists": "no",
+    "buildability_verdict": "easy",
+    "pricing_model": "paid_only",
+    "rate_limit_tier": "unknown",
+    "evidence_url": "https://developers.squarespace.com/commerce-apis/authentication-and-permissions",
+    "confidence": 0.73,
+    "notes": "Auth methods listed in authentication page. Self‑serve via API key generation in site settings. No public MCP server found. No Composio toolkit listed. Docs enumerate many commerce endpoints suggesting >50. Pricing requires a paid Squarespace plan; no free tier documented. Rate limits not publicly disclosed."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Squarespace API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "http://developers.squarespace.com/",
+    "https://developers.squarespace.com/commerce-apis/authentication-and-permissions"
+  ],
+  "llm_model": "openai/gpt-oss-120b",
+  "llm_prompt_tokens": 3089,
+  "llm_completion_tokens": 413,
+  "llm_reasoning_tokens": 200,
+  "generated_at": "2026-08-18T06:41:20.951145+00:00"
+}

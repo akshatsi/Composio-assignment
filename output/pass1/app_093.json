@@ -1,0 +1,40 @@
+{
+  "app_id": 93,
+  "requested_app_name": "Fathom",
+  "source_category": "AI, Research and Media-native",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Fathom",
+    "canonical_url": "https://developers.fathom.video",
+    "category": "data",
+    "one_liner": "Retrieve meeting transcripts, summaries, and recordings via REST API using API keys or OAuth2.",
+    "auth_methods": [
+      "api_key",
+      "oauth2"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "medium_10-50",
+    "mcp_exists": "unknown",
+    "composio_toolkit_exists": "yes",
+    "buildability_verdict": "easy",
+    "pricing_model": "unknown",
+    "rate_limit_tier": "moderate",
+    "evidence_url": "https://developers.fathom.ai/api-overview",
+    "confidence": 0.95,
+    "notes": "API surface includes recordings, meetings, transcripts, players, and webhook endpoints. Rate limit is 60 req/min globally. Composio toolkit confirmed via search candidate. MCP server existence could not be confirmed via search. Pricing for the API specifically was not explicitly detailed in the fetched docs, though general Fathom plans exist."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Fathom API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://developers.fathom.ai/",
+    "https://developers.fathom.ai/api-overview"
+  ],
+  "llm_model": "qwen/qwen3.6-27b",
+  "llm_prompt_tokens": 2838,
+  "llm_completion_tokens": 258,
+  "llm_reasoning_tokens": 0,
+  "generated_at": "2026-08-18T07:02:31.990209+00:00"
+}

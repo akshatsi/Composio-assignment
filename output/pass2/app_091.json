@@ -1,0 +1,39 @@
+{
+  "app_id": 91,
+  "requested_app_name": "NotebookLM",
+  "source_category": "AI, Research and Media-native",
+  "pass_number": 2,
+  "status": "ok",
+  "record": {
+    "app_name": "NotebookLM",
+    "canonical_url": "https://cloud.google.com/gemini",
+    "category": "ai",
+    "one_liner": "Programmatic access to Gemini Notebook for creating, querying, and managing notebooks via internal API.",
+    "auth_methods": [
+      "unknown"
+    ],
+    "self_serve": "unknown",
+    "api_surface_breadth": "medium_10-50",
+    "mcp_exists": "yes",
+    "composio_toolkit_exists": "unknown",
+    "buildability_verdict": "hard",
+    "pricing_model": "unknown",
+    "rate_limit_tier": "unknown",
+    "evidence_url": "https://roomi-fields.github.io/notebooklm-mcp/",
+    "confidence": 0.4,
+    "notes": "NotebookLM has no publicly documented API or self‑serve credential flow; access appears internal to Google Gemini Notebook. Community MCP server exists (see repo docs), but authentication and rate limits are not publicly defined. No official pricing or auth method is available. Unofficial Python libraries exist but rely on undocumented endpoints."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "NotebookLM API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://github.com/teng-lin/notebooklm-py",
+    "https://github.com/jacob-bd/notebooklm-mcp-cli/blob/main/docs/API_REFERENCE.md"
+  ],
+  "llm_model": "openai/gpt-oss-20b",
+  "llm_prompt_tokens": 3748,
+  "llm_completion_tokens": 1033,
+  "llm_reasoning_tokens": 833,
+  "generated_at": "2026-08-18T09:34:26.258247+00:00"
+}

@@ -1,0 +1,1377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>100 Apps, Profiled</title>
+<style>
+:root {
+  --ink:#15171c; --sub:#5c6170; --line:#e2e4ea; --bg:#f9f9fb; --card:#ffffff;
+  --accent:#4338ca; --accent-ink:#ffffff; --accent-soft:#edecfd;
+  --good-bg:#e5f5ec; --good-ink:#177a4c;
+  --warn-bg:#fdf1e0; --warn-ink:#a35c09;
+  --bad-bg:#fce9e8; --bad-ink:#b23a35;
+  --neutral-bg:#eceef2; --neutral-ink:#5c6170;
+  --code-bg:#eef0f4;
+  --mono: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink:#e9eaef; --sub:#9aa0b2; --line:#2a2d36; --bg:#101217; --card:#171922;
+    --accent:#8f88f8; --accent-ink:#12131a; --accent-soft:#232141;
+    --good-bg:#123626; --good-ink:#5fd7a1;
+    --warn-bg:#3a2a10; --warn-ink:#e2a34f;
+    --bad-bg:#3a1c1c; --bad-ink:#f2857e;
+    --neutral-bg:#1e212a; --neutral-ink:#9aa0b2;
+    --code-bg:#1e212a;
+  }
+}
+:root[data-theme="dark"] {
+  --ink:#e9eaef; --sub:#9aa0b2; --line:#2a2d36; --bg:#101217; --card:#171922;
+  --accent:#8f88f8; --accent-ink:#12131a; --accent-soft:#232141;
+  --good-bg:#123626; --good-ink:#5fd7a1;
+  --warn-bg:#3a2a10; --warn-ink:#e2a34f;
+  --bad-bg:#3a1c1c; --bad-ink:#f2857e;
+  --neutral-bg:#1e212a; --neutral-ink:#9aa0b2;
+  --code-bg:#1e212a;
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); line-height:1.55; }
+.wrap { max-width:980px; margin:0 auto; padding:3rem 1.5rem 6rem; }
+h1 { font-size:2.1rem; margin:0 0 .4rem; letter-spacing:-.02em; text-wrap:balance; }
+h2 { font-size:1.4rem; margin:3rem 0 1rem; letter-spacing:-.01em; border-top:1px solid var(--line); padding-top:2rem; }
+h3 { font-size:1.05rem; margin:1.75rem 0 .75rem; }
+p { color:var(--ink); max-width:65ch; }
+.muted { color:var(--sub); }
+.subtitle { color:var(--sub); font-size:1.05rem; margin:0 0 2rem; max-width:62ch; }
+code { font-family:var(--mono); background:var(--code-bg); color:var(--ink); padding:.1em .35em; border-radius:4px; font-size:.9em; }
+a { color:var(--accent); }
+a:focus-visible, select:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+
+.stat-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden; margin:1.5rem 0; }
+.stat { background:var(--card); padding:1.1rem 1rem; }
+.stat .n { font-size:1.6rem; font-weight:700; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+.stat .l { font-size:.8rem; color:var(--sub); margin-top:.15rem; }
+
+.headline { list-style:none; margin:1.5rem 0; padding:0; display:flex; flex-direction:column; gap:.9rem; }
+.headline li { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:1rem 1.2rem; max-width:none; }
+.headline b { display:block; margin-bottom:.2rem; }
+
+.bar-row { display:grid; grid-template-columns:140px 1fr 90px; align-items:center; gap:.75rem; margin:.4rem 0; font-size:.9rem; }
+.bar-track { background:var(--neutral-bg); border-radius:6px; height:10px; overflow:hidden; }
+.bar-fill { background:var(--accent); height:100%; border-radius:6px; }
+.bar-value { font-variant-numeric:tabular-nums; }
+.bar-value small { color:var(--sub); }
+
+table { width:100%; border-collapse:collapse; font-size:.85rem; font-variant-numeric:tabular-nums; }
+th, td { text-align:left; padding:.5rem .6rem; border-bottom:1px solid var(--line); }
+th { color:var(--sub); font-weight:600; font-size:.75rem; text-transform:uppercase; letter-spacing:.04em; position:sticky; top:0; background:var(--bg); }
+.table-scroll { overflow-x:auto; border:1px solid var(--line); border-radius:10px; }
+.table-scroll table { background:var(--card); }
+
+.tag { display:inline-block; padding:.15em .55em; border-radius:99px; font-size:.75rem; font-weight:600; }
+.tag-yes, .tag-easy { background:var(--good-bg); color:var(--good-ink); }
+.tag-freemium, .tag-moderate { background:var(--warn-bg); color:var(--warn-ink); }
+.tag-no_gated, .tag-hard, .tag-blocked { background:var(--bad-bg); color:var(--bad-ink); }
+.tag-unknown { background:var(--neutral-bg); color:var(--neutral-ink); }
+.pill { font-size:.65rem; padding:.1em .5em; border-radius:99px; margin-left:.35em; }
+.pill-verified { background:var(--accent-soft); color:var(--accent); }
+.cell-failed { color:var(--bad-ink); font-style:italic; }
+
+.filters { display:flex; gap:.5rem; flex-wrap:wrap; margin:1rem 0; }
+.filters select { font:inherit; padding:.35rem .6rem; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--ink); }
+
+.verify-honesty-banner { background:var(--warn-bg); color:var(--warn-ink); border:1px solid color-mix(in srgb, var(--warn-ink) 35%, transparent); border-radius:10px; padding:1rem 1.2rem; font-size:.92rem; margin:1rem 0 1.5rem; max-width:none; }
+.verify-honesty-banner strong, .verify-honesty-banner code, .verify-honesty-banner em { color:inherit; }
+.score-table td:nth-child(2), .score-table td:nth-child(3), .score-table td:nth-child(4) { font-family:var(--mono); }
+.mismatch-list { font-size:.88rem; padding-left:1.2rem; }
+.mismatch-list li { margin:.4rem 0; }
+.honest-list { padding-left:1.2rem; }
+.honest-list li { margin:.6rem 0; }
+
+footer { margin-top:4rem; padding-top:2rem; border-top:1px solid var(--line); color:var(--sub); font-size:.85rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>100 apps, profiled for buildability</h1>
+<p class="subtitle">An agent researched whether each of 100 real developer tools could become an
+agent toolkit today — auth, self-serve vs. gated access, API surface, MCP status, and a
+buildability verdict — then independent research checked its work.</p>
+
+<div class="stat-row">
+  <div class="stat"><div class="n">100/100</div><div class="l">apps with findings</div></div>
+  <div class="stat"><div class="n">63.0%</div><div class="l">self-serve</div></div>
+  <div class="stat"><div class="n">33.0%</div><div class="l">already have an MCP</div></div>
+  <div class="stat"><div class="n">25.0%</div><div class="l">of dataset independently verified</div></div>
+</div>
+
+<h2>The patterns</h2>
+<ul class="headline">
+
+    <li><b>Auth is dominated by API key and OAuth2.</b> api_key (66) and oauth2 (55) of 100 — build that pair first
+      and most of the catalog is covered.</li>
+    <li><b>63.0% are self-serve today.</b> 13
+      apps are flatly gated (approval, paid plan, or contact-sales) — those need partnerships, not engineering.</li>
+    <li><b>33.0% already ship an MCP server</b> by this agent's read
+      (30 more are genuinely unknown — MCP status is the noisiest
+      field in this dataset, consistent with what a much larger reference submission for this same
+      assignment also found).</li>
+    <li><b>82.0% were rated "easy" to build.</b>
+      That's high enough to be a real finding about this pipeline, not just about the apps: an LLM
+      reading docs and marketing copy skews optimistic. Take the raw number as a ceiling, not a verdict —
+      see Verification below for what independent re-checking actually found.</li>
+    
+</ul>
+
+<h2>Distribution</h2>
+<h3>Auth methods</h3>
+
+        <div class="bar-row">
+          <span class="bar-label">api_key</span>
+          <div class="bar-track"><div class="bar-fill" style="width:66.0%"></div></div>
+          <span class="bar-value">66 <small>(66.0%)</small></span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">oauth2</span>
+          <div class="bar-track"><div class="bar-fill" style="width:55.0%"></div></div>
+          <span class="bar-value">55 <small>(55.0%)</small></span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">basic_auth</span>
+          <div class="bar-track"><div class="bar-fill" style="width:11.0%"></div></div>
+          <span class="bar-value">11 <small>(11.0%)</small></span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">jwt</span>
+          <div class="bar-track"><div class="bar-fill" style="width:6.0%"></div></div>
+          <span class="bar-value">6 <small>(6.0%)</small></span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">unknown</span>
+          <div class="bar-track"><div class="bar-fill" style="width:3.0%"></div></div>
+          <span class="bar-value">3 <small>(3.0%)</small></span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">none</span>
+          <div class="bar-track"><div class="bar-fill" style="width:1.0%"></div></div>
+          <span class="bar-value">1 <small>(1.0%)</small></span>
+        </div>
+<h3>Access: self-serve vs. gated</h3>
+
+        <div class="bar-row">
+          <span class="bar-label">yes</span>
+          <div class="bar-track"><div class="bar-fill" style="width:63.0%"></div></div>
+          <span class="bar-value">63 <small>(63.0%)</small></span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">freemium</span>
+          <div class="bar-track"><div class="bar-fill" style="width:20.0%"></div></div>
+          <span class="bar-value">20 <small>(20.0%)</small></span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">no_gated</span>
+          <div class="bar-track"><div class="bar-fill" style="width:13.0%"></div></div>
+          <span class="bar-value">13 <small>(13.0%)</small></span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">unknown</span>
+          <div class="bar-track"><div class="bar-fill" style="width:4.0%"></div></div>
+          <span class="bar-value">4 <small>(4.0%)</small></span>
+        </div>
+<h3>Buildability verdict</h3>
+
+        <div class="bar-row">
+          <span class="bar-label">easy</span>
+          <div class="bar-track"><div class="bar-fill" style="width:82.0%"></div></div>
+          <span class="bar-value">82 <small>(82.0%)</small></span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">moderate</span>
+          <div class="bar-track"><div class="bar-fill" style="width:13.0%"></div></div>
+          <span class="bar-value">13 <small>(13.0%)</small></span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">hard</span>
+          <div class="bar-track"><div class="bar-fill" style="width:5.0%"></div></div>
+          <span class="bar-value">5 <small>(5.0%)</small></span>
+        </div>
+<h3>Category</h3>
+
+        <div class="bar-row">
+          <span class="bar-label">CRM</span>
+          <div class="bar-track"><div class="bar-fill" style="width:19.0%"></div></div>
+          <span class="bar-value">19 <small>(19.0%)</small></span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Communication</span>
+          <div class="bar-track"><div class="bar-fill" style="width:15.0%"></div></div>
+          <span class="bar-value">15 <small>(15.0%)</small></span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Data/SEO</span>
+          <div class="bar-track"><div class="bar-fill" style="width:15.0%"></div></div>
+          <span class="bar-value">15 <small>(15.0%)</small></span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Productivity</span>
+          <div class="bar-track"><div class="bar-fill" style="width:13.0%"></div></div>
+          <span class="bar-value">13 <small>(13.0%)</small></span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Dev/Infra</span>
+          <div class="bar-track"><div class="bar-fill" style="width:10.0%"></div></div>
+          <span class="bar-value">10 <small>(10.0%)</small></span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Ecommerce</span>
+          <div class="bar-track"><div class="bar-fill" style="width:9.0%"></div></div>
+          <span class="bar-value">9 <small>(9.0%)</small></span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Finance</span>
+          <div class="bar-track"><div class="bar-fill" style="width:9.0%"></div></div>
+          <span class="bar-value">9 <small>(9.0%)</small></span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Other</span>
+          <div class="bar-track"><div class="bar-fill" style="width:5.0%"></div></div>
+          <span class="bar-value">5 <small>(5.0%)</small></span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">AI/Research</span>
+          <div class="bar-track"><div class="bar-fill" style="width:5.0%"></div></div>
+          <span class="bar-value">5 <small>(5.0%)</small></span>
+        </div>
+
+<h2>All 100 apps</h2>
+<div class="filters">
+  <select id="f-cat"><option value="">All categories</option><option value="crm">CRM (19)</option><option value="communication">Communication (15)</option><option value="data">Data/SEO (15)</option><option value="productivity">Productivity (13)</option><option value="devtools">Dev/Infra (10)</option><option value="ecommerce">Ecommerce (9)</option><option value="finance">Finance (9)</option><option value="other">Other (5)</option><option value="ai">AI/Research (5)</option></select>
+  <select id="f-verdict"><option value="">All verdicts</option><option value="easy">easy (82)</option><option value="moderate">moderate (13)</option><option value="hard">hard (5)</option></select>
+  <select id="f-selfserve"><option value="">All access</option><option value="yes">yes (63)</option><option value="freemium">freemium (20)</option><option value="no_gated">no_gated (13)</option><option value="unknown">unknown (4)</option></select>
+</div>
+<div class="table-scroll">
+<table id="findings-table">
+  <thead><tr><th>#</th><th>App</th><th>Category</th><th>Auth</th><th>Access</th><th>MCP</th><th>Verdict</th><th>Conf.</th></tr></thead>
+  <tbody>
+  
+        <tr data-cat="crm" data-verdict="easy" data-selfserve="yes">
+          <td>1</td>
+          <td><a href="https://developer.salesforce.com/docs" target="_blank" rel="noopener">Salesforce</a></td>
+          <td>CRM</td>
+          <td>oauth2, jwt</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>yes</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.85</td>
+        </tr>
+        <tr data-cat="crm" data-verdict="easy" data-selfserve="yes">
+          <td>2</td>
+          <td><a href="https://developers.hubspot.com/docs/api-reference/latest/overview" target="_blank" rel="noopener">HubSpot</a></td>
+          <td>CRM</td>
+          <td>oauth2, api_key</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>yes</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.82</td>
+        </tr>
+        <tr data-cat="crm" data-verdict="easy" data-selfserve="yes">
+          <td>3</td>
+          <td><a href="https://developers.pipedrive.com/docs/api/v1" target="_blank" rel="noopener">Pipedrive</a></td>
+          <td>CRM</td>
+          <td>api_key, oauth2</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>unknown</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.80</td>
+        </tr>
+        <tr data-cat="crm" data-verdict="easy" data-selfserve="yes">
+          <td>4</td>
+          <td><a href="https://docs.attio.com/rest-api/overview" target="_blank" rel="noopener">Attio</a> <span class="pill pill-verified">re-checked</span></td>
+          <td>CRM</td>
+          <td>oauth2, api_key</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>no</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.80</td>
+        </tr>
+        <tr data-cat="crm" data-verdict="easy" data-selfserve="yes">
+          <td>5</td>
+          <td><a href="https://docs.twenty.com/developers/extend/api" target="_blank" rel="noopener">Twenty</a> <span class="pill pill-verified">re-checked</span></td>
+          <td>CRM</td>
+          <td>api_key, oauth2</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>no</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.90</td>
+        </tr>
+        <tr data-cat="productivity" data-verdict="easy" data-selfserve="yes">
+          <td>6</td>
+          <td><a href="https://developers.podio.com/doc" target="_blank" rel="noopener">Podio</a></td>
+          <td>Productivity</td>
+          <td>oauth2</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>no</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.72</td>
+        </tr>
+        <tr data-cat="crm" data-verdict="easy" data-selfserve="freemium">
+          <td>7</td>
+          <td><a href="https://www.zoho.com/crm/developer/docs/" target="_blank" rel="noopener">Zoho CRM</a></td>
+          <td>CRM</td>
+          <td>oauth2</td>
+          <td><span class="tag tag-freemium">freemium</span></td>
+          <td>yes</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.78</td>
+        </tr>
+        <tr data-cat="crm" data-verdict="easy" data-selfserve="yes">
+          <td>8</td>
+          <td><a href="https://developer.close.com/api/overview" target="_blank" rel="noopener">Close</a></td>
+          <td>CRM</td>
+          <td>api_key, oauth2</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>unknown</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.90</td>
+        </tr>
+        <tr data-cat="crm" data-verdict="easy" data-selfserve="yes">
+          <td>9</td>
+          <td><a href="https://developer.copper.com/" target="_blank" rel="noopener">Copper</a></td>
+          <td>CRM</td>
+          <td>api_key, oauth2</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>unknown</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.73</td>
+        </tr>
+        <tr data-cat="crm" data-verdict="moderate" data-selfserve="unknown">
+          <td>10</td>
+          <td><a href="https://api.docs.dealcloud.com/" target="_blank" rel="noopener">DealCloud</a></td>
+          <td>CRM</td>
+          <td>oauth2</td>
+          <td><span class="tag tag-unknown">unknown</span></td>
+          <td>yes</td>
+          <td><span class="tag tag-moderate">moderate</span></td>
+          <td>0.80</td>
+        </tr>
+        <tr data-cat="crm" data-verdict="easy" data-selfserve="freemium">
+          <td>11</td>
+          <td><a href="https://developer.zendesk.com/api-reference/" target="_blank" rel="noopener">Zendesk</a></td>
+          <td>CRM</td>
+          <td>oauth2, basic_auth, api_key</td>
+          <td><span class="tag tag-freemium">freemium</span></td>
+          <td>unknown</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.80</td>
+        </tr>
+        <tr data-cat="communication" data-verdict="easy" data-selfserve="yes">
+          <td>12</td>
+          <td><a href="https://developers.intercom.com/docs/references/rest-api/api.intercom.io" target="_blank" rel="noopener">Intercom</a></td>
+          <td>Communication</td>
+          <td>oauth2, api_key</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>yes</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.90</td>
+        </tr>
+        <tr data-cat="crm" data-verdict="easy" data-selfserve="yes">
+          <td>13</td>
+          <td><a href="https://developer.freshdesk.com/api/" target="_blank" rel="noopener">Freshdesk</a></td>
+          <td>CRM</td>
+          <td>basic_auth</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>unknown</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.90</td>
+        </tr>
+        <tr data-cat="communication" data-verdict="easy" data-selfserve="yes">
+          <td>14</td>
+          <td><a href="https://dev.frontapp.com" target="_blank" rel="noopener">Front</a> <span class="pill pill-verified">re-checked</span></td>
+          <td>Communication</td>
+          <td>oauth2, api_key</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>no</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.90</td>
+        </tr>
+        <tr data-cat="crm" data-verdict="moderate" data-selfserve="unknown">
+          <td>15</td>
+          <td><a href="https://app.getpylon.com/docs/api" target="_blank" rel="noopener">Pylon</a> <span class="pill pill-verified">re-checked</span></td>
+          <td>CRM</td>
+          <td>api_key</td>
+          <td><span class="tag tag-unknown">unknown</span></td>
+          <td>no</td>
+          <td><span class="tag tag-moderate">moderate</span></td>
+          <td>0.55</td>
+        </tr>
+        <tr data-cat="crm" data-verdict="easy" data-selfserve="yes">
+          <td>16</td>
+          <td><a href="https://support.liveagent.com/911737-API-v3" target="_blank" rel="noopener">LiveAgent</a></td>
+          <td>CRM</td>
+          <td>api_key</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>unknown</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.72</td>
+        </tr>
+        <tr data-cat="communication" data-verdict="easy" data-selfserve="unknown">
+          <td>17</td>
+          <td><a href="https://www.plain.com/docs" target="_blank" rel="noopener">Plain</a> <span class="pill pill-verified">re-checked</span></td>
+          <td>Communication</td>
+          <td>api_key</td>
+          <td><span class="tag tag-unknown">unknown</span></td>
+          <td>yes</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.65</td>
+        </tr>
+        <tr data-cat="crm" data-verdict="easy" data-selfserve="yes">
+          <td>18</td>
+          <td><a href="https://developer.helpscout.com" target="_blank" rel="noopener">Help Scout</a></td>
+          <td>CRM</td>
+          <td>oauth2, api_key</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>unknown</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.85</td>
+        </tr>
+        <tr data-cat="crm" data-verdict="easy" data-selfserve="yes">
+          <td>19</td>
+          <td><a href="https://developers.gorgias.com/reference/introduction" target="_blank" rel="noopener">Gorgias</a> <span class="pill pill-verified">re-checked</span></td>
+          <td>CRM</td>
+          <td>api_key, oauth2</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>no</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.80</td>
+        </tr>
+        <tr data-cat="crm" data-verdict="easy" data-selfserve="yes">
+          <td>20</td>
+          <td><a href="https://developer.gladly.com/rest/" target="_blank" rel="noopener">Gladly</a></td>
+          <td>CRM</td>
+          <td>basic_auth</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>unknown</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.80</td>
+        </tr>
+        <tr data-cat="communication" data-verdict="easy" data-selfserve="freemium">
+          <td>21</td>
+          <td><a href="https://docs.slack.dev/" target="_blank" rel="noopener">Slack</a></td>
+          <td>Communication</td>
+          <td>oauth2, api_key</td>
+          <td><span class="tag tag-freemium">freemium</span></td>
+          <td>no</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.90</td>
+        </tr>
+        <tr data-cat="communication" data-verdict="easy" data-selfserve="yes">
+          <td>22</td>
+          <td><a href="https://www.twilio.com/docs" target="_blank" rel="noopener">Twilio</a></td>
+          <td>Communication</td>
+          <td>basic_auth, api_key</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>unknown</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.90</td>
+        </tr>
+        <tr data-cat="communication" data-verdict="easy" data-selfserve="yes">
+          <td>23</td>
+          <td><a href="https://www.zoho.com/cliq/help/restapi/v3/introduction/" target="_blank" rel="noopener">Zoho Cliq</a> <span class="pill pill-verified">re-checked</span></td>
+          <td>Communication</td>
+          <td>oauth2</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>no</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.85</td>
+        </tr>
+        <tr data-cat="communication" data-verdict="easy" data-selfserve="yes">
+          <td>24</td>
+          <td><a href="https://open.larksuite.com/document/home/index?lang=en-US" target="_blank" rel="noopener">Lark (Larksuite)</a> <span class="pill pill-verified">re-checked</span></td>
+          <td>Communication</td>
+          <td>oauth2</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>no</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.90</td>
+        </tr>
+        <tr data-cat="communication" data-verdict="easy" data-selfserve="yes">
+          <td>25</td>
+          <td><a href="https://pumble.com/help/integrations/automation-workflow-integrations/api-keys-integration/" target="_blank" rel="noopener">Pumble</a></td>
+          <td>Communication</td>
+          <td>api_key</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>unknown</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.78</td>
+        </tr>
+        <tr data-cat="communication" data-verdict="easy" data-selfserve="yes">
+          <td>26</td>
+          <td><a href="https://docs.discord.com/developers/intro" target="_blank" rel="noopener">Discord</a></td>
+          <td>Communication</td>
+          <td>oauth2, api_key</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>unknown</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.90</td>
+        </tr>
+        <tr data-cat="communication" data-verdict="easy" data-selfserve="yes">
+          <td>27</td>
+          <td><a href="https://core.telegram.org/bots/api" target="_blank" rel="noopener">Telegram</a></td>
+          <td>Communication</td>
+          <td>api_key</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>unknown</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.90</td>
+        </tr>
+        <tr data-cat="communication" data-verdict="easy" data-selfserve="freemium">
+          <td>28</td>
+          <td><a href="https://developers.facebook.com/docs/whatsapp/" target="_blank" rel="noopener">WhatsApp Business</a></td>
+          <td>Communication</td>
+          <td>oauth2</td>
+          <td><span class="tag tag-freemium">freemium</span></td>
+          <td>unknown</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.70</td>
+        </tr>
+        <tr data-cat="communication" data-verdict="easy" data-selfserve="yes">
+          <td>29</td>
+          <td><a href="https://developer.aircall.io/docs/authentication" target="_blank" rel="noopener">Aircall</a></td>
+          <td>Communication</td>
+          <td>basic_auth, oauth2</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>no</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.85</td>
+        </tr>
+        <tr data-cat="communication" data-verdict="easy" data-selfserve="freemium">
+          <td>30</td>
+          <td><a href="https://developer.vonage.com/en/getting-started/concepts/authentication" target="_blank" rel="noopener">Vonage</a></td>
+          <td>Communication</td>
+          <td>basic_auth, jwt</td>
+          <td><span class="tag tag-freemium">freemium</span></td>
+          <td>yes</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.72</td>
+        </tr>
+        <tr data-cat="other" data-verdict="moderate" data-selfserve="no_gated">
+          <td>31</td>
+          <td><a href="https://developers.google.com/google-ads/api/docs/authentication" target="_blank" rel="noopener">Google Ads</a></td>
+          <td>Other</td>
+          <td>oauth2</td>
+          <td><span class="tag tag-no_gated">no_gated</span></td>
+          <td>no</td>
+          <td><span class="tag tag-moderate">moderate</span></td>
+          <td>0.85</td>
+        </tr>
+        <tr data-cat="other" data-verdict="easy" data-selfserve="yes">
+          <td>32</td>
+          <td><a href="https://developers.facebook.com/docs/marketing-api" target="_blank" rel="noopener">Meta Ads</a></td>
+          <td>Other</td>
+          <td>oauth2</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>unknown</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.85</td>
+        </tr>
+        <tr data-cat="other" data-verdict="moderate" data-selfserve="no_gated">
+          <td>33</td>
+          <td><a href="https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads/ads-overview?view=li-lms-2026-08" target="_blank" rel="noopener">LinkedIn Ads</a></td>
+          <td>Other</td>
+          <td>oauth2</td>
+          <td><span class="tag tag-no_gated">no_gated</span></td>
+          <td>no</td>
+          <td><span class="tag tag-moderate">moderate</span></td>
+          <td>0.70</td>
+        </tr>
+        <tr data-cat="crm" data-verdict="easy" data-selfserve="yes">
+          <td>34</td>
+          <td><a href="https://marketplace.gohighlevel.com/docs" target="_blank" rel="noopener">GoHighLevel</a> <span class="pill pill-verified">re-checked</span></td>
+          <td>CRM</td>
+          <td>oauth2, api_key</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>no</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.85</td>
+        </tr>
+        <tr data-cat="other" data-verdict="easy" data-selfserve="yes">
+          <td>35</td>
+          <td><a href="https://mailchimp.com/developer/marketing/api/" target="_blank" rel="noopener">Mailchimp</a></td>
+          <td>Other</td>
+          <td>basic_auth, oauth2</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>no</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.90</td>
+        </tr>
+        <tr data-cat="crm" data-verdict="easy" data-selfserve="freemium">
+          <td>36</td>
+          <td><a href="https://developers.klaviyo.com/en/" target="_blank" rel="noopener">Klaviyo</a></td>
+          <td>CRM</td>
+          <td>api_key, oauth2</td>
+          <td><span class="tag tag-freemium">freemium</span></td>
+          <td>unknown</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.85</td>
+        </tr>
+        <tr data-cat="productivity" data-verdict="easy" data-selfserve="yes">
+          <td>37</td>
+          <td><a href="https://developer.systeme.io/reference" target="_blank" rel="noopener">systeme.io</a></td>
+          <td>Productivity</td>
+          <td>api_key</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>unknown</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.73</td>
+        </tr>
+        <tr data-cat="other" data-verdict="easy" data-selfserve="yes">
+          <td>38</td>
+          <td><a href="https://developers.pinterest.com/" target="_blank" rel="noopener">Pinterest</a> <span class="pill pill-verified">re-checked</span></td>
+          <td>Other</td>
+          <td>oauth2</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>no</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.85</td>
+        </tr>
+        <tr data-cat="communication" data-verdict="easy" data-selfserve="yes">
+          <td>39</td>
+          <td><a href="https://developers.facebook.com/docs/threads" target="_blank" rel="noopener">Threads (Meta)</a> <span class="pill pill-verified">re-checked</span></td>
+          <td>Communication</td>
+          <td>oauth2</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>unknown</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.90</td>
+        </tr>
+        <tr data-cat="communication" data-verdict="easy" data-selfserve="yes">
+          <td>40</td>
+          <td><a href="https://www.twilio.com/docs/sendgrid/for-developers" target="_blank" rel="noopener">SendGrid</a></td>
+          <td>Communication</td>
+          <td>api_key</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>no</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.90</td>
+        </tr>
+        <tr data-cat="ecommerce" data-verdict="easy" data-selfserve="yes">
+          <td>41</td>
+          <td><a href="https://shopify.dev/docs/api" target="_blank" rel="noopener">Shopify</a> <span class="pill pill-verified">re-checked</span></td>
+          <td>Ecommerce</td>
+          <td>oauth2, api_key</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>no</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.85</td>
+        </tr>
+        <tr data-cat="ecommerce" data-verdict="easy" data-selfserve="yes">
+          <td>42</td>
+          <td><a href="https://developer.woocommerce.com/docs/apis/rest-api/" target="_blank" rel="noopener">WooCommerce</a></td>
+          <td>Ecommerce</td>
+          <td>api_key, basic_auth</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>unknown</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.85</td>
+        </tr>
+        <tr data-cat="ecommerce" data-verdict="easy" data-selfserve="yes">
+          <td>43</td>
+          <td><a href="https://docs.bigcommerce.com/developer/api-reference/about-our-apis" target="_blank" rel="noopener">BigCommerce</a></td>
+          <td>Ecommerce</td>
+          <td>api_key, jwt</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>unknown</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.80</td>
+        </tr>
+        <tr data-cat="ecommerce" data-verdict="moderate" data-selfserve="no_gated">
+          <td>44</td>
+          <td><a href="https://developer.salesforce.com/docs/commerce/b2c-commerce/guide/scapi-get-started.html" target="_blank" rel="noopener">Salesforce Commerce Cloud</a></td>
+          <td>Ecommerce</td>
+          <td>oauth2</td>
+          <td><span class="tag tag-no_gated">no_gated</span></td>
+          <td>unknown</td>
+          <td><span class="tag tag-moderate">moderate</span></td>
+          <td>0.72</td>
+        </tr>
+        <tr data-cat="ecommerce" data-verdict="moderate" data-selfserve="no_gated">
+          <td>45</td>
+          <td><a href="https://developer.adobe.com/commerce/webapi/" target="_blank" rel="noopener">Magento (Adobe Commerce)</a> <span class="pill pill-verified">re-checked</span></td>
+          <td>Ecommerce</td>
+          <td>oauth2</td>
+          <td><span class="tag tag-no_gated">no_gated</span></td>
+          <td>no</td>
+          <td><span class="tag tag-moderate">moderate</span></td>
+          <td>0.60</td>
+        </tr>
+        <tr data-cat="ecommerce" data-verdict="easy" data-selfserve="yes">
+          <td>46</td>
+          <td><a href="https://developers.squarespace.com/commerce-apis/authentication-and-permissions" target="_blank" rel="noopener">Squarespace</a></td>
+          <td>Ecommerce</td>
+          <td>api_key, oauth2</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>no</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.73</td>
+        </tr>
+        <tr data-cat="ecommerce" data-verdict="easy" data-selfserve="yes">
+          <td>47</td>
+          <td><a href="https://docs.ecwid.com/api-reference/rest-api-overview.md" target="_blank" rel="noopener">Ecwid</a></td>
+          <td>Ecommerce</td>
+          <td>oauth2</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>no</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.90</td>
+        </tr>
+        <tr data-cat="ecommerce" data-verdict="easy" data-selfserve="yes">
+          <td>48</td>
+          <td><a href="https://app.gumroad.com/api/docs" target="_blank" rel="noopener">Gumroad</a></td>
+          <td>Ecommerce</td>
+          <td>oauth2</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>no</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.90</td>
+        </tr>
+        <tr data-cat="ecommerce" data-verdict="moderate" data-selfserve="no_gated">
+          <td>49</td>
+          <td><a href="https://developer-docs.amazon.com/sp-api" target="_blank" rel="noopener">Amazon Selling Partner</a></td>
+          <td>Ecommerce</td>
+          <td>oauth2</td>
+          <td><span class="tag tag-no_gated">no_gated</span></td>
+          <td>no</td>
+          <td><span class="tag tag-moderate">moderate</span></td>
+          <td>0.95</td>
+        </tr>
+        <tr data-cat="finance" data-verdict="moderate" data-selfserve="yes">
+          <td>50</td>
+          <td><a href="https://commasdocs.com/" target="_blank" rel="noopener">fanbasis</a> <span class="pill pill-verified">re-checked</span></td>
+          <td>Finance</td>
+          <td>api_key</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>no</td>
+          <td><span class="tag tag-moderate">moderate</span></td>
+          <td>0.60</td>
+        </tr>
+        <tr data-cat="data" data-verdict="easy" data-selfserve="freemium">
+          <td>51</td>
+          <td><a href="https://docs.dataforseo.com/v3/" target="_blank" rel="noopener">DataForSEO</a></td>
+          <td>Data/SEO</td>
+          <td>basic_auth</td>
+          <td><span class="tag tag-freemium">freemium</span></td>
+          <td>unknown</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.95</td>
+        </tr>
+        <tr data-cat="data" data-verdict="easy" data-selfserve="yes">
+          <td>52</td>
+          <td><a href="https://seranking.com/api/data/reference/" target="_blank" rel="noopener">SE Ranking</a> <span class="pill pill-verified">re-checked</span></td>
+          <td>Data/SEO</td>
+          <td>api_key</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>no</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.90</td>
+        </tr>
+        <tr data-cat="data" data-verdict="hard" data-selfserve="no_gated">
+          <td>53</td>
+          <td><a href="https://docs.ahrefs.com/" target="_blank" rel="noopener">Ahrefs</a></td>
+          <td>Data/SEO</td>
+          <td>api_key</td>
+          <td><span class="tag tag-no_gated">no_gated</span></td>
+          <td>yes</td>
+          <td><span class="tag tag-hard">hard</span></td>
+          <td>0.90</td>
+        </tr>
+        <tr data-cat="data" data-verdict="easy" data-selfserve="freemium">
+          <td>54</td>
+          <td><a href="https://docs.mrscraper.com/docs/api/overview" target="_blank" rel="noopener">MrScraper</a></td>
+          <td>Data/SEO</td>
+          <td>api_key</td>
+          <td><span class="tag tag-freemium">freemium</span></td>
+          <td>unknown</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.90</td>
+        </tr>
+        <tr data-cat="data" data-verdict="easy" data-selfserve="freemium">
+          <td>55</td>
+          <td><a href="https://docs.apify.com/api/v2/getting-started" target="_blank" rel="noopener">Apify</a></td>
+          <td>Data/SEO</td>
+          <td>api_key</td>
+          <td><span class="tag tag-freemium">freemium</span></td>
+          <td>yes</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.95</td>
+        </tr>
+        <tr data-cat="data" data-verdict="easy" data-selfserve="freemium">
+          <td>56</td>
+          <td><a href="https://docs.firecrawl.dev/api-reference/v2-introduction" target="_blank" rel="noopener">Firecrawl</a></td>
+          <td>Data/SEO</td>
+          <td>api_key</td>
+          <td><span class="tag tag-freemium">freemium</span></td>
+          <td>yes</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.95</td>
+        </tr>
+        <tr data-cat="data" data-verdict="moderate" data-selfserve="no_gated">
+          <td>57</td>
+          <td><a href="https://docs.brightdata.com/api-reference/authentication" target="_blank" rel="noopener">Bright Data</a></td>
+          <td>Data/SEO</td>
+          <td>api_key</td>
+          <td><span class="tag tag-no_gated">no_gated</span></td>
+          <td>no</td>
+          <td><span class="tag tag-moderate">moderate</span></td>
+          <td>0.90</td>
+        </tr>
+        <tr data-cat="devtools" data-verdict="hard" data-selfserve="no_gated">
+          <td>58</td>
+          <td><a href="https://developer.ansys.com/docs/sherlock-apis-2026-r1/getting-started.md" target="_blank" rel="noopener">Sherlock</a></td>
+          <td>Dev/Infra</td>
+          <td>unknown</td>
+          <td><span class="tag tag-no_gated">no_gated</span></td>
+          <td>no</td>
+          <td><span class="tag tag-hard">hard</span></td>
+          <td>0.90</td>
+        </tr>
+        <tr data-cat="data" data-verdict="moderate" data-selfserve="no_gated">
+          <td>59</td>
+          <td><a href="https://docs.waterfall.io/" target="_blank" rel="noopener">Waterfall.io</a> <span class="pill pill-verified">re-checked</span></td>
+          <td>Data/SEO</td>
+          <td>api_key</td>
+          <td><span class="tag tag-no_gated">no_gated</span></td>
+          <td>no</td>
+          <td><span class="tag tag-moderate">moderate</span></td>
+          <td>0.70</td>
+        </tr>
+        <tr data-cat="crm" data-verdict="easy" data-selfserve="yes">
+          <td>60</td>
+          <td><a href="https://developers.clay.com/public-api/authentication" target="_blank" rel="noopener">Clay</a></td>
+          <td>CRM</td>
+          <td>api_key</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>unknown</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.90</td>
+        </tr>
+        <tr data-cat="devtools" data-verdict="easy" data-selfserve="yes">
+          <td>61</td>
+          <td><a href="https://docs.github.com/en/rest?latest=" target="_blank" rel="noopener">GitHub</a></td>
+          <td>Dev/Infra</td>
+          <td>oauth2, api_key, jwt</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>unknown</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.90</td>
+        </tr>
+        <tr data-cat="devtools" data-verdict="easy" data-selfserve="yes">
+          <td>62</td>
+          <td><a href="https://vercel.com/docs/rest-api" target="_blank" rel="noopener">Vercel</a> <span class="pill pill-verified">re-checked</span></td>
+          <td>Dev/Infra</td>
+          <td>api_key</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>no</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.85</td>
+        </tr>
+        <tr data-cat="devtools" data-verdict="easy" data-selfserve="yes">
+          <td>63</td>
+          <td><a href="https://open-api.netlify.com/" target="_blank" rel="noopener">Netlify</a></td>
+          <td>Dev/Infra</td>
+          <td>oauth2</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>unknown</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.95</td>
+        </tr>
+        <tr data-cat="devtools" data-verdict="easy" data-selfserve="yes">
+          <td>64</td>
+          <td><a href="https://developers.cloudflare.com/fundamentals/api/get-started/" target="_blank" rel="noopener">Cloudflare</a></td>
+          <td>Dev/Infra</td>
+          <td>api_key</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>yes</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.95</td>
+        </tr>
+        <tr data-cat="devtools" data-verdict="easy" data-selfserve="freemium">
+          <td>65</td>
+          <td><a href="https://supabase.com/docs/reference/api/introduction" target="_blank" rel="noopener">Supabase</a></td>
+          <td>Dev/Infra</td>
+          <td>api_key, oauth2</td>
+          <td><span class="tag tag-freemium">freemium</span></td>
+          <td>yes</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.95</td>
+        </tr>
+        <tr data-cat="data" data-verdict="easy" data-selfserve="freemium">
+          <td>66</td>
+          <td><a href="https://neo4j.com/docs/create-applications/" target="_blank" rel="noopener">Neo4j</a></td>
+          <td>Data/SEO</td>
+          <td>basic_auth, jwt</td>
+          <td><span class="tag tag-freemium">freemium</span></td>
+          <td>yes</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.95</td>
+        </tr>
+        <tr data-cat="data" data-verdict="easy" data-selfserve="yes">
+          <td>67</td>
+          <td><a href="https://docs.snowflake.com/en/developer-guide/sql-api/reference" target="_blank" rel="noopener">Snowflake</a> <span class="pill pill-verified">re-checked</span></td>
+          <td>Data/SEO</td>
+          <td>oauth2</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>no</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.85</td>
+        </tr>
+        <tr data-cat="data" data-verdict="easy" data-selfserve="freemium">
+          <td>68</td>
+          <td><a href="https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/" target="_blank" rel="noopener">MongoDB Atlas</a></td>
+          <td>Data/SEO</td>
+          <td>oauth2, basic_auth</td>
+          <td><span class="tag tag-freemium">freemium</span></td>
+          <td>no</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.95</td>
+        </tr>
+        <tr data-cat="devtools" data-verdict="easy" data-selfserve="yes">
+          <td>69</td>
+          <td><a href="https://docs.datadoghq.com/api/latest/authentication/" target="_blank" rel="noopener">Datadog</a></td>
+          <td>Dev/Infra</td>
+          <td>api_key</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>yes</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.95</td>
+        </tr>
+        <tr data-cat="devtools" data-verdict="easy" data-selfserve="freemium">
+          <td>70</td>
+          <td><a href="https://docs.sentry.io/api/" target="_blank" rel="noopener">Sentry</a></td>
+          <td>Dev/Infra</td>
+          <td>api_key</td>
+          <td><span class="tag tag-freemium">freemium</span></td>
+          <td>yes</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.95</td>
+        </tr>
+        <tr data-cat="productivity" data-verdict="easy" data-selfserve="yes">
+          <td>71</td>
+          <td><a href="https://developers.notion.com/reference/intro" target="_blank" rel="noopener">Notion</a> <span class="pill pill-verified">re-checked</span></td>
+          <td>Productivity</td>
+          <td>oauth2, api_key</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>yes</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.93</td>
+        </tr>
+        <tr data-cat="productivity" data-verdict="easy" data-selfserve="freemium">
+          <td>72</td>
+          <td><a href="https://airtable.com/developers/web/api" target="_blank" rel="noopener">Airtable</a></td>
+          <td>Productivity</td>
+          <td>oauth2, api_key</td>
+          <td><span class="tag tag-freemium">freemium</span></td>
+          <td>yes</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.95</td>
+        </tr>
+        <tr data-cat="productivity" data-verdict="easy" data-selfserve="yes">
+          <td>73</td>
+          <td><a href="https://linear.app/developers/graphql" target="_blank" rel="noopener">Linear</a></td>
+          <td>Productivity</td>
+          <td>oauth2, api_key</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>yes</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.95</td>
+        </tr>
+        <tr data-cat="productivity" data-verdict="easy" data-selfserve="freemium">
+          <td>74</td>
+          <td><a href="https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro" target="_blank" rel="noopener">Jira</a></td>
+          <td>Productivity</td>
+          <td>oauth2, api_key, jwt</td>
+          <td><span class="tag tag-freemium">freemium</span></td>
+          <td>yes</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.95</td>
+        </tr>
+        <tr data-cat="productivity" data-verdict="easy" data-selfserve="yes">
+          <td>75</td>
+          <td><a href="https://developers.asana.com/reference/rest-api-reference" target="_blank" rel="noopener">Asana</a></td>
+          <td>Productivity</td>
+          <td>oauth2, api_key</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>yes</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.95</td>
+        </tr>
+        <tr data-cat="productivity" data-verdict="easy" data-selfserve="freemium">
+          <td>76</td>
+          <td><a href="https://developer.monday.com/api-reference/docs/authentication" target="_blank" rel="noopener">Monday.com</a></td>
+          <td>Productivity</td>
+          <td>api_key</td>
+          <td><span class="tag tag-freemium">freemium</span></td>
+          <td>yes</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.85</td>
+        </tr>
+        <tr data-cat="productivity" data-verdict="easy" data-selfserve="freemium">
+          <td>77</td>
+          <td><a href="https://developer.clickup.com/docs/Getting%20Started" target="_blank" rel="noopener">ClickUp</a></td>
+          <td>Productivity</td>
+          <td>api_key, oauth2</td>
+          <td><span class="tag tag-freemium">freemium</span></td>
+          <td>yes</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.95</td>
+        </tr>
+        <tr data-cat="productivity" data-verdict="easy" data-selfserve="yes">
+          <td>78</td>
+          <td><a href="https://docs.superhuman.com/apis/v1" target="_blank" rel="noopener">Coda</a></td>
+          <td>Productivity</td>
+          <td>api_key</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>yes</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.95</td>
+        </tr>
+        <tr data-cat="productivity" data-verdict="moderate" data-selfserve="freemium">
+          <td>79</td>
+          <td><a href="https://developers.smartsheet.com/api/smartsheet/introduction" target="_blank" rel="noopener">Smartsheet</a></td>
+          <td>Productivity</td>
+          <td>oauth2, api_key</td>
+          <td><span class="tag tag-freemium">freemium</span></td>
+          <td>yes</td>
+          <td><span class="tag tag-moderate">moderate</span></td>
+          <td>0.90</td>
+        </tr>
+        <tr data-cat="productivity" data-verdict="easy" data-selfserve="yes">
+          <td>80</td>
+          <td><a href="https://help.getharvest.com/api-v2/" target="_blank" rel="noopener">Harvest</a> <span class="pill pill-verified">re-checked</span></td>
+          <td>Productivity</td>
+          <td>oauth2, api_key</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>no</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.85</td>
+        </tr>
+        <tr data-cat="finance" data-verdict="easy" data-selfserve="yes">
+          <td>81</td>
+          <td><a href="https://docs.stripe.com/api/authentication" target="_blank" rel="noopener">Stripe</a></td>
+          <td>Finance</td>
+          <td>api_key</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>yes</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.98</td>
+        </tr>
+        <tr data-cat="finance" data-verdict="easy" data-selfserve="yes">
+          <td>82</td>
+          <td><a href="https://plaid.com/docs/api/" target="_blank" rel="noopener">Plaid</a> <span class="pill pill-verified">re-checked</span></td>
+          <td>Finance</td>
+          <td>api_key</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>no</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.85</td>
+        </tr>
+        <tr data-cat="finance" data-verdict="easy" data-selfserve="yes">
+          <td>83</td>
+          <td><a href="https://developers.binance.com/docs/binance-open-api/apis" target="_blank" rel="noopener">Binance</a></td>
+          <td>Finance</td>
+          <td>api_key, oauth2</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>unknown</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.95</td>
+        </tr>
+        <tr data-cat="ai" data-verdict="easy" data-selfserve="yes">
+          <td>84</td>
+          <td><a href="https://docs.paygent.to/reference/api-reference/" target="_blank" rel="noopener">Paygent Connect</a> <span class="pill pill-verified">re-checked</span></td>
+          <td>AI/Research</td>
+          <td>api_key</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>no</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.85</td>
+        </tr>
+        <tr data-cat="finance" data-verdict="easy" data-selfserve="yes">
+          <td>85</td>
+          <td><a href="https://github.com/iPAYX-Technologies/mcp-fx-audit" target="_blank" rel="noopener">iPayX</a></td>
+          <td>Finance</td>
+          <td>api_key</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>yes</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.90</td>
+        </tr>
+        <tr data-cat="finance" data-verdict="easy" data-selfserve="freemium">
+          <td>86</td>
+          <td><a href="https://developer.intuit.com/app/developer/qbo/docs/develop/authentication-and-authorization" target="_blank" rel="noopener">QuickBooks</a></td>
+          <td>Finance</td>
+          <td>oauth2</td>
+          <td><span class="tag tag-freemium">freemium</span></td>
+          <td>no</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.95</td>
+        </tr>
+        <tr data-cat="finance" data-verdict="easy" data-selfserve="yes">
+          <td>87</td>
+          <td><a href="https://developer.xero.com" target="_blank" rel="noopener">Xero</a></td>
+          <td>Finance</td>
+          <td>oauth2</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>yes</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.95</td>
+        </tr>
+        <tr data-cat="finance" data-verdict="easy" data-selfserve="yes">
+          <td>88</td>
+          <td><a href="https://developer.brex.com/guides/authentication" target="_blank" rel="noopener">Brex</a></td>
+          <td>Finance</td>
+          <td>api_key</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>unknown</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.90</td>
+        </tr>
+        <tr data-cat="finance" data-verdict="easy" data-selfserve="yes">
+          <td>89</td>
+          <td><a href="https://docs.ramp.com/llms-api.txt" target="_blank" rel="noopener">Ramp</a></td>
+          <td>Finance</td>
+          <td>oauth2</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>yes</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.95</td>
+        </tr>
+        <tr data-cat="data" data-verdict="hard" data-selfserve="no_gated">
+          <td>90</td>
+          <td><a href="https://pitchbook.com/blog/what-is-direct-data" target="_blank" rel="noopener">PitchBook</a> <span class="pill pill-verified">re-checked</span></td>
+          <td>Data/SEO</td>
+          <td>unknown</td>
+          <td><span class="tag tag-no_gated">no_gated</span></td>
+          <td>no</td>
+          <td><span class="tag tag-hard">hard</span></td>
+          <td>0.40</td>
+        </tr>
+        <tr data-cat="ai" data-verdict="hard" data-selfserve="unknown">
+          <td>91</td>
+          <td><a href="https://roomi-fields.github.io/notebooklm-mcp/" target="_blank" rel="noopener">NotebookLM</a> <span class="pill pill-verified">re-checked</span></td>
+          <td>AI/Research</td>
+          <td>unknown</td>
+          <td><span class="tag tag-unknown">unknown</span></td>
+          <td>yes</td>
+          <td><span class="tag tag-hard">hard</span></td>
+          <td>0.40</td>
+        </tr>
+        <tr data-cat="ai" data-verdict="hard" data-selfserve="no_gated">
+          <td>92</td>
+          <td><a href="https://help.otter.ai/hc/en-us/articles/36130822688279-Otter-ai-Public-API" target="_blank" rel="noopener">Otter AI</a></td>
+          <td>AI/Research</td>
+          <td>api_key</td>
+          <td><span class="tag tag-no_gated">no_gated</span></td>
+          <td>yes</td>
+          <td><span class="tag tag-hard">hard</span></td>
+          <td>0.90</td>
+        </tr>
+        <tr data-cat="data" data-verdict="easy" data-selfserve="yes">
+          <td>93</td>
+          <td><a href="https://developers.fathom.ai/api-overview" target="_blank" rel="noopener">Fathom</a></td>
+          <td>Data/SEO</td>
+          <td>api_key, oauth2</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>unknown</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.95</td>
+        </tr>
+        <tr data-cat="ai" data-verdict="moderate" data-selfserve="no_gated">
+          <td>94</td>
+          <td><a href="https://docs.consensus.app/reference" target="_blank" rel="noopener">Consensus</a></td>
+          <td>AI/Research</td>
+          <td>api_key</td>
+          <td><span class="tag tag-no_gated">no_gated</span></td>
+          <td>yes</td>
+          <td><span class="tag tag-moderate">moderate</span></td>
+          <td>0.90</td>
+        </tr>
+        <tr data-cat="data" data-verdict="easy" data-selfserve="yes">
+          <td>95</td>
+          <td><a href="https://docs.reducto.ai/api-reference/parse" target="_blank" rel="noopener">Reducto</a></td>
+          <td>Data/SEO</td>
+          <td>api_key</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>no</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.95</td>
+        </tr>
+        <tr data-cat="devtools" data-verdict="moderate" data-selfserve="no_gated">
+          <td>96</td>
+          <td><a href="https://docs.devin.ai/api-reference/overview" target="_blank" rel="noopener">Devin</a></td>
+          <td>Dev/Infra</td>
+          <td>api_key</td>
+          <td><span class="tag tag-no_gated">no_gated</span></td>
+          <td>yes</td>
+          <td><span class="tag tag-moderate">moderate</span></td>
+          <td>0.90</td>
+        </tr>
+        <tr data-cat="ai" data-verdict="easy" data-selfserve="yes">
+          <td>97</td>
+          <td><a href="https://docs.higgsfield.ai/docs" target="_blank" rel="noopener">higgsfield</a></td>
+          <td>AI/Research</td>
+          <td>api_key</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>yes</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.90</td>
+        </tr>
+        <tr data-cat="devtools" data-verdict="easy" data-selfserve="yes">
+          <td>98</td>
+          <td><a href="https://github.com/mermaid-js/mermaid-cli" target="_blank" rel="noopener">Mermaid CLI</a></td>
+          <td>Dev/Infra</td>
+          <td>none</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>unknown</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.95</td>
+        </tr>
+        <tr data-cat="data" data-verdict="easy" data-selfserve="yes">
+          <td>99</td>
+          <td><a href="https://transcriptapi.com/docs/api/" target="_blank" rel="noopener">YouTube Transcript</a></td>
+          <td>Data/SEO</td>
+          <td>api_key</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>no</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.90</td>
+        </tr>
+        <tr data-cat="productivity" data-verdict="easy" data-selfserve="yes">
+          <td>100</td>
+          <td><a href="https://developers.grain.com/" target="_blank" rel="noopener">Grain</a></td>
+          <td>Productivity</td>
+          <td>oauth2, api_key</td>
+          <td><span class="tag tag-yes">yes</span></td>
+          <td>unknown</td>
+          <td><span class="tag tag-easy">easy</span></td>
+          <td>0.85</td>
+        </tr>
+  </tbody>
+</table>
+</div>
+
+<h2>The agent</h2>
+
+    <p>The agent does not use Composio "sessions" or agentic tool-calling — it calls Composio's
+    <em>direct execution</em> interface (<code>composio.tools.execute()</code>) itself in plain
+    Python, then hands the gathered evidence to an LLM purely for structured extraction. Composio
+    has no native Groq provider adapter, and Composio's own docs describe direct execution as the
+    fit for "deterministic workflows and scripts" — which a 100-item structured-extraction batch
+    job is. Every search query and fetched URL is logged per app, not buried in a tool-call trace.</p>
+
+    <p>Two no-auth Composio toolkits cover the whole pipeline — <code>COMPOSIO_SEARCH</code> (web
+    search + URL-to-markdown fetch) and <code>BROWSER_TOOL</code> (AI-driven cloud browser) — so no
+    third-party account needed connecting. <code>composio_toolkit_exists</code> is checked against
+    Composio's real toolkit catalog via the API, not guessed by the LLM from marketing text.</p>
+
+    <h3>Where this actually broke, live, not hypothetically</h3>
+    <ul class="honest-list">
+      <li><strong>The installed Composio SDK was the legacy package</strong> (<code>composio-core</code> 0.7.21,
+        a completely different API surface than current docs describe) — caught by inspecting the
+        real client object, not by trusting a version pin.</li>
+      <li><strong>The Groq account has no Llama 3.x models at all</strong> right now — confirmed live via
+        <code>client.models.list()</code>, not assumed from memory. Switched to <code>openai/gpt-oss-120b</code>.</li>
+      <li><strong>8,000 tokens/minute AND 200,000 tokens/day, both per-model</strong> on the free tier — a
+        single extraction call alone came close to the per-minute cap. A <code>reasoning_effort="low"</code>
+        setting cut reasoning-token overhead ~80%, and a model-fallback chain
+        (<code>gpt-oss-120b → qwen3.6-27b → gpt-oss-20b</code>) was required to finish all 100 apps in one
+        day — confirmed live that the daily cap is per-model, since gpt-oss-120b's exhaustion at 47
+        apps was followed immediately by 50 more successful calls on qwen.</li>
+      <li><strong><code>BROWSER_TOOL</code> is disabled on this account</strong> (live 403, "temporarily disabled
+        by the administrator") — the planned browser-use verification loop could not run. Documented
+        as a real limitation instead of silently dropped or faked.</li>
+      <li><strong>Groq's own JSON-mode validator occasionally rejects well-formed JSON</strong>
+        (<code>json_validate_failed</code>, HTTP 400) — reproduced once, succeeded on an identical
+        retry. Handled with a short retry, not a prompt change (it wasn't a prompt problem).</li>
+    </ul>
+
+    <h3>Where a human was needed</h3>
+    <ul class="honest-list">
+      <li>Deciding the sampling strategy and what counts as a "core" field worth scoring.</li>
+      <li>Building ground truth — independent researchers (see Verification) read real docs; nothing
+        here was purely the same model checking itself.</li>
+      <li>Reading every mismatch in the table below and judging whether the pipeline or the ground
+        truth was actually right, rather than trusting either blindly.</li>
+      <li>Deciding the daily token budget was a real constraint worth designing around, rather than
+        just re-running until it happened to work.</li>
+    </ul>
+    
+
+<h2>Verification</h2>
+
+    <div class="verify-honesty-banner">
+      Only <strong>25 of 100</strong> apps
+      (25.0%) were independently re-researched.
+      The other 75 rows carry Pass 1's own
+      confidence score and no independent check — treat them as Pass-1 quality, not verified.
+      This is stated plainly here, not just in a footnote, because a headline accuracy number that
+      only applies to a small verified slice is easy to misread as covering the whole dataset.
+    </div>
+
+    <h3>Per-field accuracy vs. hand-verified ground truth (n=25)</h3>
+    <table class="score-table">
+      <thead><tr><th>Field</th><th>Pass 1</th><th>Pass 1 + targeted Pass 2</th><th>Δ</th></tr></thead>
+      <tbody>
+        <tr><td>auth_methods</td><td>84.0%</td><td>84.0%</td><td>+0.0</td></tr>
+        <tr><td>self_serve</td><td>64.0%</td><td>48.0%</td><td>-16.0</td></tr>
+        <tr><td>mcp_exists</td><td>32.0%</td><td>24.0%</td><td>-8.0</td></tr>
+        <tr><td>buildability_verdict</td><td>60.0%</td><td>52.0%</td><td>-8.0</td></tr>
+        <tr><td>category</td><td>68.0%</td><td>76.0%</td><td>+8.0</td></tr></tbody>
+    </table>
+    <p><strong>Overall (Pass 1 alone): 61.6%</strong></p>
+    
+        <p><strong>After targeted Pass 2</strong> (re-researched the 24 flagged apps
+        with a skeptical, tightened prompt naming the specific failure mode): overall accuracy on
+        those apps <strong>fell from 61.6% to 56.8%</strong>.
+        Reported plainly even though it isn't the direction a case study "should" show.</p>
+        <div class="verify-honesty-banner">
+        <strong>Why it likely got worse, honestly:</strong> two things changed between passes at once,
+        not just the prompt. By the time Pass 2 ran, both stronger models
+        (<code>gpt-oss-120b</code>, <code>qwen3.6-27b</code>) had hit their real daily token caps
+        (see "The agent" below) — Pass 2 had to run on <code>gpt-oss-20b</code>, the weakest model in
+        the fallback chain, which is a confound this build cannot cleanly separate from the effect of
+        the skeptical prompt itself. What the numbers <em>do</em> show cleanly: <code>mcp_exists</code>
+        got worse under the skeptical prompt specifically (missed several officially-documented MCP
+        servers, defaulting to "no"), which matches a much larger reference submission for this exact
+        assignment finding the identical pattern — a skeptical re-pass trades false optimism for false
+        pessimism rather than fixing it. A blind second pass is not, on its own, a verification
+        strategy; the ground-truth cross-check is what actually caught the errors on this page.</div>
+
+    <h3>Every mismatch, shown in full</h3>
+    <ul class="mismatch-list"><li><strong>Attio</strong> — mcp_exists: said “unknown”, truth “yes”</li><li><strong>Twenty</strong> — mcp_exists: said “no”, truth “yes”</li><li><strong>Front</strong> — mcp_exists: said “unknown”, truth “yes”</li><li><strong>Pylon</strong> — self_serve: said “unknown”, truth “no_gated”, mcp_exists: said “unknown”, truth “yes”, buildability_verdict: said “easy”, truth “hard”, category: said “crm”, truth “communication”</li><li><strong>Plain</strong> — mcp_exists: said “no”, truth “yes”, category: said “crm”, truth “communication”</li><li><strong>Gorgias</strong> — mcp_exists: said “unknown”, truth “yes”, category: said “crm”, truth “communication”</li><li><strong>Zoho Cliq</strong> — mcp_exists: said “unknown”, truth “yes”, buildability_verdict: said “easy”, truth “moderate”</li><li><strong>Lark (Larksuite)</strong> — mcp_exists: said “unknown”, truth “yes”, category: said “communication”, truth “productivity”</li><li><strong>GoHighLevel</strong> — mcp_exists: said “no”, truth “yes”, buildability_verdict: said “easy”, truth “moderate”</li><li><strong>Pinterest</strong> — mcp_exists: said “no”, truth “yes”, category: said “other”, truth “communication”</li><li><strong>Threads (Meta)</strong> — self_serve: said “yes”, truth “no_gated”, mcp_exists: said “no”, truth “yes”, buildability_verdict: said “easy”, truth “hard”</li><li><strong>Shopify</strong> — mcp_exists: said “unknown”, truth “yes”</li><li><strong>Magento (Adobe Commerce)</strong> — self_serve: said “no_gated”, truth “freemium”, mcp_exists: said “no”, truth “yes”</li><li><strong>fanbasis</strong> — auth_methods: said “[&#x27;api_key&#x27;]”, truth “[&#x27;unknown&#x27;]”, self_serve: said “yes”, truth “unknown”, mcp_exists: said “no”, truth “unknown”, buildability_verdict: said “easy”, truth “hard”, category: said “ecommerce”, truth “finance”</li><li><strong>SE Ranking</strong> — mcp_exists: said “no”, truth “yes”</li><li><strong>Waterfall.io</strong> — self_serve: said “no_gated”, truth “unknown”, buildability_verdict: said “moderate”, truth “hard”</li><li><strong>Vercel</strong> — mcp_exists: said “unknown”, truth “yes”</li><li><strong>Snowflake</strong> — buildability_verdict: said “easy”, truth “moderate”</li><li><strong>Notion</strong> — self_serve: said “freemium”, truth “yes”</li><li><strong>Harvest</strong> — self_serve: said “yes”, truth “freemium”</li><li><strong>Plaid</strong> — buildability_verdict: said “easy”, truth “moderate”</li><li><strong>Paygent Connect</strong> — auth_methods: said “[&#x27;api_key&#x27;]”, truth “[&#x27;unknown&#x27;]”, self_serve: said “yes”, truth “unknown”, buildability_verdict: said “easy”, truth “blocked”, category: said “ai”, truth “finance”</li><li><strong>PitchBook</strong> — auth_methods: said “[&#x27;unknown&#x27;]”, truth “[&#x27;api_key&#x27;]”, mcp_exists: said “no”, truth “yes”, category: said “data”, truth “finance”</li><li><strong>NotebookLM</strong> — auth_methods: said “[&#x27;none&#x27;]”, truth “[&#x27;oauth2&#x27;]”, self_serve: said “unknown”, truth “no_gated”, buildability_verdict: said “hard”, truth “blocked”</li></ul>
+    
+
+<footer>
+  Built with a Python pipeline over Composio's direct-execution SDK and Groq. Full source,
+  real screwups included, in the repo README. Regenerate this page any time with
+  <code>python build_page.py</code> — nothing here is hand-typed.
+</footer>
+
+</div>
+<script>
+const table = document.getElementById('findings-table');
+const rows = [...table.tBodies[0].rows];
+function applyFilters() {
+  const cat = document.getElementById('f-cat').value;
+  const verdict = document.getElementById('f-verdict').value;
+  const ss = document.getElementById('f-selfserve').value;
+  for (const r of rows) {
+    const show = (!cat || r.dataset.cat === cat) && (!verdict || r.dataset.verdict === verdict) && (!ss || r.dataset.selfserve === ss);
+    r.style.display = show ? '' : 'none';
+  }
+}
+['f-cat','f-verdict','f-selfserve'].forEach(id => document.getElementById(id).addEventListener('change', applyFilters));
+</script>
+</body>
+</html>

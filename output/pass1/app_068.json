@@ -1,0 +1,40 @@
+{
+  "app_id": 68,
+  "requested_app_name": "MongoDB Atlas",
+  "source_category": "Developer, Infra and Data platforms",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "MongoDB Atlas",
+    "canonical_url": "https://www.mongodb.com/docs/atlas/api/",
+    "category": "data",
+    "one_liner": "Manage MongoDB Atlas infrastructure, including clusters, projects, and users, via a versioned REST API.",
+    "auth_methods": [
+      "oauth2",
+      "basic_auth"
+    ],
+    "self_serve": "freemium",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "no",
+    "composio_toolkit_exists": "no",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "moderate",
+    "evidence_url": "https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/",
+    "confidence": 0.95,
+    "notes": "The Admin API is distinct from the data-access driver APIs. Auth supports OAuth2 (recommended) and legacy API keys (sent via Basic Auth in token exchange, though endpoint calls use Bearer tokens). The free tier exists but is limited. The API spec contains extensively defined endpoints (>50) covering all Atlas admin resources. No official MCP server or Composio toolkit was found."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "MongoDB Atlas API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/",
+    "https://www.mongodb.com/docs/atlas/api/atlas-admin-api-ref/"
+  ],
+  "llm_model": "qwen/qwen3.6-27b",
+  "llm_prompt_tokens": 3264,
+  "llm_completion_tokens": 283,
+  "llm_reasoning_tokens": 0,
+  "generated_at": "2026-08-18T06:50:40.151944+00:00"
+}

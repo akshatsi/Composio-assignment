@@ -1,0 +1,40 @@
+{
+  "app_id": 41,
+  "requested_app_name": "Shopify",
+  "source_category": "Ecommerce",
+  "pass_number": 2,
+  "status": "ok",
+  "record": {
+    "app_name": "Shopify",
+    "canonical_url": "https://shopify.dev",
+    "category": "ecommerce",
+    "one_liner": "GraphQL and REST APIs for managing store data, products, and orders in Shopify e‑commerce stores.",
+    "auth_methods": [
+      "oauth2",
+      "api_key"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "no",
+    "composio_toolkit_exists": "yes",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "generous",
+    "evidence_url": "https://shopify.dev/docs/api",
+    "confidence": 0.85,
+    "notes": "Auth via OAuth2 for public apps and API key for private apps. Self‑serve: partner account + dev store. No official MCP. Composio Shopify toolkit available. Rate limit 2 QPS."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Shopify API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://shopify.dev/docs/api",
+    "https://shopify.dev/docs"
+  ],
+  "llm_model": "openai/gpt-oss-20b",
+  "llm_prompt_tokens": 3559,
+  "llm_completion_tokens": 1595,
+  "llm_reasoning_tokens": 1412,
+  "generated_at": "2026-08-18T09:26:49.297473+00:00"
+}

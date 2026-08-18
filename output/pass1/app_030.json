@@ -1,0 +1,40 @@
+{
+  "app_id": 30,
+  "requested_app_name": "Vonage",
+  "source_category": "Communications and Messaging",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Vonage",
+    "canonical_url": "https://developer.vonage.com",
+    "category": "communication",
+    "one_liner": "Access Vonage Communication APIs (voice, messaging, verify, video, etc.) via REST using API key/secret or JWTs.",
+    "auth_methods": [
+      "basic_auth",
+      "jwt"
+    ],
+    "self_serve": "freemium",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "yes",
+    "composio_toolkit_exists": "no",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "unknown",
+    "evidence_url": "https://developer.vonage.com/en/getting-started/concepts/authentication",
+    "confidence": 0.72,
+    "notes": "Auth methods from authentication docs (basic auth with API key/secret, JWTs). Self‑serve signup provides free credit (freemium). Numerous APIs imply >50 endpoints (broad). MCP server listed under AI Tools. No Composio toolkit found. Rate limit not publicly documented; marked unknown."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Vonage API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://developer.vonage.com/en/documentation",
+    "https://developer.vonage.com/en/getting-started/overview"
+  ],
+  "llm_model": "openai/gpt-oss-120b",
+  "llm_prompt_tokens": 3220,
+  "llm_completion_tokens": 391,
+  "llm_reasoning_tokens": 172,
+  "generated_at": "2026-08-18T06:34:52.403011+00:00"
+}

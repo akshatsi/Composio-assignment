@@ -1,0 +1,39 @@
+{
+  "app_id": 38,
+  "requested_app_name": "Pinterest",
+  "source_category": "Marketing, Ads, Email and Social",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Pinterest",
+    "canonical_url": "https://developers.pinterest.com/",
+    "category": "other",
+    "one_liner": "Access Pinterest content, ads, and analytics via a REST API using OAuth2.",
+    "auth_methods": [
+      "oauth2"
+    ],
+    "self_serve": "no_gated",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "no",
+    "composio_toolkit_exists": "yes",
+    "buildability_verdict": "moderate",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "unknown",
+    "evidence_url": "https://developers.pinterest.com/",
+    "confidence": 0.62,
+    "notes": "API requires OAuth2 app registration and trial access request, indicating a gated self‑serve flow. Docs list many endpoints across content, ads, and analytics, suggesting >50 top‑level actions. No public MCP server found. Composio catalog lists a Pinterest toolkit. Rate limits are not clearly documented publicly."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Pinterest API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://developers.pinterest.com/",
+    "https://github.com/pinterest/api-quickstart/"
+  ],
+  "llm_model": "openai/gpt-oss-120b",
+  "llm_prompt_tokens": 3017,
+  "llm_completion_tokens": 378,
+  "llm_reasoning_tokens": 181,
+  "generated_at": "2026-08-18T06:38:39.042045+00:00"
+}

@@ -1,0 +1,39 @@
+{
+  "app_id": 40,
+  "requested_app_name": "SendGrid",
+  "source_category": "Marketing, Ads, Email and Social",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "SendGrid",
+    "canonical_url": "https://www.twilio.com/docs/sendgrid",
+    "category": "communication",
+    "one_liner": "Send transactional and marketing email via SendGrid's REST API.",
+    "auth_methods": [
+      "api_key"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "no",
+    "composio_toolkit_exists": "yes",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "strict",
+    "evidence_url": "https://www.twilio.com/docs/sendgrid/for-developers",
+    "confidence": 0.9,
+    "notes": "Auth uses Bearer API key (Authorization header). Signup is self‑serve with free tier (100 emails/day). Docs list >50 top‑level endpoints (mail, templates, contacts, campaigns, stats, webhooks, etc.). No known MCP server. Composio toolkit listed for SendGrid. Rate limits are low on free tier, thus strict."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "SendGrid API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://www.twilio.com/docs/sendgrid/for-developers",
+    "https://www.twilio.com/docs/sendgrid/api-reference"
+  ],
+  "llm_model": "openai/gpt-oss-120b",
+  "llm_prompt_tokens": 3439,
+  "llm_completion_tokens": 566,
+  "llm_reasoning_tokens": 356,
+  "generated_at": "2026-08-18T06:39:32.803838+00:00"
+}

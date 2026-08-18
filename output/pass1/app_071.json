@@ -1,0 +1,40 @@
+{
+  "app_id": 71,
+  "requested_app_name": "Notion",
+  "source_category": "Productivity and Project Management",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Notion",
+    "canonical_url": "https://developers.notion.com",
+    "category": "productivity",
+    "one_liner": "Read and write Notion pages, databases, and blocks via REST API with OAuth2 or internal integration tokens.",
+    "auth_methods": [
+      "oauth2",
+      "api_key"
+    ],
+    "self_serve": "freemium",
+    "api_surface_breadth": "medium_10-50",
+    "mcp_exists": "yes",
+    "composio_toolkit_exists": "yes",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "moderate",
+    "evidence_url": "https://developers.notion.com/reference/intro",
+    "confidence": 0.95,
+    "notes": "Rate limit is 3 req/s per integration per page. MCP server: github.com/makenotion/notion-mcp-server (official). Auth uses internal integration tokens (acting as api_key) or OAuth2. Public connections require security review for Marketplace, but self-serve creation is possible for 'Selected workspaces only'. API endpoints cover Pages, Databases, Blocks, Users, Comments, Search, etc., fitting the 10-50 range."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Notion API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://developers.notion.com/reference/intro",
+    "https://developers.notion.com/guides/get-started/overview"
+  ],
+  "llm_model": "qwen/qwen3.6-27b",
+  "llm_prompt_tokens": 3289,
+  "llm_completion_tokens": 304,
+  "llm_reasoning_tokens": 0,
+  "generated_at": "2026-08-18T06:52:13.266965+00:00"
+}

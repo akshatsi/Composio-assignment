@@ -1,0 +1,39 @@
+{
+  "app_id": 64,
+  "requested_app_name": "Cloudflare",
+  "source_category": "Developer, Infra and Data platforms",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Cloudflare",
+    "canonical_url": "https://developers.cloudflare.com/api/",
+    "category": "devtools",
+    "one_liner": "Programmatically manage DNS zones, SSL certificates, load balancers, firewall rules, and analytics via a comprehensiv...",
+    "auth_methods": [
+      "api_key"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "yes",
+    "composio_toolkit_exists": "yes",
+    "buildability_verdict": "easy",
+    "pricing_model": "free",
+    "rate_limit_tier": "generous",
+    "evidence_url": "https://developers.cloudflare.com/fundamentals/api/get-started/",
+    "confidence": 0.95,
+    "notes": "Cloudflare uses API Tokens (Bearer) or Legacy API Keys for authentication. The API is vast (100s of endpoints across accounts, zones, load balancers, cache, SSL, etc., fitting 'broad_50+'). It is fully self-serve with a free tier. Rate limits vary by product but are generally generous for standard usage (e.g., zone operations allow reasonable bursts, API requests have high daily limits or per-second limits that sum to >1000/day). Composio lists 'cloudflare'. Community MCP servers exist (e.g., anthromagnetic/cloudflare-mcp). Auth method mapped to 'api_key' as tokens are scoped keys passed via header, fitting the enum best."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Cloudflare API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://developers.cloudflare.com/api/",
+    "https://developers.cloudflare.com/fundamentals/api/get-started/"
+  ],
+  "llm_model": "qwen/qwen3.6-27b",
+  "llm_prompt_tokens": 3198,
+  "llm_completion_tokens": 346,
+  "llm_reasoning_tokens": 0,
+  "generated_at": "2026-08-18T06:48:50.990176+00:00"
+}

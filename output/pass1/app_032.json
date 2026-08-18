@@ -1,0 +1,39 @@
+{
+  "app_id": 32,
+  "requested_app_name": "Meta Ads",
+  "source_category": "Marketing, Ads, Email and Social",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Meta Ads",
+    "canonical_url": "https://developers.facebook.com/docs/marketing-api",
+    "category": "other",
+    "one_liner": "Create and manage Meta advertising campaigns, ad sets, and ads via the Graph Marketing API.",
+    "auth_methods": [
+      "oauth2"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "unknown",
+    "composio_toolkit_exists": "yes",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "moderate",
+    "evidence_url": "https://developers.facebook.com/docs/marketing-api",
+    "confidence": 0.85,
+    "notes": "Auth uses OAuth2 access tokens (see API examples). Signup for a developer app provides self‑serve API keys. Docs enumerate many endpoints (campaigns, adsets, ads, insights, etc.) suggesting >50 top‑level actions. Rate limit info in error codes shows limits but not exact numbers, classified as moderate. No widely known MCP server found; searched \"Meta Ads MCP server\" with no results. Composio toolkit listed under slug metaads."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Meta Ads API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://developers.facebook.com/docs/marketing-api/reference/ad-account/ads/",
+    "https://developers.facebook.com/docs/marketing-api/get-started/basic-ad-creation/"
+  ],
+  "llm_model": "openai/gpt-oss-120b",
+  "llm_prompt_tokens": 3298,
+  "llm_completion_tokens": 489,
+  "llm_reasoning_tokens": 256,
+  "generated_at": "2026-08-18T06:35:20.947924+00:00"
+}

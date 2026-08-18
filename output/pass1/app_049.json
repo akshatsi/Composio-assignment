@@ -1,0 +1,39 @@
+{
+  "app_id": 49,
+  "requested_app_name": "Amazon Selling Partner",
+  "source_category": "Ecommerce",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Amazon Selling Partner API (SP-API)",
+    "canonical_url": "https://developer-docs.amazon.com/sp-api",
+    "category": "ecommerce",
+    "one_liner": "REST API for programmatic access to Amazon selling partner data including orders, inventory, and payments.",
+    "auth_methods": [
+      "oauth2"
+    ],
+    "self_serve": "no_gated",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "no",
+    "composio_toolkit_exists": "no",
+    "buildability_verdict": "moderate",
+    "pricing_model": "free",
+    "rate_limit_tier": "strict",
+    "evidence_url": "https://developer-docs.amazon.com/sp-api",
+    "confidence": 0.95,
+    "notes": "Auth requires Login with Amazon (LWA) OAuth2 for access tokens and dual-signature (LWA token + Sigv4) or Guard implementation. Access to the API is gated behind the 'Brand Registry' approval process or specific application review, making it 'no_gated' for ad-hoc developers. Surface area is vast (Catalog, Orders, FBA, Finances, etc.). Rate limits are strict and vary by endpoint, often calculated on a per-ASIN or per-order basis, requiring exponential backoff. Composio check yielded no results. No official MCP server found."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Amazon Selling Partner API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://developer-docs.amazon/sp-api",
+    "https://developer-docs.amazon/"
+  ],
+  "llm_model": "qwen/qwen3.6-27b",
+  "llm_prompt_tokens": 2974,
+  "llm_completion_tokens": 320,
+  "llm_reasoning_tokens": 0,
+  "generated_at": "2026-08-18T06:42:08.979114+00:00"
+}

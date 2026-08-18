@@ -1,0 +1,39 @@
+{
+  "app_id": 85,
+  "requested_app_name": "iPayX",
+  "source_category": "Finance and Fintech",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "iPayX",
+    "canonical_url": "https://github.com/iPAYX-Technologies/mcp-fx-audit",
+    "category": "finance",
+    "one_liner": "MCP server for forensic auditing of foreign exchange transactions to detect hidden bank fees and spreads.",
+    "auth_methods": [
+      "api_key"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "narrow_<10",
+    "mcp_exists": "yes",
+    "composio_toolkit_exists": "no",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "moderate",
+    "evidence_url": "https://github.com/iPAYX-Technologies/mcp-fx-audit",
+    "confidence": 0.9,
+    "notes": "The target 'iPayX' refers specifically to the MCP server for FX auditing hosted on GitHub and ipayx.ai, distinct from other payment gateways named iPay. The README explicitly defines methods: `check_fx_rate` (Free), `audit_transaction` (3 free/month), and `full_forensic_report` (Bearer token/Per report). Auth is None for basic tools, but API key (Bearer token) for advanced reports. Broadly considered 'api_key' for auth_methods as it's the primary gating mechanism for core value. Self-serve is 'yes' as signup is not required for basic usage and keys can be generated. Composio search returned no matches. MCP exists is 'yes' as the product is exclusively an MCP server."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "iPayX API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://github.com/iPAYX-Technologies/mcp-fx-audit",
+    "https://docs.i-pay.io/"
+  ],
+  "llm_model": "qwen/qwen3.6-27b",
+  "llm_prompt_tokens": 3398,
+  "llm_completion_tokens": 361,
+  "llm_reasoning_tokens": 0,
+  "generated_at": "2026-08-18T06:59:05.336026+00:00"
+}

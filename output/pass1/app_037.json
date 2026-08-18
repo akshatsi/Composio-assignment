@@ -1,0 +1,39 @@
+{
+  "app_id": 37,
+  "requested_app_name": "systeme.io",
+  "source_category": "Marketing, Ads, Email and Social",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "systeme.io",
+    "canonical_url": "https://developer.systeme.io/reference",
+    "category": "productivity",
+    "one_liner": "Manage contacts, tags, funnels and other Systeme.io resources via a REST API using an API key.",
+    "auth_methods": [
+      "api_key"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "unknown",
+    "composio_toolkit_exists": "unknown",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "unknown",
+    "evidence_url": "https://developer.systeme.io/reference",
+    "confidence": 0.73,
+    "notes": "Auth method and key generation described in docs. Self‑serve via dashboard settings. Docs list many resource sections (contacts, tags, funnels, etc.) suggesting >50 endpoints. No public mention of MCP servers or Composio toolkit. Rate‑limit headers documented but no explicit quota numbers, so rate_limit_tier set unknown. Pricing inferred from Systeme.io’s free tier offering limited features; API likely usable on free plan, hence freemium."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "systeme.io API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://developer.systeme.io/reference",
+    "https://developer.systeme.io/reference/api"
+  ],
+  "llm_model": "openai/gpt-oss-120b",
+  "llm_prompt_tokens": 3270,
+  "llm_completion_tokens": 407,
+  "llm_reasoning_tokens": 178,
+  "generated_at": "2026-08-18T06:38:23.731383+00:00"
+}

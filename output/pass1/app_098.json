@@ -1,0 +1,39 @@
+{
+  "app_id": 98,
+  "requested_app_name": "Mermaid CLI",
+  "source_category": "AI, Research and Media-native",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Mermaid CLI",
+    "canonical_url": "https://github.com/mermaid-js/mermaid-cli",
+    "category": "devtools",
+    "one_liner": "CLI and Node.js API to render Mermaid diagram definitions into static SVG, PNG, or PDF files using Puppeteer.",
+    "auth_methods": [
+      "none"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "narrow_<10",
+    "mcp_exists": "unknown",
+    "composio_toolkit_exists": "no",
+    "buildability_verdict": "easy",
+    "pricing_model": "free",
+    "rate_limit_tier": "generous",
+    "evidence_url": "https://github.com/mermaid-js/mermaid-cli",
+    "confidence": 0.95,
+    "notes": "Mermaid CLI is an open-source library/executable (MIT license), not a hosted SaaS API. It performs local rendering via a headless browser (Puppeteer). Therefore, there are no authentication methods, rate limits, or pricing tiers associated with a service backend. 'Auth methods' is 'none' as no credentials are required to run the tool. MCP server was not found in standard searches for 'mermaid-cli mcp server' (though general Mermaid integrations exist, a dedicated CLI server is not widely prominent). Composio search returned no matches."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Mermaid CLI API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://github.com/mermaid-js/mermaid-cli/",
+    "https://www.npmjs.com/package/@mermaid-js/mermaid-cli"
+  ],
+  "llm_model": "qwen/qwen3.6-27b",
+  "llm_prompt_tokens": 4776,
+  "llm_completion_tokens": 319,
+  "llm_reasoning_tokens": 0,
+  "generated_at": "2026-08-18T07:05:01.387814+00:00"
+}

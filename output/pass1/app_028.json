@@ -1,0 +1,39 @@
+{
+  "app_id": 28,
+  "requested_app_name": "WhatsApp Business",
+  "source_category": "Communications and Messaging",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "WhatsApp Business",
+    "canonical_url": "https://developers.facebook.com/docs/whatsapp/",
+    "category": "communication",
+    "one_liner": "Send and receive WhatsApp messages, calls and manage business accounts via Meta's Cloud API.",
+    "auth_methods": [
+      "oauth2"
+    ],
+    "self_serve": "freemium",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "unknown",
+    "composio_toolkit_exists": "yes",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "unknown",
+    "evidence_url": "https://developers.facebook.com/docs/whatsapp/",
+    "confidence": 0.7,
+    "notes": "Auth uses Meta access tokens (OAuth2). signup is self‑serve via Facebook developer portal but phone number approval required, so classified as freemium. Docs list many endpoints across Cloud, Business Management and Marketing APIs => broad. No official MCP server found. Composio lists a WhatsApp tool. Rate limits not publicly detailed, marked unknown."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "WhatsApp Business API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://developers.facebook.com/docs/whatsapp/",
+    "https://developers.facebook.com/docs/whatsapp/cloud-api/reference/"
+  ],
+  "llm_model": "openai/gpt-oss-120b",
+  "llm_prompt_tokens": 3302,
+  "llm_completion_tokens": 489,
+  "llm_reasoning_tokens": 275,
+  "generated_at": "2026-08-18T06:34:09.158638+00:00"
+}

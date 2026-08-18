@@ -1,0 +1,39 @@
+{
+  "app_id": 45,
+  "requested_app_name": "Magento (Adobe Commerce)",
+  "source_category": "Ecommerce",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Magento (Adobe Commerce)",
+    "canonical_url": "https://developer.adobe.com/commerce/webapi/",
+    "category": "ecommerce",
+    "one_liner": "Integrate and build headless applications on Adobe Commerce via REST and GraphQL APIs.",
+    "auth_methods": [
+      "api_key"
+    ],
+    "self_serve": "no_gated",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "no",
+    "composio_toolkit_exists": "no",
+    "buildability_verdict": "moderate",
+    "pricing_model": "enterprise_only",
+    "rate_limit_tier": "unknown",
+    "evidence_url": "https://developer.adobe.com/commerce/webapi/",
+    "confidence": 0.62,
+    "notes": "Auth uses integration tokens (treated as API keys) and optional OAuth1; no public self‑serve signup, requires own Commerce instance. API docs list many endpoints (>50). No known MCP server or Composio toolkit. Rate limits not publicly documented."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Magento (Adobe Commerce) API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://developer.adobe.com/commerce/webapi/",
+    "https://developer.adobe.com/commerce/docs/"
+  ],
+  "llm_model": "openai/gpt-oss-120b",
+  "llm_prompt_tokens": 2890,
+  "llm_completion_tokens": 425,
+  "llm_reasoning_tokens": 226,
+  "generated_at": "2026-08-18T06:41:06.565663+00:00"
+}

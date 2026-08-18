@@ -1,0 +1,39 @@
+{
+  "app_id": 55,
+  "requested_app_name": "Apify",
+  "source_category": "Data, SEO and Scraping",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Apify",
+    "canonical_url": "https://docs.apify.com/api/v2",
+    "category": "data",
+    "one_liner": "Programmatically run web scraping and automation actors, and retrieve structured data from storage via REST API.",
+    "auth_methods": [
+      "api_key"
+    ],
+    "self_serve": "freemium",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "yes",
+    "composio_toolkit_exists": "yes",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "unknown",
+    "evidence_url": "https://docs.apify.com/api/v2/getting-started",
+    "confidence": 0.95,
+    "notes": "Authentication is primarily API token (Bearer or query param). Self-serve signup is possible with a free tier ('Freemium' pricing model: free credits upon signup, then pay-as-you-go). API surface is broad with endpoints for Actors, Storages (Datasets, KV stores, Request Queues), Webhooks, Users, etc. (count >50 distinct resources/endpoints). MCP server exists (official/community highly active). Composio lists 'apify' toolkit. Specific rate limits (req/sec) were not explicitly detailed in the fetched snippet, but standard REST behavior applies."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Apify API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://docs.apify.com/api/v2",
+    "https://docs.apify.com/api/v2/getting-started"
+  ],
+  "llm_model": "qwen/qwen3.6-27b",
+  "llm_prompt_tokens": 3525,
+  "llm_completion_tokens": 324,
+  "llm_reasoning_tokens": 0,
+  "generated_at": "2026-08-18T06:45:12.365284+00:00"
+}

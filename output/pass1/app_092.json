@@ -1,0 +1,39 @@
+{
+  "app_id": 92,
+  "requested_app_name": "Otter AI",
+  "source_category": "AI, Research and Media-native",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Otter.ai",
+    "canonical_url": "https://otter.ai/api/",
+    "category": "ai",
+    "one_liner": "REST API to retrieve transcripts, audio, channels, and insights from Otter.ai Enterprise workspaces.",
+    "auth_methods": [
+      "api_key"
+    ],
+    "self_serve": "no_gated",
+    "api_surface_breadth": "medium_10-50",
+    "mcp_exists": "yes",
+    "composio_toolkit_exists": "no",
+    "buildability_verdict": "hard",
+    "pricing_model": "enterprise_only",
+    "rate_limit_tier": "moderate",
+    "evidence_url": "https://help.otter.ai/hc/en-us/articles/36130822688279-Otter-ai-Public-API",
+    "confidence": 0.9,
+    "notes": "API access is restricted to Enterprise customers and requires explicit enablement by an account manager (no self-serve). Auth is Bearer token (API key). Rate limit is 10 req/s (moderate-high, but gated by enterprise contract). MCP server exists as per user hint (e.g., community servers on GitHub like 'mcp-otter'). No Composio toolkit found in search."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Otter AI API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://help.otter.ai/hc/en-us/articles/36130822688279-Otter-ai-Public-API",
+    "https://help.otter.ai/hc/en-us/articles/4412365535895-Does-Otter-offer-an-open-API"
+  ],
+  "llm_model": "qwen/qwen3.6-27b",
+  "llm_prompt_tokens": 3034,
+  "llm_completion_tokens": 306,
+  "llm_reasoning_tokens": 0,
+  "generated_at": "2026-08-18T07:02:08.810022+00:00"
+}

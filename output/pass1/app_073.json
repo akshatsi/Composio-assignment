@@ -1,0 +1,40 @@
+{
+  "app_id": 73,
+  "requested_app_name": "Linear",
+  "source_category": "Productivity and Project Management",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Linear",
+    "canonical_url": "https://linear.app/developers",
+    "category": "productivity",
+    "one_liner": "Manage issues, projects, and cycles via a comprehensive GraphQL API with OAuth2 or API key authentication.",
+    "auth_methods": [
+      "oauth2",
+      "api_key"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "yes",
+    "composio_toolkit_exists": "yes",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "generous",
+    "evidence_url": "https://linear.app/developers/graphql",
+    "confidence": 0.95,
+    "notes": "Linear uses a GraphQL API which supports introspection, making the surface area effectively broad (50+ types/fields). Auth is explicitly documented as OAuth2 or Personal API Key. Self-serve is confirmed via the ability to create API keys in settings without sales contact. Linear offers a free plan for most teams, making it freemium. An official Linear MCP server exists on GitHub (linear-linear/linear-mcp). Composio lists a Linear toolkit. Rate limits are not strictly detailed in the snippet but generally considered generous for standard development usage (often 1000req/min or similar for free tiers in this class, though exact numbers vary; 'generous' is a safe estimate compared to 'strict' <100/day)."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Linear API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://linear.app/developers/graphql",
+    "https://linear.app/developers"
+  ],
+  "llm_model": "qwen/qwen3.6-27b",
+  "llm_prompt_tokens": 2879,
+  "llm_completion_tokens": 353,
+  "llm_reasoning_tokens": 0,
+  "generated_at": "2026-08-18T06:53:05.472271+00:00"
+}

@@ -1,0 +1,39 @@
+{
+  "app_id": 90,
+  "requested_app_name": "PitchBook",
+  "source_category": "Finance and Fintech",
+  "pass_number": 2,
+  "status": "ok",
+  "record": {
+    "app_name": "PitchBook",
+    "canonical_url": "https://pitchbook.com",
+    "category": "data",
+    "one_liner": "Provides contract-based REST access to PitchBook financial and company data via an authenticated API.",
+    "auth_methods": [
+      "unknown"
+    ],
+    "self_serve": "no_gated",
+    "api_surface_breadth": "unknown",
+    "mcp_exists": "no",
+    "composio_toolkit_exists": "unknown",
+    "buildability_verdict": "hard",
+    "pricing_model": "paid_only",
+    "rate_limit_tier": "unknown",
+    "evidence_url": "https://pitchbook.com/blog/what-is-direct-data",
+    "confidence": 0.4,
+    "notes": "PitchBook Direct Data requires a commercial contract and API key provisioning by the Direct Data team. No public self‑serve signup or documented endpoint list is available. No MCP server or Composio toolkit found."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "PitchBook API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://scrapegraphai.com/blog/pitchbook-api",
+    "https://pitchbook.com/blog/what-is-direct-data"
+  ],
+  "llm_model": "openai/gpt-oss-20b",
+  "llm_prompt_tokens": 3451,
+  "llm_completion_tokens": 639,
+  "llm_reasoning_tokens": 466,
+  "generated_at": "2026-08-18T09:33:53.820456+00:00"
+}

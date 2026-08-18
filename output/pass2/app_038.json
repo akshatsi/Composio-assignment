@@ -1,0 +1,39 @@
+{
+  "app_id": 38,
+  "requested_app_name": "Pinterest",
+  "source_category": "Marketing, Ads, Email and Social",
+  "pass_number": 2,
+  "status": "ok",
+  "record": {
+    "app_name": "Pinterest",
+    "canonical_url": "https://developers.pinterest.com/",
+    "category": "other",
+    "one_liner": "Access Pins, boards, ads, and catalogs with Pinterest's REST API.",
+    "auth_methods": [
+      "oauth2"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "no",
+    "composio_toolkit_exists": "unknown",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "moderate",
+    "evidence_url": "https://developers.pinterest.com/",
+    "confidence": 0.85,
+    "notes": "Self-serve sign-up via developer dashboard; OAuth2 authentication; Sandbox environment for free tier; no public MCP server found; Composio toolkit status uncertain."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Pinterest API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://developers.pinterest.com/",
+    "https://developers.pinterest.com/docs/sdk/"
+  ],
+  "llm_model": "openai/gpt-oss-20b",
+  "llm_prompt_tokens": 2683,
+  "llm_completion_tokens": 1217,
+  "llm_reasoning_tokens": 1053,
+  "generated_at": "2026-08-18T09:24:56.850233+00:00"
+}

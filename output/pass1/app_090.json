@@ -1,0 +1,39 @@
+{
+  "app_id": 90,
+  "requested_app_name": "PitchBook",
+  "source_category": "Finance and Fintech",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "PitchBook",
+    "canonical_url": "https://pitchbook.com/blog/what-is-direct-data",
+    "category": "data",
+    "one_liner": "REST API for retrieving private-market data entities via enterprise contract-only Direct Data product.",
+    "auth_methods": [
+      "unknown"
+    ],
+    "self_serve": "no_gated",
+    "api_surface_breadth": "unknown",
+    "mcp_exists": "no",
+    "composio_toolkit_exists": "no",
+    "buildability_verdict": "blocked",
+    "pricing_model": "enterprise_only",
+    "rate_limit_tier": "unknown",
+    "evidence_url": "https://pitchbook.com/blog/what-is-direct-data",
+    "confidence": 0.9,
+    "notes": "PitchBook API is part of 'Direct Data', an enterprise-only product. Access requires a commercial agreement and provisioning by PitchBook's team. No public self-serve signup, no public API docs, and no fixed pricing. Base URL is api.pitchbook.com but authenticated request shapes are not publicly documented. Auth method is stated vaguely as 'API key or authentication token' so listed as unknown. No MCP or Composio toolkit found."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "PitchBook API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://pitchbook.com/blog/what-is-direct-data",
+    "https://scrapegraphai.com/blog/pitchbook-api"
+  ],
+  "llm_model": "qwen/qwen3.6-27b",
+  "llm_prompt_tokens": 3308,
+  "llm_completion_tokens": 276,
+  "llm_reasoning_tokens": 0,
+  "generated_at": "2026-08-18T07:01:13.590295+00:00"
+}

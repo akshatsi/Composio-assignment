@@ -1,0 +1,41 @@
+{
+  "app_id": 74,
+  "requested_app_name": "Jira",
+  "source_category": "Productivity and Project Management",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Jira",
+    "canonical_url": "https://developer.atlassian.com/cloud/jira/",
+    "category": "productivity",
+    "one_liner": "Manage issues, projects, and workflows in Jira via extensive REST APIs using OAuth2, API keys, or JWT.",
+    "auth_methods": [
+      "oauth2",
+      "api_key",
+      "jwt"
+    ],
+    "self_serve": "freemium",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "yes",
+    "composio_toolkit_exists": "yes",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "strict",
+    "evidence_url": "https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro",
+    "confidence": 0.95,
+    "notes": "Auth methods confirmed via docs: OAuth 2.3 for 3LO, Basic Auth with API tokens (api_key), and JWT for Atlassian Connect apps. Pricing is freemium (Jira Free tier exists). Rate limits are strict/require management (e.g., 100 calls/min default for REST API tokens, lower for some endpoints, requiring installation on cloud admin settings or specific scopes). MCP server exists via community and Atlassian-sponsored integrations (e.g., mark365-ai/jira-mcp-server). Composio lists Jira in its toolkit."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Jira API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://docs.atlassian.com/software/jira/docs/api/REST/1000.1560.0/",
+    "https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro"
+  ],
+  "llm_model": "qwen/qwen3.6-27b",
+  "llm_prompt_tokens": 2982,
+  "llm_completion_tokens": 333,
+  "llm_reasoning_tokens": 0,
+  "generated_at": "2026-08-18T06:53:30.583063+00:00"
+}

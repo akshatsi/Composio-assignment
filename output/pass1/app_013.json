@@ -1,0 +1,39 @@
+{
+  "app_id": 13,
+  "requested_app_name": "Freshdesk",
+  "source_category": "Support and Helpdesk",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Freshdesk",
+    "canonical_url": "https://developer.freshdesk.com/api/",
+    "category": "crm",
+    "one_liner": "Manage tickets, contacts, and helpdesk data via Freshdesk's REST API.",
+    "auth_methods": [
+      "basic_auth"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "unknown",
+    "composio_toolkit_exists": "yes",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "moderate",
+    "evidence_url": "https://developer.freshdesk.com/api/",
+    "confidence": 0.9,
+    "notes": "Auth: Basic Auth with API key documented. Self‑serve: API key available in account settings. Endpoint list shows >50 top‑level actions, so broad. Rate limit page mentions calls per hour, fitting moderate tier. No clear public MCP server found (unknown). Composio catalog lists Freshdesk tool (slug freshdesk)."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Freshdesk API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://developers.freshdesk.com/",
+    "https://developer.freshdesk.com/api/"
+  ],
+  "llm_model": "openai/gpt-oss-120b",
+  "llm_prompt_tokens": 3035,
+  "llm_completion_tokens": 358,
+  "llm_reasoning_tokens": 153,
+  "generated_at": "2026-08-18T06:29:13.229701+00:00"
+}

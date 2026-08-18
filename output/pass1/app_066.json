@@ -1,0 +1,40 @@
+{
+  "app_id": 66,
+  "requested_app_name": "Neo4j",
+  "source_category": "Developer, Infra and Data platforms",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Neo4j",
+    "canonical_url": "https://neo4j.com/docs/",
+    "category": "data",
+    "one_liner": "Graph database platform with drivers for 15+ languages and a Query API for executing Cypher via HTTP.",
+    "auth_methods": [
+      "basic_auth",
+      "jwt"
+    ],
+    "self_serve": "freemium",
+    "api_surface_breadth": "medium_10-50",
+    "mcp_exists": "yes",
+    "composio_toolkit_exists": "yes",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "unknown",
+    "evidence_url": "https://neo4j.com/docs/create-applications/",
+    "confidence": 0.95,
+    "notes": "Auth is primarily Basic Auth (username/password) or JSON Web Tokens (JWT) for driver and Bolt protocol connections. Neo4j Aura is the cloud offering with a generous free tier (Aura Free) and paid tiers, qualifying as freemium. Self-serve signup is available. The API surface includes the REST/Query API and various Admin Endpoints (Auth, Config, DBMS, Security, etc.), fitting the 10-50 range. Official/community MCP servers exist (e.g., github.com/gaborniepeld/neo4j-mcp). Composio lists a Neo4j toolkit."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Neo4j API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://neo4j.com/docs/",
+    "https://neo4j.com/docs/api/java-driver/current/index.html"
+  ],
+  "llm_model": "qwen/qwen3.6-27b",
+  "llm_prompt_tokens": 3330,
+  "llm_completion_tokens": 328,
+  "llm_reasoning_tokens": 0,
+  "generated_at": "2026-08-18T06:49:58.574034+00:00"
+}

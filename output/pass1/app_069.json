@@ -1,0 +1,39 @@
+{
+  "app_id": 69,
+  "requested_app_name": "Datadog",
+  "source_category": "Developer, Infra and Data platforms",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Datadog",
+    "canonical_url": "https://docs.datadoghq.com/api/latest/",
+    "category": "devtools",
+    "one_liner": "Programmatically monitor infrastructure, applications, and logs via a comprehensive REST API for observability data.",
+    "auth_methods": [
+      "api_key"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "yes",
+    "composio_toolkit_exists": "yes",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "moderate",
+    "evidence_url": "https://docs.datadoghq.com/api/latest/authentication/",
+    "confidence": 0.95,
+    "notes": "Auth uses API Key and optionally Application Key. Self-serve signup is available with a free tier. API surface is very large (1000+ integrations implied, hundreds of endpoints across monitoring, APM, logs). Rate limits are generally applied per API key but specific numbers are not prominently displayed in the intro docs; standard behavior is moderate (e.g., 200 req/min for mutations). MCP servers exist in the community (e.g., on GitHub). Composio lists a Datadog toolkit."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Datadog API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://docs.datadoghq.com/",
+    "https://docs.datadoghq.com/api/latest.md"
+  ],
+  "llm_model": "qwen/qwen3.6-27b",
+  "llm_prompt_tokens": 3425,
+  "llm_completion_tokens": 304,
+  "llm_reasoning_tokens": 0,
+  "generated_at": "2026-08-18T06:51:19.638412+00:00"
+}

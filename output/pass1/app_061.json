@@ -1,0 +1,40 @@
+{
+  "app_id": 61,
+  "requested_app_name": "GitHub",
+  "source_category": "Developer, Infra and Data platforms",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "GitHub",
+    "canonical_url": "https://docs.github.com/en/rest?latest=",
+    "category": "devtools",
+    "one_liner": "Interact with repositories, issues, pull requests and more via GitHub's REST and GraphQL APIs.",
+    "auth_methods": [
+      "oauth2",
+      "api_key",
+      "jwt"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "unknown",
+    "composio_toolkit_exists": "yes",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "generous",
+    "evidence_url": "https://docs.github.com/en/rest?latest=",
+    "confidence": 0.9,
+    "notes": "Auth methods from https://docs.github.com/en/rest/authentication/authenticating-to-the-rest-api. Endpoint count inferred from extensive REST docs (hundreds of endpoints). Composio toolkit confirmed via slug list. No clear public MCP server found; marked unknown. Rate limits described in REST docs (5000 requests per hour for authenticated users)."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "GitHub API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://docs.github.com/en/rest?latest=",
+    "https://docs.github.com/en/graphql"
+  ],
+  "llm_prompt_tokens": 3351,
+  "llm_completion_tokens": 393,
+  "llm_reasoning_tokens": 175,
+  "generated_at": "2026-08-18T06:14:13.500919+00:00"
+}

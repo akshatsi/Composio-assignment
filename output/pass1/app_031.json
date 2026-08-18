@@ -1,0 +1,39 @@
+{
+  "app_id": 31,
+  "requested_app_name": "Google Ads",
+  "source_category": "Marketing, Ads, Email and Social",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Google Ads",
+    "canonical_url": "https://developers.google.com/google-ads/api",
+    "category": "other",
+    "one_liner": "Programmatically manage Google Ads accounts, campaigns, and reporting via REST/gRPC API.",
+    "auth_methods": [
+      "oauth2"
+    ],
+    "self_serve": "no_gated",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "no",
+    "composio_toolkit_exists": "yes",
+    "buildability_verdict": "moderate",
+    "pricing_model": "free",
+    "rate_limit_tier": "moderate",
+    "evidence_url": "https://developers.google.com/google-ads/api/docs/authentication",
+    "confidence": 0.85,
+    "notes": "Auth uses OAuth2 bearer token plus developer-token header (not a standard API key). Requires developer token approval, hence no_gated. API has >50 services, so broad. No known MCP server. Composio lists a toolkit at slug googleads. Rate limits not publicly quantified; docs show per-customer quotas, assumed moderate."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Google Ads API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://developers.google.com/google-ads/api",
+    "https://developers.google.com/google-ads/api/docs/concepts/overview"
+  ],
+  "llm_model": "openai/gpt-oss-120b",
+  "llm_prompt_tokens": 2708,
+  "llm_completion_tokens": 514,
+  "llm_reasoning_tokens": 303,
+  "generated_at": "2026-08-18T06:35:04.074674+00:00"
+}

@@ -1,0 +1,40 @@
+{
+  "app_id": 71,
+  "requested_app_name": "Notion",
+  "source_category": "Productivity and Project Management",
+  "pass_number": 2,
+  "status": "ok",
+  "record": {
+    "app_name": "Notion",
+    "canonical_url": "https://developers.notion.com",
+    "category": "productivity",
+    "one_liner": "Read, write, and manage pages, databases, and users in a Notion workspace via a REST API using API key or OAuth 2.0.",
+    "auth_methods": [
+      "oauth2",
+      "api_key"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "yes",
+    "composio_toolkit_exists": "yes",
+    "buildability_verdict": "easy",
+    "pricing_model": "free",
+    "rate_limit_tier": "generous",
+    "evidence_url": "https://developers.notion.com/reference/intro",
+    "confidence": 0.93,
+    "notes": "MCP server available at https://github.com/makenotion/notion-mcp-server; Composio toolkit listed at composio.dev/tools/notion."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Notion API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://developers.notion.com/reference/intro",
+    "https://developers.notion.com/guides/get-started/overview"
+  ],
+  "llm_model": "openai/gpt-oss-20b",
+  "llm_prompt_tokens": 3513,
+  "llm_completion_tokens": 1335,
+  "llm_reasoning_tokens": 1152,
+  "generated_at": "2026-08-18T09:30:51.423846+00:00"
+}

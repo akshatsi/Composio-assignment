@@ -1,0 +1,39 @@
+{
+  "app_id": 20,
+  "requested_app_name": "Gladly",
+  "source_category": "Support and Helpdesk",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Gladly",
+    "canonical_url": "https://developer.gladly.com/rest/",
+    "category": "crm",
+    "one_liner": "Access and manage Gladly customer service data via REST API.",
+    "auth_methods": [
+      "basic_auth"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "unknown",
+    "mcp_exists": "unknown",
+    "composio_toolkit_exists": "unknown",
+    "buildability_verdict": "easy",
+    "pricing_model": "unknown",
+    "rate_limit_tier": "unknown",
+    "evidence_url": "https://developer.gladly.com/rest/",
+    "confidence": 0.8,
+    "notes": "Auth method inferred from docs stating token‑based HTTP Basic scheme. Self‑serve confirmed by ability to generate API tokens in UI. No explicit endpoint count found, so api_surface_breadth unknown. No public info on MCP servers or Composio toolkit. Pricing and rate‑limit details not publicly documented."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Gladly API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://developer.gladly.com/rest/",
+    "https://github.com/gladly/rest-api-examples"
+  ],
+  "llm_model": "openai/gpt-oss-120b",
+  "llm_prompt_tokens": 3271,
+  "llm_completion_tokens": 512,
+  "llm_reasoning_tokens": 323,
+  "generated_at": "2026-08-18T06:31:48.575718+00:00"
+}

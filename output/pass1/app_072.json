@@ -1,0 +1,40 @@
+{
+  "app_id": 72,
+  "requested_app_name": "Airtable",
+  "source_category": "Productivity and Project Management",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Airtable",
+    "canonical_url": "https://airtable.com/developers/web/api",
+    "category": "productivity",
+    "one_liner": "Read, write, and manage records, tables, and schemas in Airtable bases via REST API with Bearer token or OAuth2.",
+    "auth_methods": [
+      "oauth2",
+      "api_key"
+    ],
+    "self_serve": "freemium",
+    "api_surface_breadth": "medium_10-50",
+    "mcp_exists": "yes",
+    "composio_toolkit_exists": "yes",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "moderate",
+    "evidence_url": "https://airtable.com/developers/web/api",
+    "confidence": 0.95,
+    "notes": "Auth uses Personal Access Tokens (API Key style) or OAuth 2.0. Rate limit is 5 req/s per base, 50 req/s total per user, which falls into 'moderate'. Composio lists 'airtable' in its toolkit. MCP servers exist (e.g., official or popular community ones like `airtable-mcp-server`). Freemium as API access is available on free plans but with restrictions compared to paid plans."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Airtable API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://support.airtable.com/docs/en/getting-started-with-airtables-web-api",
+    "https://airtable.com/developers/web/guides/personal-access-tokens"
+  ],
+  "llm_model": "qwen/qwen3.6-27b",
+  "llm_prompt_tokens": 3500,
+  "llm_completion_tokens": 303,
+  "llm_reasoning_tokens": 0,
+  "generated_at": "2026-08-18T06:52:41.186831+00:00"
+}

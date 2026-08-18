@@ -1,0 +1,39 @@
+{
+  "app_id": 97,
+  "requested_app_name": "higgsfield",
+  "source_category": "AI, Research and Media-native",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Higgsfield",
+    "canonical_url": "https://docs.higgsfield.ai",
+    "category": "ai",
+    "one_liner": "Async API for generating images, video, audio, and 3D content using 100+ models via REST, SDKs, or MCP.",
+    "auth_methods": [
+      "api_key"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "yes",
+    "composio_toolkit_exists": "no",
+    "buildability_verdict": "easy",
+    "pricing_model": "unknown",
+    "rate_limit_tier": "unknown",
+    "evidence_url": "https://docs.higgsfield.ai/docs",
+    "confidence": 0.9,
+    "notes": "Auth uses a custom 'Key {api_key}:{api_secret}' header format, mapped to 'api_key' enum. API surface is broad (>100 models). MCP server is confirmed at mcp.higgsfield.ai. Pricing and specific rate limits were not found in the provided docs, so set to unknown. Composio toolkit search returned no matches."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "higgsfield API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://docs.higgsfield.ai/docs",
+    "https://apis.io/providers/higgsfield/"
+  ],
+  "llm_model": "qwen/qwen3.6-27b",
+  "llm_prompt_tokens": 3545,
+  "llm_completion_tokens": 272,
+  "llm_reasoning_tokens": 0,
+  "generated_at": "2026-08-18T07:04:22.884104+00:00"
+}

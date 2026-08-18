@@ -1,0 +1,40 @@
+{
+  "app_id": 65,
+  "requested_app_name": "Supabase",
+  "source_category": "Developer, Infra and Data platforms",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Supabase",
+    "canonical_url": "https://supabase.com/docs",
+    "category": "devtools",
+    "one_liner": "Open-source Firebase alternative providing REST/WS APIs for Postgres DB, Auth, Storage, and Edge Functions.",
+    "auth_methods": [
+      "api_key",
+      "oauth2"
+    ],
+    "self_serve": "freemium",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "yes",
+    "composio_toolkit_exists": "yes",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "moderate",
+    "evidence_url": "https://supabase.com/docs/reference/api/introduction",
+    "confidence": 0.95,
+    "notes": "Data API uses Anon/Service API keys (API Key auth). Management API uses PATs or OAuth2. Rate limit for Management API is 120 req/min (moderate). Data API is tied to Postgres concurrency/limits, not a simple fixed HTTP rate limit, but is generally robust. Composio lists 'Supabase'. MCP servers exist in community (e.g., mavrise/supabase-mcp)."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Supabase API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://supabase.com/docs/reference/api/introduction",
+    "https://supabase.com/docs/guides/api/quickstart"
+  ],
+  "llm_model": "qwen/qwen3.6-27b",
+  "llm_prompt_tokens": 3409,
+  "llm_completion_tokens": 289,
+  "llm_reasoning_tokens": 0,
+  "generated_at": "2026-08-18T06:49:30.822835+00:00"
+}

@@ -1,0 +1,39 @@
+{
+  "app_id": 57,
+  "requested_app_name": "Bright Data",
+  "source_category": "Data, SEO and Scraping",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Bright Data",
+    "canonical_url": "https://docs.brightdata.com/api-reference/",
+    "category": "data",
+    "one_liner": "Managed proxy and web scraping infrastructure API for data extraction, SERP results, and browser automation.",
+    "auth_methods": [
+      "api_key"
+    ],
+    "self_serve": "no_gated",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "no",
+    "composio_toolkit_exists": "yes",
+    "buildability_verdict": "moderate",
+    "pricing_model": "paid_only",
+    "rate_limit_tier": "unknown",
+    "evidence_url": "https://docs.brightdata.com/api-reference/authentication",
+    "confidence": 0.9,
+    "notes": "Bright Data requires a credit card for activation; while signup is automated, it is effectively a paid trial/conversion flow rather than a free tier (pricing_model: paid_only). Authentication is strictly API Key (Bearer token) or native proxy credentials. The API surface is very broad, covering SERP, scraping, browser automation, datasets, and zone management (50+ endpoints/actions implied by the SDK and numerous product modules). Composio lists 'brightdata' in its toolkit catalog. No widely known official or community MCP server exists as of current knowledge."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Bright Data API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://docs.brightdata.com/api-reference/SDK",
+    "https://docs.brightdata.com/api-reference/authentication"
+  ],
+  "llm_model": "qwen/qwen3.6-27b",
+  "llm_prompt_tokens": 3406,
+  "llm_completion_tokens": 306,
+  "llm_reasoning_tokens": 0,
+  "generated_at": "2026-08-18T06:46:22.273729+00:00"
+}

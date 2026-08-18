@@ -1,0 +1,39 @@
+{
+  "app_id": 7,
+  "requested_app_name": "Zoho CRM",
+  "source_category": "CRM and Sales",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Zoho CRM",
+    "canonical_url": "https://www.zoho.com/crm/developer/docs/",
+    "category": "crm",
+    "one_liner": "Access and manage Zoho CRM data (modules, records, queries) via REST/GraphQL APIs.",
+    "auth_methods": [
+      "oauth2"
+    ],
+    "self_serve": "freemium",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "yes",
+    "composio_toolkit_exists": "yes",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "unknown",
+    "evidence_url": "https://www.zoho.com/crm/developer/docs/",
+    "confidence": 0.78,
+    "notes": "Auth via OAuth2 documented in register-client page; Zoho MCP referenced on developer site; Composio lists a Zoho toolkit; API catalog shows many endpoints (>50); rate‑limit details not publicly listed, so set unknown."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Zoho CRM API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://www.zoho.com/crm/developer/docs/",
+    "https://www.zoho.com/crm/developer/docs/api/v8/"
+  ],
+  "llm_model": "openai/gpt-oss-120b",
+  "llm_prompt_tokens": 2913,
+  "llm_completion_tokens": 445,
+  "llm_reasoning_tokens": 245,
+  "generated_at": "2026-08-18T06:26:37.261304+00:00"
+}

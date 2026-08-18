@@ -1,0 +1,40 @@
+{
+  "app_id": 21,
+  "requested_app_name": "Slack",
+  "source_category": "Communications and Messaging",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Slack",
+    "canonical_url": "https://docs.slack.dev/",
+    "category": "communication",
+    "one_liner": "Build interactive apps, bots and workflows on Slack via REST/Web APIs and event-driven integrations.",
+    "auth_methods": [
+      "oauth2",
+      "api_key"
+    ],
+    "self_serve": "freemium",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "no",
+    "composio_toolkit_exists": "yes",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "moderate",
+    "evidence_url": "https://docs.slack.dev/",
+    "confidence": 0.9,
+    "notes": "Auth: OAuth2 scopes and Bot/User tokens (treated as API keys) documented on Slack API site. Self‑serve signup via Slack App dashboard; free tier provides basic rate limits. >50 endpoints across Web API, Events API, SCIM, etc. No known public MCP server. Composio lists a Slack toolkit (composio.dev/tools/slack). Rate limits described in Slack API docs (≈1 req/sec per token, burst limits)."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Slack API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://docs.slack.dev/",
+    "https://docs.slack.dev/concepts/overview"
+  ],
+  "llm_model": "openai/gpt-oss-120b",
+  "llm_prompt_tokens": 3341,
+  "llm_completion_tokens": 456,
+  "llm_reasoning_tokens": 223,
+  "generated_at": "2026-08-18T06:32:06.408825+00:00"
+}

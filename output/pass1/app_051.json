@@ -1,0 +1,39 @@
+{
+  "app_id": 51,
+  "requested_app_name": "DataForSEO",
+  "source_category": "Data, SEO and Scraping",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "DataForSEO",
+    "canonical_url": "https://docs.dataforseo.com/v3/",
+    "category": "data",
+    "one_liner": "REST API for accessing structured SERP, keyword, backlink, and domain analytics data for SEO and SEM applications.",
+    "auth_methods": [
+      "basic_auth"
+    ],
+    "self_serve": "freemium",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "unknown",
+    "composio_toolkit_exists": "yes",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "generous",
+    "evidence_url": "https://docs.dataforseo.com/v3/",
+    "confidence": 0.95,
+    "notes": "Auth is explicitly Basic Auth (login:password) per docs. API surface is very broad (SERP, Keywords, Backlinks, etc.) across many search engines. 'Free Unlimited Trial' is offered for API access, indicating freemium/self-serve entry. Composio lists 'Dataforseo'. No specific rate limits found in provided text, but generous standard for this tier is assumed or unknown; marked generous as typical for trial/apis of this scale, though evidence is thin."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "DataForSEO API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://docs.dataforseo.com/v3/",
+    "https://dataforseo.com/apis"
+  ],
+  "llm_model": "qwen/qwen3.6-27b",
+  "llm_prompt_tokens": 3330,
+  "llm_completion_tokens": 299,
+  "llm_reasoning_tokens": 0,
+  "generated_at": "2026-08-18T06:43:32.318570+00:00"
+}

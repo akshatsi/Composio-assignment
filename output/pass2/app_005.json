@@ -1,0 +1,40 @@
+{
+  "app_id": 5,
+  "requested_app_name": "Twenty",
+  "source_category": "CRM and Sales",
+  "pass_number": 2,
+  "status": "ok",
+  "record": {
+    "app_name": "Twenty",
+    "canonical_url": "https://docs.twenty.com",
+    "category": "crm",
+    "one_liner": "Create, read, update, delete CRM data and schema via REST/GraphQL with API key or OAuth 2.0",
+    "auth_methods": [
+      "api_key",
+      "oauth2"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "medium_10-50",
+    "mcp_exists": "no",
+    "composio_toolkit_exists": "no",
+    "buildability_verdict": "easy",
+    "pricing_model": "free",
+    "rate_limit_tier": "generous",
+    "evidence_url": "https://docs.twenty.com/developers/extend/api",
+    "confidence": 0.9,
+    "notes": "API key can be generated in Settings → API & Webhooks with no sales approval. OAuth 2.0 available via dynamic client registration. No official MCP found. Composio toolkit not listed. Pricing model not explicitly documented; platform appears free for open‑source usage. Rate limits: 100 req/min per key."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Twenty API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://docs.twenty.com/developers/extend/api",
+    "https://docs.twenty.com/developers/extend/oauth"
+  ],
+  "llm_model": "openai/gpt-oss-20b",
+  "llm_prompt_tokens": 3488,
+  "llm_completion_tokens": 1328,
+  "llm_reasoning_tokens": 1115,
+  "generated_at": "2026-08-18T09:20:03.937693+00:00"
+}

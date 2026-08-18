@@ -1,0 +1,40 @@
+{
+  "app_id": 75,
+  "requested_app_name": "Asana",
+  "source_category": "Productivity and Project Management",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Asana",
+    "canonical_url": "https://developers.asana.com",
+    "category": "productivity",
+    "one_liner": "REST API for managing tasks, projects, and workflows; supports OAuth 2.0 and personal access tokens with a broad reso...",
+    "auth_methods": [
+      "oauth2",
+      "api_key"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "yes",
+    "composio_toolkit_exists": "yes",
+    "buildability_verdict": "easy",
+    "pricing_model": "free",
+    "rate_limit_tier": "moderate",
+    "evidence_url": "https://developers.asana.com/reference/rest-api-reference",
+    "confidence": 0.95,
+    "notes": "API uses Personal Access Tokens (modeled as api_key in schema for PATs) and OAuth 2.0. Self-serve via developer console. Rate limits are documented as strict buckets (e.g., 120 concurrent requests) but generally facilitate moderate daily usage; not strictly low-count. MCP servers exist (e.g., github.com/suekou/mcp-asana-server). Composio lists 'Asana' toolkit."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Asana API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://developers.asana.com/",
+    "https://developers.asana.com/reference/rest-api-reference"
+  ],
+  "llm_model": "qwen/qwen3.6-27b",
+  "llm_prompt_tokens": 3051,
+  "llm_completion_tokens": 291,
+  "llm_reasoning_tokens": 0,
+  "generated_at": "2026-08-18T06:54:07.941238+00:00"
+}

@@ -1,0 +1,40 @@
+{
+  "app_id": 26,
+  "requested_app_name": "Discord",
+  "source_category": "Communications and Messaging",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Discord",
+    "canonical_url": "https://docs.discord.com/developers",
+    "category": "communication",
+    "one_liner": "Create bots and integrations to send messages, manage servers, and handle events via Discord's REST and Gateway APIs.",
+    "auth_methods": [
+      "oauth2",
+      "api_key"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "unknown",
+    "composio_toolkit_exists": "yes",
+    "buildability_verdict": "easy",
+    "pricing_model": "free",
+    "rate_limit_tier": "moderate",
+    "evidence_url": "https://docs.discord.com/developers/intro",
+    "confidence": 0.9,
+    "notes": "Auth via bot token (treated as API key) and OAuth2 for user auth. API has >50 endpoints. No widely recognized MCP server found (unknown). Composio lists a Discord toolkit. Rate limits are per-route (~100 requests per 10 seconds), categorized as moderate."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Discord API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://docs.discord.com/developers/reference",
+    "https://github.com/discord/discord-api-docs"
+  ],
+  "llm_model": "openai/gpt-oss-120b",
+  "llm_prompt_tokens": 3376,
+  "llm_completion_tokens": 471,
+  "llm_reasoning_tokens": 270,
+  "generated_at": "2026-08-18T06:33:37.523768+00:00"
+}

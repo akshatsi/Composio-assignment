@@ -1,0 +1,39 @@
+{
+  "app_id": 23,
+  "requested_app_name": "Zoho Cliq",
+  "source_category": "Communications and Messaging",
+  "pass_number": 2,
+  "status": "ok",
+  "record": {
+    "app_name": "Zoho Cliq",
+    "canonical_url": "https://www.zoho.com/cliq",
+    "category": "communication",
+    "one_liner": "REST API for interacting with Zoho Cliq, enabling chat, message, bot, and settings operations via OAuth2.",
+    "auth_methods": [
+      "oauth2"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "no",
+    "composio_toolkit_exists": "no",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "unknown",
+    "evidence_url": "https://www.zoho.com/cliq/help/restapi/v3/introduction/",
+    "confidence": 0.85,
+    "notes": "No official MCP server found; no Composio toolkit listed; rate limits not publicly documented in the API guide."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Zoho Cliq API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://www.zoho.com/cliq/help/restapi/v3/introduction/",
+    "https://www.zoho.com/cliq/help/restapi/v2/introduction/"
+  ],
+  "llm_model": "openai/gpt-oss-20b",
+  "llm_prompt_tokens": 3575,
+  "llm_completion_tokens": 1128,
+  "llm_reasoning_tokens": 950,
+  "generated_at": "2026-08-18T09:23:12.443959+00:00"
+}

@@ -1,0 +1,921 @@
+{
+  "sample_size": 25,
+  "total_apps_in_dataset": 100,
+  "pct_of_dataset_independently_verified": 25.0,
+  "stage1_pass1_vs_ground_truth": {
+    "sample_size": 25,
+    "fields_scored": [
+      "auth_methods",
+      "self_serve",
+      "mcp_exists",
+      "buildability_verdict",
+      "category"
+    ],
+    "overall_pct": 61.6,
+    "per_field_pct": {
+      "auth_methods": 84.0,
+      "self_serve": 64.0,
+      "mcp_exists": 32.0,
+      "buildability_verdict": 60.0,
+      "category": 68.0
+    },
+    "mismatches": [
+      {
+        "app_id": 4,
+        "app_name": "Attio",
+        "wrong_fields": [
+          {
+            "field": "mcp_exists",
+            "pipeline_said": "unknown",
+            "truth": "yes"
+          }
+        ]
+      },
+      {
+        "app_id": 5,
+        "app_name": "Twenty",
+        "wrong_fields": [
+          {
+            "field": "mcp_exists",
+            "pipeline_said": "no",
+            "truth": "yes"
+          }
+        ]
+      },
+      {
+        "app_id": 14,
+        "app_name": "Front",
+        "wrong_fields": [
+          {
+            "field": "mcp_exists",
+            "pipeline_said": "unknown",
+            "truth": "yes"
+          }
+        ]
+      },
+      {
+        "app_id": 15,
+        "app_name": "Pylon",
+        "wrong_fields": [
+          {
+            "field": "self_serve",
+            "pipeline_said": "unknown",
+            "truth": "no_gated"
+          },
+          {
+            "field": "mcp_exists",
+            "pipeline_said": "unknown",
+            "truth": "yes"
+          },
+          {
+            "field": "buildability_verdict",
+            "pipeline_said": "easy",
+            "truth": "hard"
+          },
+          {
+            "field": "category",
+            "pipeline_said": "crm",
+            "truth": "communication"
+          }
+        ]
+      },
+      {
+        "app_id": 17,
+        "app_name": "Plain",
+        "wrong_fields": [
+          {
+            "field": "mcp_exists",
+            "pipeline_said": "no",
+            "truth": "yes"
+          },
+          {
+            "field": "category",
+            "pipeline_said": "crm",
+            "truth": "communication"
+          }
+        ]
+      },
+      {
+        "app_id": 19,
+        "app_name": "Gorgias",
+        "wrong_fields": [
+          {
+            "field": "mcp_exists",
+            "pipeline_said": "unknown",
+            "truth": "yes"
+          },
+          {
+            "field": "category",
+            "pipeline_said": "crm",
+            "truth": "communication"
+          }
+        ]
+      },
+      {
+        "app_id": 23,
+        "app_name": "Zoho Cliq",
+        "wrong_fields": [
+          {
+            "field": "mcp_exists",
+            "pipeline_said": "unknown",
+            "truth": "yes"
+          },
+          {
+            "field": "buildability_verdict",
+            "pipeline_said": "easy",
+            "truth": "moderate"
+          }
+        ]
+      },
+      {
+        "app_id": 24,
+        "app_name": "Lark (Larksuite)",
+        "wrong_fields": [
+          {
+            "field": "mcp_exists",
+            "pipeline_said": "unknown",
+            "truth": "yes"
+          },
+          {
+            "field": "category",
+            "pipeline_said": "communication",
+            "truth": "productivity"
+          }
+        ]
+      },
+      {
+        "app_id": 34,
+        "app_name": "GoHighLevel",
+        "wrong_fields": [
+          {
+            "field": "mcp_exists",
+            "pipeline_said": "no",
+            "truth": "yes"
+          },
+          {
+            "field": "buildability_verdict",
+            "pipeline_said": "easy",
+            "truth": "moderate"
+          }
+        ]
+      },
+      {
+        "app_id": 38,
+        "app_name": "Pinterest",
+        "wrong_fields": [
+          {
+            "field": "mcp_exists",
+            "pipeline_said": "no",
+            "truth": "yes"
+          },
+          {
+            "field": "category",
+            "pipeline_said": "other",
+            "truth": "communication"
+          }
+        ]
+      },
+      {
+        "app_id": 39,
+        "app_name": "Threads (Meta)",
+        "wrong_fields": [
+          {
+            "field": "self_serve",
+            "pipeline_said": "yes",
+            "truth": "no_gated"
+          },
+          {
+            "field": "mcp_exists",
+            "pipeline_said": "no",
+            "truth": "yes"
+          },
+          {
+            "field": "buildability_verdict",
+            "pipeline_said": "easy",
+            "truth": "hard"
+          }
+        ]
+      },
+      {
+        "app_id": 41,
+        "app_name": "Shopify",
+        "wrong_fields": [
+          {
+            "field": "mcp_exists",
+            "pipeline_said": "unknown",
+            "truth": "yes"
+          }
+        ]
+      },
+      {
+        "app_id": 45,
+        "app_name": "Magento (Adobe Commerce)",
+        "wrong_fields": [
+          {
+            "field": "self_serve",
+            "pipeline_said": "no_gated",
+            "truth": "freemium"
+          },
+          {
+            "field": "mcp_exists",
+            "pipeline_said": "no",
+            "truth": "yes"
+          }
+        ]
+      },
+      {
+        "app_id": 50,
+        "app_name": "fanbasis",
+        "wrong_fields": [
+          {
+            "field": "auth_methods",
+            "pipeline_said": [
+              "api_key"
+            ],
+            "truth": [
+              "unknown"
+            ]
+          },
+          {
+            "field": "self_serve",
+            "pipeline_said": "yes",
+            "truth": "unknown"
+          },
+          {
+            "field": "mcp_exists",
+            "pipeline_said": "no",
+            "truth": "unknown"
+          },
+          {
+            "field": "buildability_verdict",
+            "pipeline_said": "easy",
+            "truth": "hard"
+          },
+          {
+            "field": "category",
+            "pipeline_said": "ecommerce",
+            "truth": "finance"
+          }
+        ]
+      },
+      {
+        "app_id": 52,
+        "app_name": "SE Ranking",
+        "wrong_fields": [
+          {
+            "field": "mcp_exists",
+            "pipeline_said": "no",
+            "truth": "yes"
+          }
+        ]
+      },
+      {
+        "app_id": 59,
+        "app_name": "Waterfall.io",
+        "wrong_fields": [
+          {
+            "field": "self_serve",
+            "pipeline_said": "no_gated",
+            "truth": "unknown"
+          },
+          {
+            "field": "buildability_verdict",
+            "pipeline_said": "moderate",
+            "truth": "hard"
+          }
+        ]
+      },
+      {
+        "app_id": 62,
+        "app_name": "Vercel",
+        "wrong_fields": [
+          {
+            "field": "mcp_exists",
+            "pipeline_said": "unknown",
+            "truth": "yes"
+          }
+        ]
+      },
+      {
+        "app_id": 67,
+        "app_name": "Snowflake",
+        "wrong_fields": [
+          {
+            "field": "buildability_verdict",
+            "pipeline_said": "easy",
+            "truth": "moderate"
+          }
+        ]
+      },
+      {
+        "app_id": 71,
+        "app_name": "Notion",
+        "wrong_fields": [
+          {
+            "field": "self_serve",
+            "pipeline_said": "freemium",
+            "truth": "yes"
+          }
+        ]
+      },
+      {
+        "app_id": 80,
+        "app_name": "Harvest",
+        "wrong_fields": [
+          {
+            "field": "self_serve",
+            "pipeline_said": "yes",
+            "truth": "freemium"
+          }
+        ]
+      },
+      {
+        "app_id": 82,
+        "app_name": "Plaid",
+        "wrong_fields": [
+          {
+            "field": "buildability_verdict",
+            "pipeline_said": "easy",
+            "truth": "moderate"
+          }
+        ]
+      },
+      {
+        "app_id": 84,
+        "app_name": "Paygent Connect",
+        "wrong_fields": [
+          {
+            "field": "auth_methods",
+            "pipeline_said": [
+              "api_key"
+            ],
+            "truth": [
+              "unknown"
+            ]
+          },
+          {
+            "field": "self_serve",
+            "pipeline_said": "yes",
+            "truth": "unknown"
+          },
+          {
+            "field": "buildability_verdict",
+            "pipeline_said": "easy",
+            "truth": "blocked"
+          },
+          {
+            "field": "category",
+            "pipeline_said": "ai",
+            "truth": "finance"
+          }
+        ]
+      },
+      {
+        "app_id": 90,
+        "app_name": "PitchBook",
+        "wrong_fields": [
+          {
+            "field": "auth_methods",
+            "pipeline_said": [
+              "unknown"
+            ],
+            "truth": [
+              "api_key"
+            ]
+          },
+          {
+            "field": "mcp_exists",
+            "pipeline_said": "no",
+            "truth": "yes"
+          },
+          {
+            "field": "category",
+            "pipeline_said": "data",
+            "truth": "finance"
+          }
+        ]
+      },
+      {
+        "app_id": 91,
+        "app_name": "NotebookLM",
+        "wrong_fields": [
+          {
+            "field": "auth_methods",
+            "pipeline_said": [
+              "none"
+            ],
+            "truth": [
+              "oauth2"
+            ]
+          },
+          {
+            "field": "self_serve",
+            "pipeline_said": "unknown",
+            "truth": "no_gated"
+          },
+          {
+            "field": "buildability_verdict",
+            "pipeline_said": "hard",
+            "truth": "blocked"
+          }
+        ]
+      }
+    ],
+    "app_ids_with_any_mismatch": [
+      4,
+      5,
+      14,
+      15,
+      17,
+      19,
+      23,
+      24,
+      34,
+      38,
+      39,
+      41,
+      45,
+      50,
+      52,
+      59,
+      62,
+      67,
+      71,
+      80,
+      82,
+      84,
+      90,
+      91
+    ]
+  },
+  "stage2_pass2_vs_ground_truth": {
+    "sample_size": 25,
+    "fields_scored": [
+      "auth_methods",
+      "self_serve",
+      "mcp_exists",
+      "buildability_verdict",
+      "category"
+    ],
+    "overall_pct": 56.8,
+    "per_field_pct": {
+      "auth_methods": 84.0,
+      "self_serve": 48.0,
+      "mcp_exists": 24.0,
+      "buildability_verdict": 52.0,
+      "category": 76.0
+    },
+    "mismatches": [
+      {
+        "app_id": 4,
+        "app_name": "Attio",
+        "wrong_fields": [
+          {
+            "field": "mcp_exists",
+            "pipeline_said": "no",
+            "truth": "yes"
+          }
+        ]
+      },
+      {
+        "app_id": 5,
+        "app_name": "Twenty",
+        "wrong_fields": [
+          {
+            "field": "mcp_exists",
+            "pipeline_said": "no",
+            "truth": "yes"
+          }
+        ]
+      },
+      {
+        "app_id": 14,
+        "app_name": "Front",
+        "wrong_fields": [
+          {
+            "field": "mcp_exists",
+            "pipeline_said": "no",
+            "truth": "yes"
+          }
+        ]
+      },
+      {
+        "app_id": 15,
+        "app_name": "Pylon",
+        "wrong_fields": [
+          {
+            "field": "self_serve",
+            "pipeline_said": "unknown",
+            "truth": "no_gated"
+          },
+          {
+            "field": "mcp_exists",
+            "pipeline_said": "no",
+            "truth": "yes"
+          },
+          {
+            "field": "buildability_verdict",
+            "pipeline_said": "moderate",
+            "truth": "hard"
+          },
+          {
+            "field": "category",
+            "pipeline_said": "crm",
+            "truth": "communication"
+          }
+        ]
+      },
+      {
+        "app_id": 17,
+        "app_name": "Plain",
+        "wrong_fields": [
+          {
+            "field": "self_serve",
+            "pipeline_said": "unknown",
+            "truth": "yes"
+          }
+        ]
+      },
+      {
+        "app_id": 19,
+        "app_name": "Gorgias",
+        "wrong_fields": [
+          {
+            "field": "mcp_exists",
+            "pipeline_said": "no",
+            "truth": "yes"
+          },
+          {
+            "field": "category",
+            "pipeline_said": "crm",
+            "truth": "communication"
+          }
+        ]
+      },
+      {
+        "app_id": 23,
+        "app_name": "Zoho Cliq",
+        "wrong_fields": [
+          {
+            "field": "mcp_exists",
+            "pipeline_said": "no",
+            "truth": "yes"
+          },
+          {
+            "field": "buildability_verdict",
+            "pipeline_said": "easy",
+            "truth": "moderate"
+          }
+        ]
+      },
+      {
+        "app_id": 24,
+        "app_name": "Lark (Larksuite)",
+        "wrong_fields": [
+          {
+            "field": "mcp_exists",
+            "pipeline_said": "no",
+            "truth": "yes"
+          },
+          {
+            "field": "category",
+            "pipeline_said": "communication",
+            "truth": "productivity"
+          }
+        ]
+      },
+      {
+        "app_id": 34,
+        "app_name": "GoHighLevel",
+        "wrong_fields": [
+          {
+            "field": "self_serve",
+            "pipeline_said": "yes",
+            "truth": "freemium"
+          },
+          {
+            "field": "mcp_exists",
+            "pipeline_said": "no",
+            "truth": "yes"
+          },
+          {
+            "field": "buildability_verdict",
+            "pipeline_said": "easy",
+            "truth": "moderate"
+          }
+        ]
+      },
+      {
+        "app_id": 38,
+        "app_name": "Pinterest",
+        "wrong_fields": [
+          {
+            "field": "self_serve",
+            "pipeline_said": "yes",
+            "truth": "no_gated"
+          },
+          {
+            "field": "mcp_exists",
+            "pipeline_said": "no",
+            "truth": "yes"
+          },
+          {
+            "field": "buildability_verdict",
+            "pipeline_said": "easy",
+            "truth": "moderate"
+          },
+          {
+            "field": "category",
+            "pipeline_said": "other",
+            "truth": "communication"
+          }
+        ]
+      },
+      {
+        "app_id": 39,
+        "app_name": "Threads (Meta)",
+        "wrong_fields": [
+          {
+            "field": "self_serve",
+            "pipeline_said": "yes",
+            "truth": "no_gated"
+          },
+          {
+            "field": "mcp_exists",
+            "pipeline_said": "unknown",
+            "truth": "yes"
+          },
+          {
+            "field": "buildability_verdict",
+            "pipeline_said": "easy",
+            "truth": "hard"
+          }
+        ]
+      },
+      {
+        "app_id": 41,
+        "app_name": "Shopify",
+        "wrong_fields": [
+          {
+            "field": "mcp_exists",
+            "pipeline_said": "no",
+            "truth": "yes"
+          }
+        ]
+      },
+      {
+        "app_id": 45,
+        "app_name": "Magento (Adobe Commerce)",
+        "wrong_fields": [
+          {
+            "field": "self_serve",
+            "pipeline_said": "no_gated",
+            "truth": "freemium"
+          },
+          {
+            "field": "mcp_exists",
+            "pipeline_said": "no",
+            "truth": "yes"
+          }
+        ]
+      },
+      {
+        "app_id": 50,
+        "app_name": "fanbasis",
+        "wrong_fields": [
+          {
+            "field": "auth_methods",
+            "pipeline_said": [
+              "api_key"
+            ],
+            "truth": [
+              "unknown"
+            ]
+          },
+          {
+            "field": "self_serve",
+            "pipeline_said": "yes",
+            "truth": "unknown"
+          },
+          {
+            "field": "mcp_exists",
+            "pipeline_said": "no",
+            "truth": "unknown"
+          },
+          {
+            "field": "buildability_verdict",
+            "pipeline_said": "moderate",
+            "truth": "hard"
+          }
+        ]
+      },
+      {
+        "app_id": 52,
+        "app_name": "SE Ranking",
+        "wrong_fields": [
+          {
+            "field": "self_serve",
+            "pipeline_said": "yes",
+            "truth": "freemium"
+          },
+          {
+            "field": "mcp_exists",
+            "pipeline_said": "no",
+            "truth": "yes"
+          }
+        ]
+      },
+      {
+        "app_id": 59,
+        "app_name": "Waterfall.io",
+        "wrong_fields": [
+          {
+            "field": "self_serve",
+            "pipeline_said": "no_gated",
+            "truth": "unknown"
+          },
+          {
+            "field": "buildability_verdict",
+            "pipeline_said": "moderate",
+            "truth": "hard"
+          }
+        ]
+      },
+      {
+        "app_id": 62,
+        "app_name": "Vercel",
+        "wrong_fields": [
+          {
+            "field": "mcp_exists",
+            "pipeline_said": "no",
+            "truth": "yes"
+          }
+        ]
+      },
+      {
+        "app_id": 67,
+        "app_name": "Snowflake",
+        "wrong_fields": [
+          {
+            "field": "mcp_exists",
+            "pipeline_said": "no",
+            "truth": "yes"
+          },
+          {
+            "field": "buildability_verdict",
+            "pipeline_said": "easy",
+            "truth": "moderate"
+          }
+        ]
+      },
+      {
+        "app_id": 80,
+        "app_name": "Harvest",
+        "wrong_fields": [
+          {
+            "field": "self_serve",
+            "pipeline_said": "yes",
+            "truth": "freemium"
+          },
+          {
+            "field": "mcp_exists",
+            "pipeline_said": "no",
+            "truth": "yes"
+          }
+        ]
+      },
+      {
+        "app_id": 82,
+        "app_name": "Plaid",
+        "wrong_fields": [
+          {
+            "field": "self_serve",
+            "pipeline_said": "yes",
+            "truth": "freemium"
+          },
+          {
+            "field": "mcp_exists",
+            "pipeline_said": "no",
+            "truth": "yes"
+          },
+          {
+            "field": "buildability_verdict",
+            "pipeline_said": "easy",
+            "truth": "moderate"
+          }
+        ]
+      },
+      {
+        "app_id": 84,
+        "app_name": "Paygent Connect",
+        "wrong_fields": [
+          {
+            "field": "auth_methods",
+            "pipeline_said": [
+              "api_key"
+            ],
+            "truth": [
+              "unknown"
+            ]
+          },
+          {
+            "field": "self_serve",
+            "pipeline_said": "yes",
+            "truth": "unknown"
+          },
+          {
+            "field": "buildability_verdict",
+            "pipeline_said": "easy",
+            "truth": "blocked"
+          },
+          {
+            "field": "category",
+            "pipeline_said": "ai",
+            "truth": "finance"
+          }
+        ]
+      },
+      {
+        "app_id": 90,
+        "app_name": "PitchBook",
+        "wrong_fields": [
+          {
+            "field": "auth_methods",
+            "pipeline_said": [
+              "unknown"
+            ],
+            "truth": [
+              "api_key"
+            ]
+          },
+          {
+            "field": "mcp_exists",
+            "pipeline_said": "no",
+            "truth": "yes"
+          },
+          {
+            "field": "buildability_verdict",
+            "pipeline_said": "hard",
+            "truth": "blocked"
+          },
+          {
+            "field": "category",
+            "pipeline_said": "data",
+            "truth": "finance"
+          }
+        ]
+      },
+      {
+        "app_id": 91,
+        "app_name": "NotebookLM",
+        "wrong_fields": [
+          {
+            "field": "auth_methods",
+            "pipeline_said": [
+              "unknown"
+            ],
+            "truth": [
+              "oauth2"
+            ]
+          },
+          {
+            "field": "self_serve",
+            "pipeline_said": "unknown",
+            "truth": "no_gated"
+          },
+          {
+            "field": "buildability_verdict",
+            "pipeline_said": "hard",
+            "truth": "blocked"
+          }
+        ]
+      }
+    ],
+    "app_ids_with_any_mismatch": [
+      4,
+      5,
+      14,
+      15,
+      17,
+      19,
+      23,
+      24,
+      34,
+      38,
+      39,
+      41,
+      45,
+      50,
+      52,
+      59,
+      62,
+      67,
+      80,
+      82,
+      84,
+      90,
+      91
+    ]
+  },
+  "note": "Only 25 of 100 apps were independently re-researched. The other 75 rows carry Pass 1's own confidence score and no independent check \u2014 treat them as Pass-1 quality, not verified."
+}

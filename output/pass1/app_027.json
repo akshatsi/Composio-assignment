@@ -1,0 +1,39 @@
+{
+  "app_id": 27,
+  "requested_app_name": "Telegram",
+  "source_category": "Communications and Messaging",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Telegram",
+    "canonical_url": "https://core.telegram.org/bots/api",
+    "category": "communication",
+    "one_liner": "Interact with Telegram users by sending and receiving messages, media, and updates via the Bot HTTP API.",
+    "auth_methods": [
+      "api_key"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "unknown",
+    "composio_toolkit_exists": "yes",
+    "buildability_verdict": "easy",
+    "pricing_model": "free",
+    "rate_limit_tier": "generous",
+    "evidence_url": "https://core.telegram.org/bots/api",
+    "confidence": 0.9,
+    "notes": "Auth uses bot token (treated as API key). Self‑serve via BotFather. Over 70 documented methods => broad. No widely recognized MCP server found (unknown). Composio lists a Telegram tool (slug telegram). Rate limits are high enough to be considered generous for free tier."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Telegram API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://core.telegram.org/api/",
+    "https://core.telegram.org/bots/api"
+  ],
+  "llm_model": "openai/gpt-oss-120b",
+  "llm_prompt_tokens": 3123,
+  "llm_completion_tokens": 348,
+  "llm_reasoning_tokens": 153,
+  "generated_at": "2026-08-18T06:33:52.663760+00:00"
+}

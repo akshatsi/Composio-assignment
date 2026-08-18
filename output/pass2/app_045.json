@@ -1,0 +1,39 @@
+{
+  "app_id": 45,
+  "requested_app_name": "Magento (Adobe Commerce)",
+  "source_category": "Ecommerce",
+  "pass_number": 2,
+  "status": "ok",
+  "record": {
+    "app_name": "Adobe Commerce",
+    "canonical_url": "https://developer.adobe.com/commerce/",
+    "category": "ecommerce",
+    "one_liner": "Interact with store data (products, orders, customers, etc.) via REST and GraphQL APIs for integration and headless s...",
+    "auth_methods": [
+      "oauth2"
+    ],
+    "self_serve": "no_gated",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "no",
+    "composio_toolkit_exists": "no",
+    "buildability_verdict": "moderate",
+    "pricing_model": "enterprise_only",
+    "rate_limit_tier": "unknown",
+    "evidence_url": "https://developer.adobe.com/commerce/webapi/",
+    "confidence": 0.6,
+    "notes": "Authentication is OAuth2; credentials are created within a Magento instance via System > Extensions > Integrations, not through a public developer portal. No public MCP server found; Composio does not list a Magento toolkit. Rate limits are not documented on the dev site."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Magento (Adobe Commerce) API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://developer.adobe.com/commerce/webapi/",
+    "https://developer.adobe.com/commerce/docs/"
+  ],
+  "llm_model": "openai/gpt-oss-20b",
+  "llm_prompt_tokens": 3163,
+  "llm_completion_tokens": 1597,
+  "llm_reasoning_tokens": 1391,
+  "generated_at": "2026-08-18T09:27:28.205081+00:00"
+}

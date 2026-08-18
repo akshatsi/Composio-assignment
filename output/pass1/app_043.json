@@ -1,0 +1,40 @@
+{
+  "app_id": 43,
+  "requested_app_name": "BigCommerce",
+  "source_category": "Ecommerce",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "BigCommerce",
+    "canonical_url": "https://developer.bigcommerce.com",
+    "category": "ecommerce",
+    "one_liner": "Manage stores, products, orders, and storefronts via REST and GraphQL APIs.",
+    "auth_methods": [
+      "api_key",
+      "jwt"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "unknown",
+    "composio_toolkit_exists": "no",
+    "buildability_verdict": "easy",
+    "pricing_model": "free",
+    "rate_limit_tier": "unknown",
+    "evidence_url": "https://docs.bigcommerce.com/developer/api-reference/about-our-apis",
+    "confidence": 0.8,
+    "notes": "Auth uses X-Auth-Token (API key) for REST and JWT for GraphQL. Self‑serve API accounts can be created in store settings. No publicly known MCP server. No Composio toolkit found. Rate limits not publicly documented; assumed unknown."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "BigCommerce API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://docs.bigcommerce.com/developer/api-reference/about-our-apis",
+    "https://docs.bigcommerce.com/developer/api-reference/graphql/overview"
+  ],
+  "llm_model": "openai/gpt-oss-120b",
+  "llm_prompt_tokens": 3391,
+  "llm_completion_tokens": 500,
+  "llm_reasoning_tokens": 305,
+  "generated_at": "2026-08-18T06:40:36.497199+00:00"
+}

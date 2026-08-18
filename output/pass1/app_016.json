@@ -1,0 +1,39 @@
+{
+  "app_id": 16,
+  "requested_app_name": "LiveAgent",
+  "source_category": "Support and Helpdesk",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "LiveAgent",
+    "canonical_url": "https://support.liveagent.com/911737-API-v3",
+    "category": "crm",
+    "one_liner": "Interact with LiveAgent tickets, conversations and contacts via a REST API using API keys.",
+    "auth_methods": [
+      "api_key"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "unknown",
+    "composio_toolkit_exists": "no",
+    "buildability_verdict": "easy",
+    "pricing_model": "paid_only",
+    "rate_limit_tier": "generous",
+    "evidence_url": "https://support.liveagent.com/911737-API-v3",
+    "confidence": 0.72,
+    "notes": "API uses version‑specific API keys (no OAuth). Docs list many endpoints (Swagger descriptor) suggesting >50. No public MCP server found. No Composio toolkit listed. Rate limit stated as 180 requests per minute, which exceeds 1000/day, classifying as generous. Pricing not free; LiveAgent is a paid SaaS with a trial, so marked as paid_only."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "LiveAgent API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://faq.liveagent.com/535002-LiveAgent-API-v1-vs-v3-Authentication-Differences-API-Key-Management-and-Resolving-403-Errors",
+    "https://faq.liveagent.com/916372-API-v1-vs-API-v3-in-LiveAgent-Key-Differences-Authentication-and-Resolving-ApiKey-Errors"
+  ],
+  "llm_model": "openai/gpt-oss-120b",
+  "llm_prompt_tokens": 3452,
+  "llm_completion_tokens": 389,
+  "llm_reasoning_tokens": 164,
+  "generated_at": "2026-08-18T06:30:17.228883+00:00"
+}

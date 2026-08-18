@@ -1,0 +1,40 @@
+{
+  "app_id": 67,
+  "requested_app_name": "Snowflake",
+  "source_category": "Developer, Infra and Data platforms",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Snowflake",
+    "canonical_url": "https://docs.snowflake.com/en/developer-guide/snowflake-rest-api",
+    "category": "data",
+    "one_liner": "Query and manage data in Snowflake Data Cloud via REST APIs, SQL endpoints, and native connectors for Python, Java, G...",
+    "auth_methods": [
+      "oauth2",
+      "api_key"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "yes",
+    "composio_toolkit_exists": "yes",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "generous",
+    "evidence_url": "https://docs.snowflake.com/en/developer-guide/snowflake-rest-api/getting-started",
+    "confidence": 0.95,
+    "notes": "Snowflake provides a comprehensive REST API and various drivers (Python, JDBC, etc.). Authentication is primarily via user/password (which returns a token), API keys (RSA/ED25519), or OAuth2 (Snowflake Native, Azure, Okta). The SQL API specifically uses API keys or OAuth. The free tier allows trial usage, but production requires credit consumption (paid/freemium hybrid). Rate limits are generally high-throughput depending on warehouse size rather than strict daily caps, so 'generous' is appropriate for developer testing. MCP servers exist in the community (e.g., steffleil/minor-snowflake-server). Composio lists 'Snowflake' and 'Snowflake Basic' toolkits."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Snowflake API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://docs.snowflake.com/en/developer",
+    "https://docs.snowflake.com/en/en/api-reference"
+  ],
+  "llm_model": "qwen/qwen3.6-27b",
+  "llm_prompt_tokens": 3126,
+  "llm_completion_tokens": 375,
+  "llm_reasoning_tokens": 0,
+  "generated_at": "2026-08-18T06:50:24.585156+00:00"
+}

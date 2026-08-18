@@ -1,0 +1,39 @@
+{
+  "app_id": 91,
+  "requested_app_name": "NotebookLM",
+  "source_category": "AI, Research and Media-native",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "NotebookLM",
+    "canonical_url": "https://notebooklm.google",
+    "category": "ai",
+    "one_liner": "Ground LLM queries in user-uploaded documents (URLs, PDFs, Drive) to generate answers, summaries, and study guides.",
+    "auth_methods": [
+      "none"
+    ],
+    "self_serve": "unknown",
+    "api_surface_breadth": "narrow_<10",
+    "mcp_exists": "yes",
+    "composio_toolkit_exists": "yes",
+    "buildability_verdict": "hard",
+    "pricing_model": "unknown",
+    "rate_limit_tier": "strict",
+    "evidence_url": "https://github.com/jacob-bd/notebooklm-mcp-cli/blob/main/docs/API_REFERENCE.md",
+    "confidence": 0.7,
+    "notes": "Google has not released an official public API for NotebookLM. The search results and fetched docs refer to reverse-engineered internal RPC endpoints (e.g., notebooklm-py, notebooklm-mcp-cli). The 'auth_methods' are listed as 'none' for the API fields because standard OAuth2/API Key flows do not exist in the public, official documentation; the reverse-engineered tools often rely on session cookie extraction or other non-standard authentication methods which are unstable and undocumented. Consequently, buildability is 'hard' due to the lack of official support and reliance on fragile reverse-engineering. Composio lists 'notebook_lm' as a candidate. MCP exists via community implementations like notebooklm-mcp-cli. Rate limits are unknown/strict as they depend on Google's internal anti-automation controls for the UI scrape/RPC endpoints."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "NotebookLM API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://github.com/jacob-bd/notebooklm-mcp-cli/blob/main/docs/API_REFERENCE.md",
+    "https://github.com/teng-lin/notebooklm-py/blob/HEAD/docs/rpc-reference.md"
+  ],
+  "llm_model": "qwen/qwen3.6-27b",
+  "llm_prompt_tokens": 3625,
+  "llm_completion_tokens": 376,
+  "llm_reasoning_tokens": 0,
+  "generated_at": "2026-08-18T07:01:43.103877+00:00"
+}

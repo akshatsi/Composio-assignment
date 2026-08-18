@@ -1,0 +1,39 @@
+{
+  "app_id": 17,
+  "requested_app_name": "Plain",
+  "source_category": "Support and Helpdesk",
+  "pass_number": 2,
+  "status": "ok",
+  "record": {
+    "app_name": "Plain",
+    "canonical_url": "https://www.plain.com/docs",
+    "category": "communication",
+    "one_liner": "API-first customer support platform with GraphQL API for customers, threads, and workflow automation.",
+    "auth_methods": [
+      "api_key"
+    ],
+    "self_serve": "unknown",
+    "api_surface_breadth": "unknown",
+    "mcp_exists": "yes",
+    "composio_toolkit_exists": "no",
+    "buildability_verdict": "easy",
+    "pricing_model": "unknown",
+    "rate_limit_tier": "unknown",
+    "evidence_url": "https://www.plain.com/docs",
+    "confidence": 0.65,
+    "notes": "API key auth confirmed via docs. Self-serve status unclear; no visible free tier signup flow found. Rate limits unspecified. MCP server inferred from APIs.io; GitHub repo https://github.com/team-plain/mcp used. Composio toolkit not found."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Plain API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://help.plain.com/article/developer",
+    "https://apis.io/providers/plain/"
+  ],
+  "llm_model": "openai/gpt-oss-20b",
+  "llm_prompt_tokens": 3273,
+  "llm_completion_tokens": 1816,
+  "llm_reasoning_tokens": 1635,
+  "generated_at": "2026-08-18T09:21:54.448243+00:00"
+}

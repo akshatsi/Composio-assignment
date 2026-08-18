@@ -1,0 +1,39 @@
+{
+  "app_id": 84,
+  "requested_app_name": "Paygent Connect",
+  "source_category": "Finance and Fintech",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Paygent",
+    "canonical_url": "https://docs.paygent.to/",
+    "category": "ai",
+    "one_liner": "Track per-user LLM costs and enforce spending limits via a Python/TypeScript SDK or REST API.",
+    "auth_methods": [
+      "api_key"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "narrow_<10",
+    "mcp_exists": "no",
+    "composio_toolkit_exists": "no",
+    "buildability_verdict": "easy",
+    "pricing_model": "unknown",
+    "rate_limit_tier": "unknown",
+    "evidence_url": "https://docs.paygent.to/reference/api-reference/",
+    "confidence": 0.9,
+    "notes": "Auth is explicitly Bearer token (pg_live_...) which maps to api_key. API surface includes /products, /config/plans, /users, /users/{id}/subscription, /users/{id}/usage, /events/batch, /gate-events, /webhooks/endpoints (~8 endpoints, so narrow_<10). Self-serve is yes because POST /products allows unauthenticated creation of a product/API key. Pricing model is unknown as docs focus on costs for AI providers but do not state Paygent's own subscription cost. MCP exists set to no because no specific MCP server was found in search results, though it's a generic REST API."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Paygent Connect API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://docs.paygent.to/reference/api-reference/",
+    "https://docs.paygent.to/"
+  ],
+  "llm_model": "qwen/qwen3.6-27b",
+  "llm_prompt_tokens": 3639,
+  "llm_completion_tokens": 324,
+  "llm_reasoning_tokens": 0,
+  "generated_at": "2026-08-18T06:58:37.264295+00:00"
+}

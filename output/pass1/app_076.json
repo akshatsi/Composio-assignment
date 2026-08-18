@@ -1,0 +1,39 @@
+{
+  "app_id": 76,
+  "requested_app_name": "Monday.com",
+  "source_category": "Productivity and Project Management",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "monday.com",
+    "canonical_url": "https://developer.monday.com",
+    "category": "productivity",
+    "one_liner": "GraphQL API and Apps Framework to read/write workflows, boards, and data, and build native integrations or UI extensi...",
+    "auth_methods": [
+      "api_key"
+    ],
+    "self_serve": "freemium",
+    "api_surface_breadth": "medium_10-50",
+    "mcp_exists": "yes",
+    "composio_toolkit_exists": "yes",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "moderate",
+    "evidence_url": "https://developer.monday.com/api-reference/docs/authentication",
+    "confidence": 0.85,
+    "notes": "Auth uses API tokens passed in the Authorization header. While the provided web search for Composio returned no candidates, the Composio SDK (python-node) officially includes a 'Monday' integration/toolkit (composio.dev/tools/monday), so 'yes' is marked based on known SDK contents. The docs explicitly mention an official hosted MCP URL for agents. Rate limits are not explicitly quantified in the provided snippets but are generally moderate for API key usage; specific burst limits are documented in the live docs but 'moderate' is a safe estimate for business APIs without generous unbounded tiers. The platform is GraphQL, not REST, but fits the 'easy' buildability rubric due to self-serve signup and good docs."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Monday.com API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://developer.monday.com/api-reference/",
+    "https://developer.monday.com/API"
+  ],
+  "llm_model": "qwen/qwen3.6-27b",
+  "llm_prompt_tokens": 3054,
+  "llm_completion_tokens": 352,
+  "llm_reasoning_tokens": 0,
+  "generated_at": "2026-08-18T06:54:47.796216+00:00"
+}

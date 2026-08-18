@@ -1,0 +1,40 @@
+{
+  "app_id": 22,
+  "requested_app_name": "Twilio",
+  "source_category": "Communications and Messaging",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Twilio",
+    "canonical_url": "https://www.twilio.com/docs",
+    "category": "communication",
+    "one_liner": "Access voice, SMS, video, email and other communication services via Twilio's REST API.",
+    "auth_methods": [
+      "basic_auth",
+      "api_key"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "unknown",
+    "composio_toolkit_exists": "unknown",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "moderate",
+    "evidence_url": "https://www.twilio.com/docs",
+    "confidence": 0.9,
+    "notes": "Auth methods from Twilio IAM docs (basic auth with Account SID/Auth Token and API Keys). Self‑serve signup available on Twilio site. Docs list hundreds of endpoints across many products, indicating broad API surface. No public MCP server found; Composio toolkit search yielded no matching entry. Twilio offers a free trial credit, making it freemium. Rate limits are not publicly quantified but are generous for paid accounts; moderate tier chosen."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Twilio API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://www.twilio.com/docs",
+    "https://www.twilio.com/en-us/developers"
+  ],
+  "llm_model": "openai/gpt-oss-120b",
+  "llm_prompt_tokens": 3171,
+  "llm_completion_tokens": 404,
+  "llm_reasoning_tokens": 174,
+  "generated_at": "2026-08-18T06:32:22.675741+00:00"
+}

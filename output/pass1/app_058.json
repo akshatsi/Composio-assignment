@@ -1,0 +1,39 @@
+{
+  "app_id": 58,
+  "requested_app_name": "Sherlock",
+  "source_category": "Data, SEO and Scraping",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Ansys Sherlock",
+    "canonical_url": "https://developer.ansys.com/docs/sherlock",
+    "category": "devtools",
+    "one_liner": "Automate electronics reliability simulation workflows (import, analyze) via gRPC API or PySherlock Python library.",
+    "auth_methods": [
+      "unknown"
+    ],
+    "self_serve": "no_gated",
+    "api_surface_breadth": "medium_10-50",
+    "mcp_exists": "no",
+    "composio_toolkit_exists": "no",
+    "buildability_verdict": "hard",
+    "pricing_model": "enterprise_only",
+    "rate_limit_tier": "unknown",
+    "evidence_url": "https://developer.ansys.com/docs/sherlock-apis-2026-r1/getting-started.md",
+    "confidence": 0.9,
+    "notes": "The hint 'github.com/sherlock-project/sherlock' refers to a username enumeration tool, but the provided search citations and documentation fetches explicitly cover 'Ansys Sherlock', a simulation software. The research is based on Ansys Sherlock. The API requires an existing Ansys installation (enterprise software) to access .proto files and run the local gRPC server. Auth is handled via local process connection/mTLS rather than standard cloud OAuth/Key flows. No public rate limits are documented as it runs locally. No MCP or Composio integrations found."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Sherlock API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://developer.ansys.com/docs/sherlock",
+    "https://developer.ansys.com/docs/sherlock-apis-2026-r1/getting-started.md"
+  ],
+  "llm_model": "qwen/qwen3.6-27b",
+  "llm_prompt_tokens": 3360,
+  "llm_completion_tokens": 329,
+  "llm_reasoning_tokens": 0,
+  "generated_at": "2026-08-18T06:46:37.153188+00:00"
+}

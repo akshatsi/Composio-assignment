@@ -1,0 +1,39 @@
+{
+  "app_id": 25,
+  "requested_app_name": "Pumble",
+  "source_category": "Communications and Messaging",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Pumble",
+    "canonical_url": "https://docs.pumble.com",
+    "category": "communication",
+    "one_liner": "Send messages, reactions, manage channels, and other chat actions via Pumble's REST API using API keys.",
+    "auth_methods": [
+      "api_key"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "medium_10-50",
+    "mcp_exists": "unknown",
+    "composio_toolkit_exists": "no",
+    "buildability_verdict": "easy",
+    "pricing_model": "free",
+    "rate_limit_tier": "generous",
+    "evidence_url": "https://pumble.com/help/integrations/automation-workflow-integrations/api-keys-integration/",
+    "confidence": 0.78,
+    "notes": "API auth uses generated API key (x-app-token/header). Docs list many endpoints via Swagger but exact count unclear, estimated 10‑50. No MCP server found. No Composio toolkit listed. Rate limit 1000 requests/min per user stated in help article."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Pumble API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://docs.pumble.com/#description/api-endpoints-usage",
+    "https://pumble.com/help/integrations/automation-workflow-integrations/api-keys-integration/"
+  ],
+  "llm_model": "openai/gpt-oss-120b",
+  "llm_prompt_tokens": 2937,
+  "llm_completion_tokens": 326,
+  "llm_reasoning_tokens": 120,
+  "generated_at": "2026-08-18T06:33:20.904818+00:00"
+}

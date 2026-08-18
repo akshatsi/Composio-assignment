@@ -1,0 +1,39 @@
+{
+  "app_id": 44,
+  "requested_app_name": "Salesforce Commerce Cloud",
+  "source_category": "Ecommerce",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Salesforce Commerce Cloud",
+    "canonical_url": "https://developer.salesforce.com/docs/commerce",
+    "category": "ecommerce",
+    "one_liner": "Provides RESTful Shopper and Admin APIs for building storefronts and backend tools on Salesforce B2C Commerce.",
+    "auth_methods": [
+      "oauth2"
+    ],
+    "self_serve": "no_gated",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "unknown",
+    "composio_toolkit_exists": "no",
+    "buildability_verdict": "moderate",
+    "pricing_model": "enterprise_only",
+    "rate_limit_tier": "unknown",
+    "evidence_url": "https://developer.salesforce.com/docs/commerce/b2c-commerce/guide/scapi-get-started.html",
+    "confidence": 0.72,
+    "notes": "Auth uses SLAS client credentials (OAuth2). Access requires a Commerce Cloud org, typically via sales contact, so not self‑serve. Docs list many Shopper/Admin endpoints (>50). No public MCP server found. No Composio toolkit listed. Rate limits not publicly documented."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Salesforce Commerce Cloud API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://developer.salesforce.com/docs/commerce/b2c-commerce/guide/scapi-get-started.html",
+    "https://developer.salesforce.com/docs/commerce/commerce-api/guide/develop.html"
+  ],
+  "llm_model": "openai/gpt-oss-120b",
+  "llm_prompt_tokens": 3353,
+  "llm_completion_tokens": 383,
+  "llm_reasoning_tokens": 168,
+  "generated_at": "2026-08-18T06:40:53.656973+00:00"
+}

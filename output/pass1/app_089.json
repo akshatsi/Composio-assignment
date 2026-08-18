@@ -1,0 +1,39 @@
+{
+  "app_id": 89,
+  "requested_app_name": "Ramp",
+  "source_category": "Finance and Fintech",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Ramp",
+    "canonical_url": "https://docs.ramp.com/developer-api/",
+    "category": "finance",
+    "one_liner": "Manage corporate cards, expenses, bills, and reimbursements via a REST API with read/write access to financial data.",
+    "auth_methods": [
+      "oauth2"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "yes",
+    "composio_toolkit_exists": "yes",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "moderate",
+    "evidence_url": "https://docs.ramp.com/llms-api.txt",
+    "confidence": 0.95,
+    "notes": "The official docs are JavaScript-rendered and suggest using /llms-api.txt for content. MCP server exists via the guide at /llms-guides/developer-mcp.txt. Composio lists a ramp toolkit. API uses OAuth 2.0. The company is VC-backed, allowing developers to test the API by creating a free Ramp account (Freemium/Self-serve). The API surface includes endpoints for accounts, cardholders, cards, expenses, bills, reimbursements, etc., easily exceeding 50 distinct actions. Rate limits are not explicitly quantified in the initial scan but are standard for fintech OAuth APIs, hence 'moderate' is a safe estimate. 'self_serve' is 'yes' because developers can sign up for a free Ramp card account to generate API keys."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Ramp API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://docs.ramp.com/developer-api/",
+    "https://docs.ramp.com/developer-api/v1/reference"
+  ],
+  "llm_model": "qwen/qwen3.6-27b",
+  "llm_prompt_tokens": 2673,
+  "llm_completion_tokens": 363,
+  "llm_reasoning_tokens": 0,
+  "generated_at": "2026-08-18T07:00:45.442257+00:00"
+}

@@ -1,0 +1,19 @@
+{
+  "date": "2026-08-18",
+  "tokens_used": 3744,
+  "requests_used": 1,
+  "models": {
+    "openai/gpt-oss-120b": {
+      "tokens_used": 181449,
+      "requests_used": 47
+    },
+    "qwen/qwen3.6-27b": {
+      "tokens_used": 180326,
+      "requests_used": 50
+    },
+    "openai/gpt-oss-20b": {
+      "tokens_used": 121285,
+      "requests_used": 26
+    }
+  }
+}

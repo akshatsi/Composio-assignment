@@ -1,0 +1,40 @@
+{
+  "app_id": 36,
+  "requested_app_name": "Klaviyo",
+  "source_category": "Marketing, Ads, Email and Social",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Klaviyo",
+    "canonical_url": "https://developers.klaviyo.com/en/",
+    "category": "crm",
+    "one_liner": "Access Klaviyo's marketing automation data and send events, profiles, and campaigns via REST API.",
+    "auth_methods": [
+      "api_key",
+      "oauth2"
+    ],
+    "self_serve": "freemium",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "unknown",
+    "composio_toolkit_exists": "yes",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "unknown",
+    "evidence_url": "https://developers.klaviyo.com/en/",
+    "confidence": 0.85,
+    "notes": "Auth via private API key header and optional OAuth2 (set_up_oauth page). Signup and get API keys from dashboard, free tier available. Docs list many endpoints across profiles, events, campaigns, custom objects (>50). No public info on MCP server. Composio lists a Klaviyo toolkit. Rate limits not publicly documented."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Klaviyo API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://developers.klaviyo.com/en/",
+    "https://developers.klaviyo.com/en/docs/"
+  ],
+  "llm_model": "openai/gpt-oss-120b",
+  "llm_prompt_tokens": 6884,
+  "llm_completion_tokens": 695,
+  "llm_reasoning_tokens": 261,
+  "generated_at": "2026-08-18T06:37:57.805764+00:00"
+}

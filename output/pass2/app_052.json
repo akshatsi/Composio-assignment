@@ -1,0 +1,39 @@
+{
+  "app_id": 52,
+  "requested_app_name": "SE Ranking",
+  "source_category": "Data, SEO and Scraping",
+  "pass_number": 2,
+  "status": "ok",
+  "record": {
+    "app_name": "SE Ranking",
+    "canonical_url": "https://seranking.com/api/",
+    "category": "data",
+    "one_liner": "Retrieve SEO data (keywords, backlinks, rankings, audits) and manage projects via REST API with API key.",
+    "auth_methods": [
+      "api_key"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "medium_10-50",
+    "mcp_exists": "no",
+    "composio_toolkit_exists": "no",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "generous",
+    "evidence_url": "https://seranking.com/api/data/reference/",
+    "confidence": 0.9,
+    "notes": "Self-serve determined from API Dashboard sign-up flow and 14‑day trial with 100,000 credits. No MCP server found; Composio does not list a toolkit. API key auth via header \"Token\" or query param. Rate limits: 10 req/s Data, 5 req/s Project – classified as generous."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "SE Ranking API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://seranking.com/api/data/reference/",
+    "https://help.seranking.com/hc/en-us/articles/22447958135068-Getting-Started-with-SE-Ranking-s-API"
+  ],
+  "llm_model": "openai/gpt-oss-20b",
+  "llm_prompt_tokens": 3801,
+  "llm_completion_tokens": 1282,
+  "llm_reasoning_tokens": 1072,
+  "generated_at": "2026-08-18T09:28:44.196431+00:00"
+}

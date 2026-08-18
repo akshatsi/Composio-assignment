@@ -1,0 +1,39 @@
+{
+  "app_id": 88,
+  "requested_app_name": "Brex",
+  "source_category": "Finance and Fintech",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Brex",
+    "canonical_url": "https://developer.brex.com",
+    "category": "finance",
+    "one_liner": "REST API to manage corporate cards, expenses, payments, and transaction data for spend control.",
+    "auth_methods": [
+      "api_key"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "unknown",
+    "composio_toolkit_exists": "yes",
+    "buildability_verdict": "easy",
+    "pricing_model": "free",
+    "rate_limit_tier": "unknown",
+    "evidence_url": "https://developer.brex.com/guides/authentication",
+    "confidence": 0.9,
+    "notes": "Auth is via bearer user tokens generated in the dashboard (acts as API key). Docs list 10 distinct API surfaces (Accounting, Budgets, Expenses, Fields, Onboarding, Payments, Team, Transactions, Travel, Webhooks), implying a broad surface (50+ endpoints). Price model is implicit in 'developer tools' for existing customers; no separate API usage fee found in docs, so labeled 'free' (access tied to Brex account). No public rate limit numbers found. Composio lists 'brex' toolkit. No official MCP server found."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Brex API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://developer.brex.com/",
+    "https://developer.brex.com/guides/authentication"
+  ],
+  "llm_model": "qwen/qwen3.6-27b",
+  "llm_prompt_tokens": 3181,
+  "llm_completion_tokens": 303,
+  "llm_reasoning_tokens": 0,
+  "generated_at": "2026-08-18T07:00:22.956723+00:00"
+}

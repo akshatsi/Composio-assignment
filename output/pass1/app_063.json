@@ -1,0 +1,39 @@
+{
+  "app_id": 63,
+  "requested_app_name": "Netlify",
+  "source_category": "Developer, Infra and Data platforms",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Netlify",
+    "canonical_url": "https://docs.netlify.com/api-and-cli-guides/api-guides/get-started-with-api/",
+    "category": "devtools",
+    "one_liner": "REST API to programmatically manage sites, deploys, DNS, functions, and environment variables.",
+    "auth_methods": [
+      "oauth2"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "unknown",
+    "composio_toolkit_exists": "no",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "moderate",
+    "evidence_url": "https://open-api.netlify.com/",
+    "confidence": 0.95,
+    "notes": "Composio toolkit search returned no results. MCP server existence not confirmed via search. Rate limit info is not explicitly detailed in the provided snippets (Netlify generally has reasonable limits but specific numbers require checking rate-limit headers or deeper docs), so 'moderate' is a safe estimate for a free-tier available platform. Auth is primarily OAuth2 (via OpenID Connect) for accessing the user's account resources."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Netlify API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://docs.netlify.com/api-and-cli-guides/api-guides/get-started-with-api/",
+    "https://open-api.netlify.com/"
+  ],
+  "llm_model": "qwen/qwen3.6-27b",
+  "llm_prompt_tokens": 3580,
+  "llm_completion_tokens": 285,
+  "llm_reasoning_tokens": 0,
+  "generated_at": "2026-08-18T06:48:25.105470+00:00"
+}

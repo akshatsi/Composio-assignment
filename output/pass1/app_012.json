@@ -1,0 +1,40 @@
+{
+  "app_id": 12,
+  "requested_app_name": "Intercom",
+  "source_category": "Support and Helpdesk",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Intercom",
+    "canonical_url": "https://developers.intercom.com",
+    "category": "communication",
+    "one_liner": "Access and manage Intercom users, admins, conversations, and other resources via a REST API.",
+    "auth_methods": [
+      "oauth2",
+      "api_key"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "yes",
+    "composio_toolkit_exists": "yes",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "moderate",
+    "evidence_url": "https://developers.intercom.com/docs/references/rest-api/api.intercom.io",
+    "confidence": 0.9,
+    "notes": "Auth: private apps use Bearer token (API key) and public apps use OAuth2 as documented on the auth page. Self‑serve: developers can create private apps and obtain tokens without sales contact. API endpoints listed in OpenAPI spec exceed 50. MCP server referenced on developer landing page. Composio toolkit listed under slug 'intercom'. Rate limits not explicitly published; typical Intercom docs imply moderate limits, so set to moderate."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Intercom API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://developers.intercom.com/docs/references/rest-api/api.intercom.io",
+    "https://developers.intercom.com/docs"
+  ],
+  "llm_model": "openai/gpt-oss-120b",
+  "llm_prompt_tokens": 3299,
+  "llm_completion_tokens": 449,
+  "llm_reasoning_tokens": 212,
+  "generated_at": "2026-08-18T06:28:47.425367+00:00"
+}

@@ -1,0 +1,39 @@
+{
+  "app_id": 95,
+  "requested_app_name": "Reducto",
+  "source_category": "AI, Research and Media-native",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Reducto",
+    "canonical_url": "https://reducto.ai/developers",
+    "category": "data",
+    "one_liner": "Parse, extract, classify, and edit 30+ document formats into structured JSON via REST API or SDKs.",
+    "auth_methods": [
+      "api_key"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "narrow_<10",
+    "mcp_exists": "no",
+    "composio_toolkit_exists": "no",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "unknown",
+    "evidence_url": "https://docs.reducto.ai/api-reference/parse",
+    "confidence": 0.95,
+    "notes": "Auth is Bearer token (API key) via environment variable REDUCTO_API_KEY. Self-serve signup at studio.reducto.ai. API endpoints include /parse, /extract, /classify, /split, /edit (<10). Pricing model inferred as freemium/common for API platforms but specific tier details not explicitly documented in fetched content. No MCP or Composio toolkits found."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Reducto API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://reducto.ai/developers",
+    "https://docs.reducto.ai/api-reference/parse"
+  ],
+  "llm_model": "qwen/qwen3.6-27b",
+  "llm_prompt_tokens": 3394,
+  "llm_completion_tokens": 281,
+  "llm_reasoning_tokens": 0,
+  "generated_at": "2026-08-18T07:03:26.766309+00:00"
+}

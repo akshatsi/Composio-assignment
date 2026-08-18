@@ -1,0 +1,40 @@
+{
+  "app_id": 8,
+  "requested_app_name": "Close",
+  "source_category": "CRM and Sales",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Close",
+    "canonical_url": "https://developer.close.com",
+    "category": "crm",
+    "one_liner": "Create, read, update, and delete leads, contacts, opportunities, and activities via Close's REST API.",
+    "auth_methods": [
+      "api_key",
+      "oauth2"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "unknown",
+    "composio_toolkit_exists": "yes",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "generous",
+    "evidence_url": "https://developer.close.com/api/overview",
+    "confidence": 0.9,
+    "notes": "Rate limits described but no exact numbers, assumed generous. Pricing offers free tier with limited usage, so freemium. MCP server not found. Composio toolkit confirmed via slug 'close' in catalog."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Close API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://developer.close.com/api/overview",
+    "https://developer.close.com/api/overview/rate-limits"
+  ],
+  "llm_model": "openai/gpt-oss-120b",
+  "llm_prompt_tokens": 3328,
+  "llm_completion_tokens": 379,
+  "llm_reasoning_tokens": 196,
+  "generated_at": "2026-08-18T06:27:05.153328+00:00"
+}

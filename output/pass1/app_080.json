@@ -1,0 +1,40 @@
+{
+  "app_id": 80,
+  "requested_app_name": "Harvest",
+  "source_category": "Productivity and Project Management",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Harvest",
+    "canonical_url": "https://help.getharvest.com/api-v2/",
+    "category": "productivity",
+    "one_liner": "REST API for programmatic time tracking, expense logging, project management, and invoicing.",
+    "auth_methods": [
+      "oauth2",
+      "api_key"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "yes",
+    "composio_toolkit_exists": "yes",
+    "buildability_verdict": "easy",
+    "pricing_model": "paid_only",
+    "rate_limit_tier": "unknown",
+    "evidence_url": "https://help.getharvest.com/api-v2/introduction/overview/general/",
+    "confidence": 0.9,
+    "notes": "API documentation confirms OAuth2 and Personal Access Tokens (treated as api_key for auth method). The doc tree lists 11 main API sections (Clients, Company, Invoices, Estimates, Expenses, Tasks, Timesheets, Projects, Roles, Users, Reports), each containing multiple endpoints, easily exceeding 50 distinct actions. Harvest is a paid tool (freemium for users, but API access is tied to a non-free account, often requiring a minimum seat count), so pricing_model is set to paid_only from the API consumer's perspective of needing an active paid subscription. MCP evidence is based on 'Harvest MCP Server' repos on GitHub (e.g., by christopherhx). Composio lists 'Harvest'. Rate limits are not explicitly quantified in the fetched overview text, though the overview mentions they exist."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Harvest API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://help.getharvest.com/api-v2/introduction/overview/general/",
+    "https://help.getharvest.com/api-v2/"
+  ],
+  "llm_model": "qwen/qwen3.6-27b",
+  "llm_prompt_tokens": 3001,
+  "llm_completion_tokens": 378,
+  "llm_reasoning_tokens": 0,
+  "generated_at": "2026-08-18T06:56:48.941442+00:00"
+}

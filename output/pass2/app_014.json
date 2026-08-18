@@ -1,0 +1,40 @@
+{
+  "app_id": 14,
+  "requested_app_name": "Front",
+  "source_category": "Support and Helpdesk",
+  "pass_number": 2,
+  "status": "ok",
+  "record": {
+    "app_name": "Front",
+    "canonical_url": "https://dev.frontapp.com",
+    "category": "communication",
+    "one_liner": "Interact with Front’s email threads, contacts, and comments via a REST API with OAuth2.0 or API tokens.",
+    "auth_methods": [
+      "oauth2",
+      "api_key"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "no",
+    "composio_toolkit_exists": "no",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "moderate",
+    "evidence_url": "https://dev.frontapp.com",
+    "confidence": 0.9,
+    "notes": "Self‑serve developer account via https://front.com/signup?affiliate=developers provides API tokens. Docs enumerate many endpoints (conversations, contacts, etc.) suggesting >50. No MCP server found. No composio toolkit listed."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Front API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://dev.frontapp.com/docs/welcome",
+    "https://dev.frontapp.com/reference"
+  ],
+  "llm_model": "openai/gpt-oss-20b",
+  "llm_prompt_tokens": 3474,
+  "llm_completion_tokens": 834,
+  "llm_reasoning_tokens": 646,
+  "generated_at": "2026-08-18T09:20:39.698503+00:00"
+}

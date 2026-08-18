@@ -1,0 +1,40 @@
+{
+  "app_id": 18,
+  "requested_app_name": "Help Scout",
+  "source_category": "Support and Helpdesk",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Help Scout",
+    "canonical_url": "https://developer.helpscout.com",
+    "category": "crm",
+    "one_liner": "Read and write conversations, customers, and docs via Help Scout REST APIs.",
+    "auth_methods": [
+      "oauth2",
+      "api_key"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "unknown",
+    "composio_toolkit_exists": "yes",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "moderate",
+    "evidence_url": "https://developer.helpscout.com",
+    "confidence": 0.85,
+    "notes": "Auth: Inbox API uses OAuth2; Docs API uses API key via HTTP Basic (see llms.txt). Self‑serve signup documented on developer site. Endpoint count appears large across Inbox, Docs, Chat APIs → broad. No clear public MCP server found. Composio toolkit listed under slug help_scout. Rate limits 200 req/min (~288k/day) considered moderate for free tier."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Help Scout API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://developer.helpscout.com/",
+    "https://developer.helpscout.com/llms.txt"
+  ],
+  "llm_model": "openai/gpt-oss-120b",
+  "llm_prompt_tokens": 3133,
+  "llm_completion_tokens": 392,
+  "llm_reasoning_tokens": 176,
+  "generated_at": "2026-08-18T06:30:57.195003+00:00"
+}

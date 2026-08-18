@@ -1,0 +1,39 @@
+{
+  "app_id": 52,
+  "requested_app_name": "SE Ranking",
+  "source_category": "Data, SEO and Scraping",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "SE Ranking",
+    "canonical_url": "https://seranking.com/api",
+    "category": "data",
+    "one_liner": "Access SEO data (keywords, backlinks, SERPs) and project management via REST API using API key authentication.",
+    "auth_methods": [
+      "api_key"
+    ],
+    "self_serve": "freemium",
+    "api_surface_breadth": "medium_10-50",
+    "mcp_exists": "no",
+    "composio_toolkit_exists": "no",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "moderate",
+    "evidence_url": "https://seranking.com/api/project/getting-started/",
+    "confidence": 0.9,
+    "notes": "Auth is API key (Token header or query param). Pricing is freemium (free trial available, data API uses credits). Rate limits are documented as 10 req/s for Data API and 5 req/s for Project API, which classifies as moderate. Composio search did not return a direct match for 'seranking'. No evidence of an official MCP server found."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "SE Ranking API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://seranking.com/api/project/getting-started/",
+    "https://github.com/seranking/openapi"
+  ],
+  "llm_model": "qwen/qwen3.6-27b",
+  "llm_prompt_tokens": 3574,
+  "llm_completion_tokens": 277,
+  "llm_reasoning_tokens": 0,
+  "generated_at": "2026-08-18T06:43:48.368231+00:00"
+}

@@ -1,0 +1,41 @@
+{
+  "app_id": 11,
+  "requested_app_name": "Zendesk",
+  "source_category": "Support and Helpdesk",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Zendesk",
+    "canonical_url": "https://developer.zendesk.com/api-reference/",
+    "category": "crm",
+    "one_liner": "Interact with Zendesk Support, Help Center, Chat, and Sales CRM data via a JSON REST API.",
+    "auth_methods": [
+      "oauth2",
+      "basic_auth",
+      "api_key"
+    ],
+    "self_serve": "freemium",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "unknown",
+    "composio_toolkit_exists": "yes",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "moderate",
+    "evidence_url": "https://developer.zendesk.com/api-reference/",
+    "confidence": 0.8,
+    "notes": "Auth methods from https://developer.zendesk.com/documentation/authentication/. API breadth evident from multiple product sections. Rate limits not explicitly documented; typical limit ~300 req/min => moderate. No clear public MCP server found. Composio toolkit listed under slug 'zendesk'."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Zendesk API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://developer.zendesk.com/api-reference/",
+    "https://developer.zendesk.com/documentation/api-basics/"
+  ],
+  "llm_model": "openai/gpt-oss-120b",
+  "llm_prompt_tokens": 3120,
+  "llm_completion_tokens": 442,
+  "llm_reasoning_tokens": 232,
+  "generated_at": "2026-08-18T06:28:07.695073+00:00"
+}

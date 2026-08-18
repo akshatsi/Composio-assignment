@@ -1,0 +1,39 @@
+{
+  "app_id": 67,
+  "requested_app_name": "Snowflake",
+  "source_category": "Developer, Infra and Data platforms",
+  "pass_number": 2,
+  "status": "ok",
+  "record": {
+    "app_name": "Snowflake",
+    "canonical_url": "https://docs.snowflake.com",
+    "category": "data",
+    "one_liner": "Provides a cloud data warehouse with REST/SQL API to run queries, manage schemas, and integrate via Snowpark.",
+    "auth_methods": [
+      "oauth2"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "narrow_<10",
+    "mcp_exists": "no",
+    "composio_toolkit_exists": "unknown",
+    "buildability_verdict": "easy",
+    "pricing_model": "paid_only",
+    "rate_limit_tier": "moderate",
+    "evidence_url": "https://docs.snowflake.com/en/developer-guide/sql-api/reference",
+    "confidence": 0.85,
+    "notes": "Self‑serve via Snowflake free trial; Snowflake SQL API uses OAuth2; no official MCP server found; composio toolkit presence not confirmed; rate limits are not publicly documented but likely moderate."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Snowflake API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://docs.snowflake.com/en/developer",
+    "https://docs.snowflake.com/en/en/api-reference"
+  ],
+  "llm_model": "openai/gpt-oss-20b",
+  "llm_prompt_tokens": 3305,
+  "llm_completion_tokens": 773,
+  "llm_reasoning_tokens": 587,
+  "generated_at": "2026-08-18T09:30:18.670131+00:00"
+}

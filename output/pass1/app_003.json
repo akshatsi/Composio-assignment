@@ -1,0 +1,40 @@
+{
+  "app_id": 3,
+  "requested_app_name": "Pipedrive",
+  "source_category": "CRM and Sales",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Pipedrive",
+    "canonical_url": "https://developers.pipedrive.com/docs/api/v1",
+    "category": "crm",
+    "one_liner": "Access and modify Pipedrive CRM data such as deals, contacts, and activities via REST API.",
+    "auth_methods": [
+      "api_key",
+      "oauth2"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "unknown",
+    "composio_toolkit_exists": "yes",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "unknown",
+    "evidence_url": "https://developers.pipedrive.com/docs/api/v1",
+    "confidence": 0.8,
+    "notes": "Auth methods from core API concepts page; self‑serve via sandbox signup page; endpoint count inferred from extensive OpenAPI spec ( >50 endpoints); composio toolkit confirmed by slug search; no public info on MCP server; rate limits not publicly documented; pricing model based on free tier availability in docs."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Pipedrive API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://developers.pipedrive.com/docs/api/v1",
+    "https://developers.pipedrive.com/"
+  ],
+  "llm_model": "openai/gpt-oss-120b",
+  "llm_prompt_tokens": 3154,
+  "llm_completion_tokens": 387,
+  "llm_reasoning_tokens": 178,
+  "generated_at": "2026-08-18T06:24:50.020621+00:00"
+}

@@ -1,0 +1,39 @@
+{
+  "app_id": 39,
+  "requested_app_name": "Threads (Meta)",
+  "source_category": "Marketing, Ads, Email and Social",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Threads (Meta)",
+    "canonical_url": "https://developers.facebook.com/docs/threads",
+    "category": "communication",
+    "one_liner": "Create, publish, retrieve, and moderate Threads posts via Meta Graph API.",
+    "auth_methods": [
+      "oauth2"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "medium_10-50",
+    "mcp_exists": "no",
+    "composio_toolkit_exists": "no",
+    "buildability_verdict": "easy",
+    "pricing_model": "free",
+    "rate_limit_tier": "unknown",
+    "evidence_url": "https://developers.facebook.com/docs/threads",
+    "confidence": 0.85,
+    "notes": "API uses OAuth2 user access tokens; requires app creation and possible App Review for permissions but no sales gate. Docs list multiple endpoints (posts, media, replies, insights) suggesting medium breadth. No public MCP server found. No Composio toolkit listed. Rate limits not publicly documented."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Threads (Meta) API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://developers.facebook.com/docs/threads",
+    "https://developers.facebook.com/docs/threads/get-started/"
+  ],
+  "llm_model": "openai/gpt-oss-120b",
+  "llm_prompt_tokens": 2866,
+  "llm_completion_tokens": 536,
+  "llm_reasoning_tokens": 344,
+  "generated_at": "2026-08-18T06:39:03.005378+00:00"
+}

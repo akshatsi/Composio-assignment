@@ -1,0 +1,39 @@
+{
+  "app_id": 86,
+  "requested_app_name": "QuickBooks",
+  "source_category": "Finance and Fintech",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "QuickBooks Online",
+    "canonical_url": "https://developer.intuit.com/app/developer/qbo",
+    "category": "finance",
+    "one_liner": "Integrate with QuickBooks Online to read/write invoices, customers, and transactions via REST or GraphQL APIs.",
+    "auth_methods": [
+      "oauth2"
+    ],
+    "self_serve": "freemium",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "no",
+    "composio_toolkit_exists": "yes",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "moderate",
+    "evidence_url": "https://developer.intuit.com/app/developer/qbo/docs/develop/authentication-and-authorization",
+    "confidence": 0.95,
+    "notes": "QuickBooks Online has a self-serve developer portal allowing app creation and sandbox access free of charge. However, full production access depends on the developer's own QB subscriptions or user connections, making it freemium. The API supports OAuth2 exclusively for production apps. The API surface covers dozens of entities (Invoices, Customers, Vendors, Items, etc.), categorized as broad_50+. No widely adopted official MCP server was found for QuickBooks Online. Composio lists a 'quickbooks' toolkit. Rate limits on free dev sandbox accounts are typically capped (e.g., 50 requests/30s or similar burst limits), which fits 'moderate' compared to enterprise-tier generous limits."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "QuickBooks API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://developer.intuit.com/app/developer/qbo/docs/get-started",
+    "https://developer.intuit.com/app/developer/qbo/docs/learn/rest-api-features"
+  ],
+  "llm_model": "qwen/qwen3.6-27b",
+  "llm_prompt_tokens": 2985,
+  "llm_completion_tokens": 353,
+  "llm_reasoning_tokens": 0,
+  "generated_at": "2026-08-18T06:59:29.994462+00:00"
+}

@@ -1,0 +1,40 @@
+{
+  "app_id": 42,
+  "requested_app_name": "WooCommerce",
+  "source_category": "Ecommerce",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "WooCommerce",
+    "canonical_url": "https://developer.woocommerce.com/docs/apis/rest-api/",
+    "category": "ecommerce",
+    "one_liner": "Read and write WooCommerce store data (orders, products, customers, etc.) via a REST API using API keys or basic auth.",
+    "auth_methods": [
+      "api_key",
+      "basic_auth"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "unknown",
+    "composio_toolkit_exists": "no",
+    "buildability_verdict": "easy",
+    "pricing_model": "free",
+    "rate_limit_tier": "unknown",
+    "evidence_url": "https://developer.woocommerce.com/docs/apis/rest-api/",
+    "confidence": 0.85,
+    "notes": "Auth methods from https://developer.woocommerce.com/docs/apis/rest-api/authentication/. Endpoint count exceeds 50 from resources list. No MCP server found in web search. No Composio toolkit listed. Rate limits not publicly documented."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "WooCommerce API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://developer.woocommerce.com/docs/apis/",
+    "https://developer.woocommerce.com/docs/apis/rest-api/"
+  ],
+  "llm_model": "openai/gpt-oss-120b",
+  "llm_prompt_tokens": 3217,
+  "llm_completion_tokens": 450,
+  "llm_reasoning_tokens": 250,
+  "generated_at": "2026-08-18T06:40:07.926978+00:00"
+}

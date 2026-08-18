@@ -1,0 +1,39 @@
+{
+  "app_id": 53,
+  "requested_app_name": "Ahrefs",
+  "source_category": "Data, SEO and Scraping",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Ahrefs",
+    "canonical_url": "https://docs.ahrefs.com/",
+    "category": "data",
+    "one_liner": "Access backlink, keyword ranking, and domain authority data via REST API v3 for SEO analysis and integration.",
+    "auth_methods": [
+      "api_key"
+    ],
+    "self_serve": "no_gated",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "yes",
+    "composio_toolkit_exists": "yes",
+    "buildability_verdict": "hard",
+    "pricing_model": "paid_only",
+    "rate_limit_tier": "strict",
+    "evidence_url": "https://docs.ahrefs.com/",
+    "confidence": 0.9,
+    "notes": "Ahrefs API is not free; it requires a paid subscription (Licenses) to generate API keys. The 'try API endpoints without an Enterprise plan' text in docs likely refers to limited testing for existing paying users, not a public free tier. Rate limits are tied to the number of Licenses purchased (Cred API units), making them effectively strict for low-tier users and generous for enterprise, but generally considered restricted compared to open APIs. MCP support is explicitly documented on the developer hub. Composio lists Ahrefs in their toolkit."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Ahrefs API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://github.com/ahrefs/ahrefs-python",
+    "https://docs.ahrefs.com/"
+  ],
+  "llm_model": "qwen/qwen3.6-27b",
+  "llm_prompt_tokens": 3469,
+  "llm_completion_tokens": 309,
+  "llm_reasoning_tokens": 0,
+  "generated_at": "2026-08-18T06:44:28.823018+00:00"
+}

@@ -1,0 +1,39 @@
+{
+  "app_id": 59,
+  "requested_app_name": "Waterfall.io",
+  "source_category": "Data, SEO and Scraping",
+  "pass_number": 2,
+  "status": "ok",
+  "record": {
+    "app_name": "Waterfall.io",
+    "canonical_url": "https://docs.waterfall.io/",
+    "category": "data",
+    "one_liner": "Provides REST API to find, enrich, and verify contacts and companies for B2B prospecting.",
+    "auth_methods": [
+      "api_key"
+    ],
+    "self_serve": "no_gated",
+    "api_surface_breadth": "medium_10-50",
+    "mcp_exists": "no",
+    "composio_toolkit_exists": "no",
+    "buildability_verdict": "moderate",
+    "pricing_model": "paid_only",
+    "rate_limit_tier": "unknown",
+    "evidence_url": "https://docs.waterfall.io/",
+    "confidence": 0.7,
+    "notes": "API key obtained via account; self-serve signup not confirmed. No MCP server found. Pricing appears paid only; free tier not documented."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Waterfall.io API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://docs.waterfall.io/llms.txt",
+    "https://docs.waterfall.io/v1/introduction"
+  ],
+  "llm_model": "openai/gpt-oss-20b",
+  "llm_prompt_tokens": 3602,
+  "llm_completion_tokens": 1370,
+  "llm_reasoning_tokens": 1202,
+  "generated_at": "2026-08-18T09:29:09.559821+00:00"
+}

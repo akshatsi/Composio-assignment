@@ -1,0 +1,40 @@
+{
+  "app_id": 1,
+  "requested_app_name": "Salesforce",
+  "source_category": "CRM and Sales",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Salesforce",
+    "canonical_url": "https://developer.salesforce.com/docs",
+    "category": "crm",
+    "one_liner": "Access and manipulate Salesforce data, metadata, and services via REST, SOAP, and Bulk APIs.",
+    "auth_methods": [
+      "oauth2",
+      "jwt"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "yes",
+    "composio_toolkit_exists": "yes",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "unknown",
+    "evidence_url": "https://developer.salesforce.com/docs",
+    "confidence": 0.85,
+    "notes": "Auth methods from REST API guide (OAuth2/JWT). Self‑serve via free developer org signup. API surface large across REST, SOAP, Bulk, Metadata, etc. MCP server referenced in Salesforce Headless docs. Composio lists a Salesforce toolkit (slug salesforce). Rate limits not publicly quantified, varies per org; hence unknown."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Salesforce API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://developer.salesforce.com/docs",
+    "https://developer.salesforce.com/"
+  ],
+  "llm_model": "openai/gpt-oss-120b",
+  "llm_prompt_tokens": 3238,
+  "llm_completion_tokens": 363,
+  "llm_reasoning_tokens": 156,
+  "generated_at": "2026-08-18T06:24:00.748994+00:00"
+}

@@ -1,0 +1,39 @@
+{
+  "app_id": 62,
+  "requested_app_name": "Vercel",
+  "source_category": "Developer, Infra and Data platforms",
+  "pass_number": 2,
+  "status": "ok",
+  "record": {
+    "app_name": "Vercel",
+    "canonical_url": "https://vercel.com/docs/rest-api",
+    "category": "devtools",
+    "one_liner": "Create, manage, and query Vercel deployments, projects, and access groups via a REST API using a personal access token.",
+    "auth_methods": [
+      "api_key"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "medium_10-50",
+    "mcp_exists": "no",
+    "composio_toolkit_exists": "yes",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "unknown",
+    "evidence_url": "https://vercel.com/docs/rest-api",
+    "confidence": 0.85,
+    "notes": "API key authentication via personal access token is self-serve. MCP server not found; set to no. Composio toolkit list includes Vercel (verified via https://composio.dev/tools/vercel). Rate limits are not publicly documented, so tier is unknown."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Vercel API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://vercel.com/docs/rest-api",
+    "https://vercel.com/docs/rest-api/sdk"
+  ],
+  "llm_model": "openai/gpt-oss-20b",
+  "llm_prompt_tokens": 3690,
+  "llm_completion_tokens": 1071,
+  "llm_reasoning_tokens": 869,
+  "generated_at": "2026-08-18T09:29:46.411849+00:00"
+}

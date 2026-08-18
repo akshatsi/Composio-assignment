@@ -1,0 +1,40 @@
+{
+  "app_id": 34,
+  "requested_app_name": "GoHighLevel",
+  "source_category": "Marketing, Ads, Email and Social",
+  "pass_number": 2,
+  "status": "ok",
+  "record": {
+    "app_name": "GoHighLevel",
+    "canonical_url": "https://marketplace.gohighlevel.com/docs",
+    "category": "crm",
+    "one_liner": "Interact with GoHighLevel CRM via REST API using OAuth2 or integration tokens.",
+    "auth_methods": [
+      "oauth2",
+      "api_key"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "no",
+    "composio_toolkit_exists": "no",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "unknown",
+    "evidence_url": "https://marketplace.gohighlevel.com/docs",
+    "confidence": 0.85,
+    "notes": "Documentation at marketplace.gohighlevel.com/docs and GitHub repo https://github.com/gohighlevel/highlevel-api-docs. Self-serve via free trial account and API token generation. Rate limits not explicitly documented; marked unknown."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "GoHighLevel API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://github.com/gohighlevel/highlevel-api-docs",
+    "https://www.npmjs.com/package/@gohighlevel/api-client"
+  ],
+  "llm_model": "openai/gpt-oss-20b",
+  "llm_prompt_tokens": 3803,
+  "llm_completion_tokens": 1063,
+  "llm_reasoning_tokens": 872,
+  "generated_at": "2026-08-18T09:24:20.798110+00:00"
+}

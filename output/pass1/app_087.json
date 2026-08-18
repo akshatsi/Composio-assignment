@@ -1,0 +1,39 @@
+{
+  "app_id": 87,
+  "requested_app_name": "Xero",
+  "source_category": "Finance and Fintech",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Xero",
+    "canonical_url": "https://developer.xero.com",
+    "category": "finance",
+    "one_liner": "Integrate with Xero accounting, invoicing, and payroll data via REST API using OAuth 2.0.",
+    "auth_methods": [
+      "oauth2"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "yes",
+    "composio_toolkit_exists": "yes",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "moderate",
+    "evidence_url": "https://developer.xero.com",
+    "confidence": 0.95,
+    "notes": "Developer docs confirm OAuth 2.0 is required for new integrations (Basic Auth/Keys not supported). Self-serve signup is explicit ('Sign up for a free account'). Xero provides an official 'AI Toolkit' including an MCP Server. Composio lists Xero. Xero's free plan has limited invoice sending, implying a freemium model for full API feature parity. Rate limits are generally documented as 60 requests per 60 seconds per tenant, which fits 'moderate' (approx 86,400/day max theoretical, but heavily constrained by burst). API surface includes Invoices, Contacts, Accounts, Payments, Bank Transactions, etc., well over 50 endpoints."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Xero API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://developer.xero.com/",
+    "https://developer.xero.com/faq/getting-started"
+  ],
+  "llm_model": "qwen/qwen3.6-27b",
+  "llm_prompt_tokens": 3224,
+  "llm_completion_tokens": 337,
+  "llm_reasoning_tokens": 0,
+  "generated_at": "2026-08-18T06:59:57.414223+00:00"
+}

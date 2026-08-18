@@ -1,0 +1,39 @@
+{
+  "app_id": 10,
+  "requested_app_name": "DealCloud",
+  "source_category": "CRM and Sales",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "DealCloud",
+    "canonical_url": "https://api.docs.dealcloud.com/",
+    "category": "crm",
+    "one_liner": "Access DealCloud data, schema, and publications via REST API using OAuth2 client credentials.",
+    "auth_methods": [
+      "oauth2"
+    ],
+    "self_serve": "unknown",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "yes",
+    "composio_toolkit_exists": "no",
+    "buildability_verdict": "moderate",
+    "pricing_model": "unknown",
+    "rate_limit_tier": "unknown",
+    "evidence_url": "https://api.docs.dealcloud.com/",
+    "confidence": 0.8,
+    "notes": "OAuth2 client credentials flow documented. No clear public signup flow found, so self_serve set to unknown. No Composio toolkit listed. MCP server announced on docs page. Pricing and rate limits not publicly disclosed."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "DealCloud API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://api.docs.dealcloud.com/",
+    "https://api.docs.dealcloud.com/docs/token"
+  ],
+  "llm_model": "openai/gpt-oss-120b",
+  "llm_prompt_tokens": 2731,
+  "llm_completion_tokens": 307,
+  "llm_reasoning_tokens": 125,
+  "generated_at": "2026-08-18T06:27:41.362027+00:00"
+}

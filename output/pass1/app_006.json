@@ -1,0 +1,39 @@
+{
+  "app_id": 6,
+  "requested_app_name": "Podio",
+  "source_category": "CRM and Sales",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Podio",
+    "canonical_url": "https://developers.podio.com/doc",
+    "category": "productivity",
+    "one_liner": "Access and manipulate Podio workspaces, apps, items, tasks, and files via a REST API.",
+    "auth_methods": [
+      "oauth2"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "no",
+    "composio_toolkit_exists": "no",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "unknown",
+    "evidence_url": "https://developers.podio.com/doc",
+    "confidence": 0.72,
+    "notes": "Auth methods and endpoint list from developers.podio.com documentation. Self‑serve signup confirmed via developer portal. API has >50 endpoints across apps, items, tasks, etc. No public MCP server found. No Composio toolkit entry discovered. Pricing not explicitly free; API available on free/paid plans, treated as freemium. Rate limit not publicly documented, only adjustable on request."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Podio API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://github.com/api-evangelist/podio",
+    "https://apis.io/apis/podio/rest-api/"
+  ],
+  "llm_model": "openai/gpt-oss-120b",
+  "llm_prompt_tokens": 3103,
+  "llm_completion_tokens": 384,
+  "llm_reasoning_tokens": 166,
+  "generated_at": "2026-08-18T06:26:23.594080+00:00"
+}

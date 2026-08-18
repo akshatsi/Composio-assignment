@@ -1,0 +1,39 @@
+{
+  "app_id": 78,
+  "requested_app_name": "Coda",
+  "source_category": "Productivity and Project Management",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Superhuman Docs",
+    "canonical_url": "https://docs.superhuman.com/apis/v1",
+    "category": "productivity",
+    "one_liner": "REST API to read/write data tables, manage docs, and automate workflows within Superhuman Docs (formerly Coda).",
+    "auth_methods": [
+      "api_key"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "medium_10-50",
+    "mcp_exists": "yes",
+    "composio_toolkit_exists": "yes",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "moderate",
+    "evidence_url": "https://docs.superhuman.com/apis/v1",
+    "confidence": 0.95,
+    "notes": "The platform formerly known as Coda has officially rebranded to Superhuman Docs. The API docs explicitly state 'Superhuman Docs (formerly Coda)'. The API base URL is now docs.superhuman.com/apis/v1. Auth is via API keys generated in account settings. An official MCP server is linked in the OpenAPI description. Composio lists a toolkit for 'Coda'. Rate limits are not explicitly detailed in the snippets but standard Coda limits are generally moderate (e.g., 1 req/sec per key, with higher bursts allowed on paid plans), classified here as moderate due to lack of explicit 'generous' free tier documentation in the text, though signup is fully self-serve."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Coda API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://coda.io/apis/v1/openapi.yaml",
+    "https://coda.io/@oleg/getting-started-guide-coda-api"
+  ],
+  "llm_model": "qwen/qwen3.6-27b",
+  "llm_prompt_tokens": 3539,
+  "llm_completion_tokens": 345,
+  "llm_reasoning_tokens": 0,
+  "generated_at": "2026-08-18T06:55:53.541648+00:00"
+}

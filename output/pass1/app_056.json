@@ -1,0 +1,39 @@
+{
+  "app_id": 56,
+  "requested_app_name": "Firecrawl",
+  "source_category": "Data, SEO and Scraping",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Firecrawl",
+    "canonical_url": "https://firecrawl.dev",
+    "category": "data",
+    "one_liner": "API to crawl, scrape, and extract structured data from web pages for AI models, returning Markdown or JSON.",
+    "auth_methods": [
+      "api_key"
+    ],
+    "self_serve": "freemium",
+    "api_surface_breadth": "medium_10-50",
+    "mcp_exists": "yes",
+    "composio_toolkit_exists": "yes",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "unknown",
+    "evidence_url": "https://docs.firecrawl.dev/api-reference/v2-introduction",
+    "confidence": 0.95,
+    "notes": "Authentication uses API key via Bearer token. Official MCP server exists (mcp.firecrawl.dev). Firecrawl is listed in Composio toolkits. Pricing is freemium (credits-based). Rate limits specific numbers (req/day) were not found in the provided snippets, so marked unknown. API includes endpoints for scrape, crawl, search, map, extract, and batch operations, fitting the medium_10-50 breadth."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Firecrawl API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://docs.firecrawl.dev/api-reference/v2-introduction",
+    "https://docs.firecrawl.dev/introduction"
+  ],
+  "llm_model": "qwen/qwen3.6-27b",
+  "llm_prompt_tokens": 3594,
+  "llm_completion_tokens": 287,
+  "llm_reasoning_tokens": 0,
+  "generated_at": "2026-08-18T06:45:54.793362+00:00"
+}

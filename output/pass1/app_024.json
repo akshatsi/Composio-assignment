@@ -1,0 +1,39 @@
+{
+  "app_id": 24,
+  "requested_app_name": "Lark (Larksuite)",
+  "source_category": "Communications and Messaging",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Lark",
+    "canonical_url": "https://open.larksuite.com/document/home/index?lang=en-US",
+    "category": "communication",
+    "one_liner": "Access Lark messaging, contacts, calendars and other workspace data via RESTful Open Platform APIs.",
+    "auth_methods": [
+      "oauth2"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "unknown",
+    "composio_toolkit_exists": "no",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "unknown",
+    "evidence_url": "https://open.larksuite.com/document/home/index?lang=en-US",
+    "confidence": 0.72,
+    "notes": "Docs show token-based Bearer auth obtained via app credentials (OAuth2 client credentials flow). Developer console allows self‑service app creation. API list includes dozens of services, indicating broad surface. No public MCP server found; Composio catalog search returned no matching toolkit. Rate limit details not publicly listed, so set unknown."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Lark (Larksuite) API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://open.larksuite.com/document/home/index?lang=en-US",
+    "https://open.larksuite.com/document/server-docs/getting-started/getting-started"
+  ],
+  "llm_model": "openai/gpt-oss-120b",
+  "llm_prompt_tokens": 3527,
+  "llm_completion_tokens": 341,
+  "llm_reasoning_tokens": 126,
+  "generated_at": "2026-08-18T06:32:55.978713+00:00"
+}

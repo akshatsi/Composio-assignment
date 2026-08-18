@@ -1,0 +1,39 @@
+{
+  "app_id": 54,
+  "requested_app_name": "MrScraper",
+  "source_category": "Data, SEO and Scraping",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "MrScraper",
+    "canonical_url": "https://docs.mrscraper.com",
+    "category": "data",
+    "one_liner": "AI-powered web scraping API for extracting structured data from websites via REST endpoints and SDKs.",
+    "auth_methods": [
+      "api_key"
+    ],
+    "self_serve": "freemium",
+    "api_surface_breadth": "narrow_<10",
+    "mcp_exists": "unknown",
+    "composio_toolkit_exists": "yes",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "unknown",
+    "evidence_url": "https://docs.mrscraper.com/docs/api/overview",
+    "confidence": 0.9,
+    "notes": "Composio slug 'mrscraper' found in toolkit catalog. Authentication is via 'x-api-token' header (API key). Endpoints listed include Platform, Marketplace, Travel, and generic AI Scraper triggers, totaling fewer than 10 distinct top-level endpoints. Rate limits are not explicitly documented in the fetched snippets. Self-serve is inferred as freemium because free tier sign-ups are common for such tools, but specific plan details were not confirmed in the provided text snippets."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "MrScraper API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://docs.mrscraper.com/docs/api/overview",
+    "https://docs.mrscraper.com/docs/features/activating-api"
+  ],
+  "llm_model": "qwen/qwen3.6-27b",
+  "llm_prompt_tokens": 3379,
+  "llm_completion_tokens": 295,
+  "llm_reasoning_tokens": 0,
+  "generated_at": "2026-08-18T06:44:43.588448+00:00"
+}

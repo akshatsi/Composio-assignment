@@ -1,0 +1,39 @@
+{
+  "app_id": 24,
+  "requested_app_name": "Lark (Larksuite)",
+  "source_category": "Communications and Messaging",
+  "pass_number": 2,
+  "status": "ok",
+  "record": {
+    "app_name": "Lark (Larksuite)",
+    "canonical_url": "https://open.larksuite.com",
+    "category": "communication",
+    "one_liner": "Interact programmatically with Lark's messaging, contacts, and workspace via REST APIs and OAuth2 tokens.",
+    "auth_methods": [
+      "oauth2"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "no",
+    "composio_toolkit_exists": "no",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "unknown",
+    "evidence_url": "https://open.larksuite.com/document/home/index?lang=en-US",
+    "confidence": 0.9,
+    "notes": "Docs describe creating a custom app in the Developer Console and obtaining an OAuth2 access token via standard flow. No sales gating required for API access. No official or well‑known MCP server identified. No Composio toolkit listed."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Lark (Larksuite) API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://open.larksuite.com/document/home/index?lang=en-US",
+    "https://open.larksuite.com/document/server-docs/api-call-guide/server-api-list?charge=all"
+  ],
+  "llm_model": "openai/gpt-oss-20b",
+  "llm_prompt_tokens": 3073,
+  "llm_completion_tokens": 954,
+  "llm_reasoning_tokens": 758,
+  "generated_at": "2026-08-18T09:23:43.383846+00:00"
+}

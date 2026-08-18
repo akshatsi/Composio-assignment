@@ -1,0 +1,41 @@
+{
+  "app_id": 4,
+  "requested_app_name": "Attio",
+  "source_category": "CRM and Sales",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Attio",
+    "canonical_url": "https://docs.attio.com/rest-api/overview",
+    "category": "crm",
+    "one_liner": "Access and modify Attio CRM data via its public REST API.",
+    "auth_methods": [
+      "oauth2",
+      "api_key",
+      "basic_auth"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "unknown",
+    "composio_toolkit_exists": "yes",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "unknown",
+    "evidence_url": "https://docs.attio.com/rest-api/overview",
+    "confidence": 0.85,
+    "notes": "API auth methods and self‑serve sign‑up confirmed in docs. Endpoint count not enumerated; assumed >50 based on extensive reference. No clear public MCP server found. Rate‑limit details exist but exact limits not public, so set unknown. Composio toolkit listed under slug 'attio'."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Attio API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://docs.attio.com/rest-api/overview",
+    "https://docs.attio.com/rest-api/guides/authentication"
+  ],
+  "llm_model": "openai/gpt-oss-120b",
+  "llm_prompt_tokens": 2959,
+  "llm_completion_tokens": 461,
+  "llm_reasoning_tokens": 257,
+  "generated_at": "2026-08-18T06:25:17.117755+00:00"
+}

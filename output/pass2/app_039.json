@@ -1,0 +1,39 @@
+{
+  "app_id": 39,
+  "requested_app_name": "Threads (Meta)",
+  "source_category": "Marketing, Ads, Email and Social",
+  "pass_number": 2,
+  "status": "ok",
+  "record": {
+    "app_name": "Threads",
+    "canonical_url": "https://developers.facebook.com/docs/threads",
+    "category": "communication",
+    "one_liner": "Publish and retrieve Posts, Media, and user Profiles on Threads via Graph API endpoints, using OAuth 2.0 tokens.",
+    "auth_methods": [
+      "oauth2"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "medium_10-50",
+    "mcp_exists": "unknown",
+    "composio_toolkit_exists": "no",
+    "buildability_verdict": "easy",
+    "pricing_model": "free",
+    "rate_limit_tier": "moderate",
+    "evidence_url": "https://developers.facebook.com/docs/threads",
+    "confidence": 0.9,
+    "notes": "API uses OAuth 2.0 access tokens. Developers can create a Meta app and obtain tokens without sales contact (self-serve). Rate limits: 250 posts / 24h and 1,000 replies / 24h. No official MCP server found, and no Composio toolkit listed."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Threads (Meta) API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://developers.facebook.com/docs/threads",
+    "https://developers.facebook.com/docs/threads/overview/"
+  ],
+  "llm_model": "openai/gpt-oss-20b",
+  "llm_prompt_tokens": 3224,
+  "llm_completion_tokens": 1833,
+  "llm_reasoning_tokens": 1629,
+  "generated_at": "2026-08-18T09:25:26.632542+00:00"
+}

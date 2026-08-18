@@ -1,0 +1,40 @@
+{
+  "app_id": 4,
+  "requested_app_name": "Attio",
+  "source_category": "CRM and Sales",
+  "pass_number": 2,
+  "status": "ok",
+  "record": {
+    "app_name": "Attio",
+    "canonical_url": "https://docs.attio.com",
+    "category": "crm",
+    "one_liner": "Interact with Attio CRM data via REST API using OAuth2 or API keys.",
+    "auth_methods": [
+      "oauth2",
+      "api_key"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "medium_10-50",
+    "mcp_exists": "no",
+    "composio_toolkit_exists": "no",
+    "buildability_verdict": "easy",
+    "pricing_model": "paid_only",
+    "rate_limit_tier": "unknown",
+    "evidence_url": "https://docs.attio.com/rest-api/overview",
+    "confidence": 0.8,
+    "notes": "Self‑serve inferred from API key generation page (requires workspace admin). No documented MCP server found; set to \"no\". Rate limits not explicitly stated in accessible docs; marked \"unknown\"."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Attio API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://docs.attio.com/rest-api/overview",
+    "https://docs.attio.com/docs/overview"
+  ],
+  "llm_model": "openai/gpt-oss-20b",
+  "llm_prompt_tokens": 2930,
+  "llm_completion_tokens": 943,
+  "llm_reasoning_tokens": 766,
+  "generated_at": "2026-08-18T09:19:37.720120+00:00"
+}

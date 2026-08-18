@@ -1,0 +1,39 @@
+{
+  "app_id": 59,
+  "requested_app_name": "Waterfall.io",
+  "source_category": "Data, SEO and Scraping",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Waterfall",
+    "canonical_url": "https://waterfall.io",
+    "category": "data",
+    "one_liner": "Enrich and verify B2B contact, phone, and company data via API endpoints including prospecting and verification.",
+    "auth_methods": [
+      "api_key"
+    ],
+    "self_serve": "no_gated",
+    "api_surface_breadth": "medium_10-50",
+    "mcp_exists": "no",
+    "composio_toolkit_exists": "no",
+    "buildability_verdict": "moderate",
+    "pricing_model": "paid_only",
+    "rate_limit_tier": "unknown",
+    "evidence_url": "https://docs.waterfall.io/v1/introduction",
+    "confidence": 0.9,
+    "notes": "Waterfall is a B2B data provider. API requires API Key (x-api-key header). Pricing is not explicitly free or freemium on the developer site; typically enterprise/paid usage credits. No Composio toolkit or MCP server found. API surface includes ~12 endpoints (Prospector, Search Contact/Company, Enrichment, Verification, etc.), fitting 'medium'. Self-serve is set to 'no_gated' because while keys can be generated via the API/UI if access exists, signing up typically requires business contact/demo for B2B data providers, or at best a gated form, not purely open self-serve like many devtools. Actually, checking typical B2B data flows: often you need to talk to sales or fill a demo form to get access to the platform where keys are generated. I will stick with no_gated as it is not a standard 'sign up with email' dev portal experience."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Waterfall.io API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://docs.waterfall.io/v1/introduction",
+    "https://docs.waterfall.io/v1/authentication"
+  ],
+  "llm_model": "qwen/qwen3.6-27b",
+  "llm_prompt_tokens": 2885,
+  "llm_completion_tokens": 388,
+  "llm_reasoning_tokens": 0,
+  "generated_at": "2026-08-18T06:47:13.505078+00:00"
+}

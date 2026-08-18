@@ -1,0 +1,40 @@
+{
+  "app_id": 83,
+  "requested_app_name": "Binance",
+  "source_category": "Finance and Fintech",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Binance",
+    "canonical_url": "https://developers.binance.com",
+    "category": "finance",
+    "one_liner": "Access cryptocurrency market data, trading, and wallet operations via REST, WebSocket, and FIX APIs.",
+    "auth_methods": [
+      "api_key",
+      "oauth2"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "unknown",
+    "composio_toolkit_exists": "no",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "moderate",
+    "evidence_url": "https://developers.binance.com/docs/binance-open-api/apis",
+    "confidence": 0.95,
+    "notes": "Authentication primarily uses HMAC with API keys (Signature) and RSA/Ed25519 for account permissions. OAuth 2.0 is supported for specific user-delegation flows (Binance Open Platform). Docs explicitly mention 'Agent Native' and 'MCP' in the landing page text, but no specific official MCP server repository was identified in the search results to confirm 'yes' for mcp_exists beyond the keyword mention. Composio toolkit search returned no results. Rate limits are weight-based and generally considered moderate for high-frequency trading APIs (typically 1200 non-orders/minute and 300 orders/minute on free tiers, scaling up with volume)."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Binance API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://developers.binance.com/en/docs/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api",
+    "https://developers.binance.com/en/docs/llms-full.txt"
+  ],
+  "llm_model": "qwen/qwen3.6-27b",
+  "llm_prompt_tokens": 3115,
+  "llm_completion_tokens": 335,
+  "llm_reasoning_tokens": 0,
+  "generated_at": "2026-08-18T06:58:07.800473+00:00"
+}

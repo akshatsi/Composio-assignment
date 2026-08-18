@@ -1,0 +1,40 @@
+{
+  "app_id": 34,
+  "requested_app_name": "GoHighLevel",
+  "source_category": "Marketing, Ads, Email and Social",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "GoHighLevel",
+    "canonical_url": "https://marketplace.gohighlevel.com/docs/",
+    "category": "crm",
+    "one_liner": "Access contacts, messaging, workflows, calendars, payments, and more in GoHighLevel CRM via REST API.",
+    "auth_methods": [
+      "oauth2",
+      "api_key"
+    ],
+    "self_serve": "freemium",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "no",
+    "composio_toolkit_exists": "no",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "unknown",
+    "evidence_url": "https://marketplace.gohighlevel.com/docs/",
+    "confidence": 0.8,
+    "notes": "Auth: OAuth2 documented for API 2.0; API keys mentioned for legacy V1. Self‑serve: developer marketplace allows sign‑up, but free tier details unclear, assume freemium. API breadth estimated from extensive endpoint list (>50). No public MCP server found. No Composio toolkit listed. Rate limits not publicly documented in accessed pages."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "GoHighLevel API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://developers.gohighlevel.com/",
+    "https://help.gohighlevel.com/support/solutions/articles/48001060529-highlevel-api-documentation"
+  ],
+  "llm_model": "openai/gpt-oss-120b",
+  "llm_prompt_tokens": 3188,
+  "llm_completion_tokens": 544,
+  "llm_reasoning_tokens": 317,
+  "generated_at": "2026-08-18T06:37:00.760291+00:00"
+}

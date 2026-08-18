@@ -1,0 +1,40 @@
+{
+  "app_id": 29,
+  "requested_app_name": "Aircall",
+  "source_category": "Communications and Messaging",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Aircall",
+    "canonical_url": "https://developer.aircall.io",
+    "category": "communication",
+    "one_liner": "Manage calls, messages, users, numbers and other contact center data via Aircall's REST API.",
+    "auth_methods": [
+      "basic_auth",
+      "oauth2"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "no",
+    "composio_toolkit_exists": "no",
+    "buildability_verdict": "easy",
+    "pricing_model": "paid_only",
+    "rate_limit_tier": "unknown",
+    "evidence_url": "https://developer.aircall.io/docs/authentication",
+    "confidence": 0.85,
+    "notes": "Auth methods from https://developer.aircall.io/docs/authentication. API endpoints listed in API reference suggest >50 endpoints. No MCP server found (MCP listed as coming soon). No Composio toolkit listed. Pricing requires paid plan for messaging; no free tier documented. Rate limit not publicly documented."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Aircall API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://developer.aircall.io/docs/introduction",
+    "https://developer.aircall.io/docs/authentication"
+  ],
+  "llm_model": "openai/gpt-oss-120b",
+  "llm_prompt_tokens": 3157,
+  "llm_completion_tokens": 503,
+  "llm_reasoning_tokens": 302,
+  "generated_at": "2026-08-18T06:34:24.729889+00:00"
+}

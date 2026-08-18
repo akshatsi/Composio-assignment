@@ -1,0 +1,40 @@
+{
+  "app_id": 35,
+  "requested_app_name": "Mailchimp",
+  "source_category": "Marketing, Ads, Email and Social",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Mailchimp",
+    "canonical_url": "https://mailchimp.com/developer/marketing/api/",
+    "category": "other",
+    "one_liner": "Access and manage Mailchimp marketing data (audiences, campaigns, contacts) via a REST API.",
+    "auth_methods": [
+      "basic_auth",
+      "oauth2"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "no",
+    "composio_toolkit_exists": "yes",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "moderate",
+    "evidence_url": "https://mailchimp.com/developer/marketing/api/",
+    "confidence": 0.9,
+    "notes": "Auth: API key via HTTP Basic Auth and OAuth2 supported. Docs enumerate >50 endpoints. No known MCP server. Composio lists a Mailchimp toolkit. Rate limits not explicitly documented; typical limits are moderate."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Mailchimp API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://mailchimp.com/developer/marketing/api/",
+    "https://mailchimp.com/developer/marketing/docs/"
+  ],
+  "llm_model": "openai/gpt-oss-120b",
+  "llm_prompt_tokens": 6208,
+  "llm_completion_tokens": 824,
+  "llm_reasoning_tokens": 428,
+  "generated_at": "2026-08-18T06:37:11.918342+00:00"
+}

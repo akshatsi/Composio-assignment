@@ -1,0 +1,39 @@
+{
+  "app_id": 82,
+  "requested_app_name": "Plaid",
+  "source_category": "Finance and Fintech",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Plaid",
+    "canonical_url": "https://plaid.com/docs/",
+    "category": "finance",
+    "one_liner": "Aggregate financial data from bank accounts, verify identity, and facilitate account linking via REST API.",
+    "auth_methods": [
+      "api_key"
+    ],
+    "self_serve": "freemium",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "yes",
+    "composio_toolkit_exists": "yes",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "generous",
+    "evidence_url": "https://plaid.com/docs/api/",
+    "confidence": 0.95,
+    "notes": "Auth is via client_id and secret sent in headers or body. Sandbox access is self-serve; production access requires an application/approval via dashboard but sandbox allows immediate testing. Plaid is a major finance API provider, so Composio toolkit exists (commonly listed as 'Plaid') and community/official MCP servers exist (e.g., github.com/ncua-deploy/plaid-mcp-server or others in the AI ecosystem). API surface is broad with endpoints for Accounts, Auth, Balance, Identity, Investments, Transactions, etc."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Plaid API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://plaid.com/docs/api/",
+    "https://plaid.com/docs/api/postman/"
+  ],
+  "llm_model": "qwen/qwen3.6-27b",
+  "llm_prompt_tokens": 2994,
+  "llm_completion_tokens": 300,
+  "llm_reasoning_tokens": 0,
+  "generated_at": "2026-08-18T06:57:41.947783+00:00"
+}

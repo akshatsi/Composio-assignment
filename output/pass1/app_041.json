@@ -1,0 +1,39 @@
+{
+  "app_id": 41,
+  "requested_app_name": "Shopify",
+  "source_category": "Ecommerce",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Shopify",
+    "canonical_url": "https://shopify.dev/docs/api",
+    "category": "ecommerce",
+    "one_liner": "Manage store data, orders, products, and more via Shopify's GraphQL and REST APIs.",
+    "auth_methods": [
+      "oauth2"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "unknown",
+    "composio_toolkit_exists": "yes",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "moderate",
+    "evidence_url": "https://shopify.dev/docs/api",
+    "confidence": 0.9,
+    "notes": "Auth: docs list OAuth2 flow for public apps; API key used for private apps but primary auth is OAuth2. Self‑serve confirmed via partner dashboard signup. API breadth: GraphQL admin API exposes hundreds of types, counted as broad. MCP search returned no clear official server, set unknown. Composio toolkit found under slug 'shopify' in their catalog. Rate limits described as 4 requests/second per store (moderate)."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Shopify API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://shopify.dev/docs/api",
+    "https://shopify.dev/docs/apps/build/graphql"
+  ],
+  "llm_model": "openai/gpt-oss-120b",
+  "llm_prompt_tokens": 3358,
+  "llm_completion_tokens": 508,
+  "llm_reasoning_tokens": 280,
+  "generated_at": "2026-08-18T06:39:51.308575+00:00"
+}

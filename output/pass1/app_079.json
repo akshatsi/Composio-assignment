@@ -1,0 +1,40 @@
+{
+  "app_id": 79,
+  "requested_app_name": "Smartsheet",
+  "source_category": "Productivity and Project Management",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Smartsheet",
+    "canonical_url": "https://developers.smartsheet.com/",
+    "category": "productivity",
+    "one_liner": "Manage sheets, folders, reports, and users via a RESTful API with SDKs for Python, Java, C#, and JavaScript.",
+    "auth_methods": [
+      "oauth2",
+      "api_key"
+    ],
+    "self_serve": "freemium",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "yes",
+    "composio_toolkit_exists": "no",
+    "buildability_verdict": "moderate",
+    "pricing_model": "paid_only",
+    "rate_limit_tier": "unknown",
+    "evidence_url": "https://developers.smartsheet.com/api/smartsheet/introduction",
+    "confidence": 0.9,
+    "notes": "API access is restricted to Business, Enterprise, or Advanced Work Management plans, implying 'paid_only' for API usage even if a free tier exists for general app use. Auth supports both OAuth2 and API Tokens (Bearer). The introduction page explicitly mentions a 'Smartsheet MCP server' with 30+ tools. Composio search returned no matching toolkit. Rate limits are not explicitly defined in the provided snippets (often handled via standard HTTP 429 responses but not documented in a table in the intro). API surface is broad (50+) based on extensive endpoints for sheets, rows, columns, cells, folders, dashboards, reports, users, etc."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Smartsheet API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://developers.smartsheet.com/api/smartsheet/openapi",
+    "https://developers.smartsheet.com/api/smartsheet/introduction"
+  ],
+  "llm_model": "qwen/qwen3.6-27b",
+  "llm_prompt_tokens": 3528,
+  "llm_completion_tokens": 346,
+  "llm_reasoning_tokens": 0,
+  "generated_at": "2026-08-18T06:56:23.804016+00:00"
+}

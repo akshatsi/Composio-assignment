@@ -1,0 +1,40 @@
+{
+  "app_id": 19,
+  "requested_app_name": "Gorgias",
+  "source_category": "Support and Helpdesk",
+  "pass_number": 2,
+  "status": "ok",
+  "record": {
+    "app_name": "Gorgias",
+    "canonical_url": "https://developers.gorgias.com/",
+    "category": "crm",
+    "one_liner": "Interact with helpdesk data via a REST API, using API keys for private apps or OAuth2 for public apps.",
+    "auth_methods": [
+      "api_key",
+      "oauth2"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "medium_10-50",
+    "mcp_exists": "no",
+    "composio_toolkit_exists": "yes",
+    "buildability_verdict": "easy",
+    "pricing_model": "paid_only",
+    "rate_limit_tier": "unknown",
+    "evidence_url": "https://developers.gorgias.com/reference/introduction",
+    "confidence": 0.8,
+    "notes": "Self-serve determined from API key generation in account settings without sales approval. Composio toolkit exists at composio.dev/tools/gorgias. No MCP server found. Rate limit not documented publicly."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Gorgias API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://developers.gorgias.com/reference/introduction",
+    "https://developers.gorgias.com/"
+  ],
+  "llm_model": "openai/gpt-oss-20b",
+  "llm_prompt_tokens": 2933,
+  "llm_completion_tokens": 1719,
+  "llm_reasoning_tokens": 1532,
+  "generated_at": "2026-08-18T09:22:32.951869+00:00"
+}

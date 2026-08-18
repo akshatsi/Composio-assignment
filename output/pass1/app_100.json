@@ -1,0 +1,40 @@
+{
+  "app_id": 100,
+  "requested_app_name": "Grain",
+  "source_category": "AI, Research and Media-native",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Grain",
+    "canonical_url": "https://developers.grain.com/",
+    "category": "productivity",
+    "one_liner": "Access meetings, transcripts, AI notes, and events via REST API using OAuth2, PAT, or WAT scopes.",
+    "auth_methods": [
+      "oauth2",
+      "api_key"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "unknown",
+    "mcp_exists": "unknown",
+    "composio_toolkit_exists": "no",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "generous",
+    "evidence_url": "https://developers.grain.com/",
+    "confidence": 0.85,
+    "notes": "API endpoint count not listed; no MCP server; no Composio toolkit; 300 req/min rate limit; PAT, WAT, OAuth2 auth; self-serve PAT generation via UI."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Grain API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://developers.grain.com/",
+    "https://support.grain.com/en/articles/15507288-grain-api"
+  ],
+  "llm_model": "openai/gpt-oss-20b",
+  "llm_prompt_tokens": 3252,
+  "llm_completion_tokens": 1891,
+  "llm_reasoning_tokens": 1709,
+  "generated_at": "2026-08-18T07:05:39.995315+00:00"
+}

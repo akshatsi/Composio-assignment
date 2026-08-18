@@ -1,0 +1,39 @@
+{
+  "app_id": 47,
+  "requested_app_name": "Ecwid",
+  "source_category": "Ecommerce",
+  "pass_number": 1,
+  "status": "ok",
+  "record": {
+    "app_name": "Ecwid",
+    "canonical_url": "https://developers.ecwid.com/",
+    "category": "ecommerce",
+    "one_liner": "Manage Ecwid store data—products, orders, customers, and settings—via a public REST API with OAuth2.",
+    "auth_methods": [
+      "oauth2"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "no",
+    "composio_toolkit_exists": "no",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "generous",
+    "evidence_url": "https://docs.ecwid.com/api-reference/rest-api-overview.md",
+    "confidence": 0.9,
+    "notes": "OAuth2 and rate limit 600/min documented in REST API overview. Self‑serve via custom app creation in admin. No MCP server found in searches. No Composio toolkit listed for Ecwid. API surface includes many resources (products, orders, customers, categories, store profile, etc.) indicating >50 endpoints."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Ecwid API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://docs.ecwid.com/api-reference",
+    "https://docs.ecwid.com/api-reference/rest-api"
+  ],
+  "llm_model": "openai/gpt-oss-120b",
+  "llm_prompt_tokens": 3498,
+  "llm_completion_tokens": 581,
+  "llm_reasoning_tokens": 367,
+  "generated_at": "2026-08-18T06:41:52.196756+00:00"
+}

@@ -1,0 +1,40 @@
+{
+  "app_id": 80,
+  "requested_app_name": "Harvest",
+  "source_category": "Productivity and Project Management",
+  "pass_number": 2,
+  "status": "ok",
+  "record": {
+    "app_name": "Harvest",
+    "canonical_url": "https://help.getharvest.com/api-v2/",
+    "category": "productivity",
+    "one_liner": "Programmatically read/write time entries, projects, expenses via REST API with OAuth2 or Personal Access Tokens.",
+    "auth_methods": [
+      "oauth2",
+      "api_key"
+    ],
+    "self_serve": "yes",
+    "api_surface_breadth": "broad_50+",
+    "mcp_exists": "no",
+    "composio_toolkit_exists": "no",
+    "buildability_verdict": "easy",
+    "pricing_model": "freemium",
+    "rate_limit_tier": "unknown",
+    "evidence_url": "https://help.getharvest.com/api-v2/",
+    "confidence": 0.85,
+    "notes": "API docs show OAuth2 and Personal Access Tokens for auth; personal tokens are created in the Developers section of a Harvest ID account, which can be signed up for free. No MCP server was found at public URLs. No Composio toolkit listed. Rate limits are not publicly documented, so set to unknown."
+  },
+  "error_message": null,
+  "search_queries_used": [
+    "Harvest API documentation developer docs"
+  ],
+  "urls_fetched": [
+    "https://help.getharvest.com/api-v2/introduction/overview/general/",
+    "https://help.getharvest.com/api-v2/authentication-api/authentication/authentication/"
+  ],
+  "llm_model": "openai/gpt-oss-20b",
+  "llm_prompt_tokens": 3656,
+  "llm_completion_tokens": 876,
+  "llm_reasoning_tokens": 665,
+  "generated_at": "2026-08-18T09:31:29.157745+00:00"
+}
