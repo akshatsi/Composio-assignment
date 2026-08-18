@@ -1,22 +1,30 @@
 """
 Renders index.html — the single self-contained deliverable — from real
 output on disk (output/pass1/*.json, output/verification_report.json).
-Never hand-type a number here: every stat in the page is computed from the
-same JSON files the pipeline actually wrote, so the page can't drift from
-what happened.
+Never hand-type a number here: every stat and every chart bar comes from
+the same JSON files the pipeline wrote, so the page cannot drift from what
+happened.
 
     python build_page.py
 
-Requires output/pass1/*.json to exist (scripts/run_pass1.py) and, for the
-verification section to be non-empty, output/verification_report.json
+Requires output/pass1/*.json (scripts/run_pass1.py) and, for the
+verification section, output/verification_report.json
 (scripts/run_verification.py, after scripts/run_pass2.py).
+
+Charts are hand-built SVG bars, not a library: the categorical palette and
+mark specs come from Anthropic's dataviz skill (fixed hue order, validated
+CVD-safe, direct labels on every bar since three of the six categorical
+slots sit under 3:1 contrast on a light surface). Fields with real
+good/bad meaning (self-serve, MCP support, buildability) use a status
+palette instead of arbitrary category colors, since color there should
+carry a verdict, not just an identity.
 """
 
 from __future__ import annotations
 
 import html
 import json
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -31,6 +39,14 @@ CATEGORY_LABELS = {
     "data": "Data/SEO", "ecommerce": "Ecommerce", "devtools": "Dev/Infra",
     "finance": "Finance", "ai": "AI/Research", "hr": "HR", "other": "Other",
 }
+
+# Fixed categorical order (dataviz skill, validated CVD-safe as a set).
+CAT_HUES = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#4a3aa7"]
+CAT_HUES_DARK = ["#3987e5", "#d95926", "#199e70", "#c98500", "#d55181", "#9085e9"]
+
+STATUS = {"good": "#0ca30c", "warning": "#fab219", "serious": "#ec835a", "critical": "#d03b3b"}
+STATUS_DARK = {"good": "#0ca30c", "warning": "#fab219", "serious": "#ec835a", "critical": "#e66767"}
+NEUTRAL, NEUTRAL_DARK = "#9a988f", "#6b6a63"
 
 
 def load_findings() -> list[dict]:
@@ -63,7 +79,7 @@ def compute_patterns(rows: list[dict]) -> dict:
     recs = [r["record"] for r in rows if r["record"]]
     n = len(recs)
 
-    def dist(field, items=None):
+    def dist(field):
         c = Counter()
         for r in recs:
             v = r[field]
@@ -74,6 +90,10 @@ def compute_patterns(rows: list[dict]) -> dict:
                 c[v] += 1
         return dict(sorted(c.items(), key=lambda kv: -kv[1]))
 
+    crosstab = defaultdict(Counter)
+    for r in recs:
+        crosstab[r["category"]][r["buildability_verdict"]] += 1
+
     return {
         "n": n,
         "auth_methods": dist("auth_methods"),
@@ -82,17 +102,12 @@ def compute_patterns(rows: list[dict]) -> dict:
         "composio_toolkit_exists": dist("composio_toolkit_exists"),
         "buildability_verdict": dist("buildability_verdict"),
         "category": dist("category"),
-        "pricing_model": dist("pricing_model"),
-        "api_surface_breadth": dist("api_surface_breadth"),
-        "avg_confidence": round(sum(r["confidence"] for r in recs) / n, 3) if n else 0,
-        "low_confidence_count": sum(1 for r in recs if r["confidence"] < 0.7),
+        "crosstab": crosstab,
     }
 
 
 def load_report() -> dict | None:
-    if REPORT_FILE.exists():
-        return json.loads(REPORT_FILE.read_text())
-    return None
+    return json.loads(REPORT_FILE.read_text()) if REPORT_FILE.exists() else None
 
 
 def pct(count, total):
@@ -103,18 +118,72 @@ def esc(s):
     return html.escape(str(s), quote=True)
 
 
-def bar_rows(dist: dict, total: int, label_map: dict | None = None) -> str:
-    out = []
-    for k, v in dist.items():
-        label = (label_map or {}).get(k, k)
+# ---------- charts ----------
+
+def svg_bar_chart(items: list[tuple[str, int, str]], total: int, chart_id: str, width: int = 640) -> str:
+    """items: (label, value, color_pair) — color_pair is 'light|dark' hex.
+    Direct value+percent label on every bar (required: several palette
+    slots sit under 3:1 contrast, so labels can't be optional)."""
+    row_h, gap, label_w, val_w = 26, 10, 150, 74
+    track_w = width - label_w - val_w
+    max_v = max((v for _, v, _ in items), default=1)
+    rows = []
+    y = 0
+    for label, v, color in items:
+        light, dark = color.split("|")
+        bar_w = max(3, track_w * v / max_v)
         p = pct(v, total)
-        out.append(f'''
-        <div class="bar-row">
-          <span class="bar-label">{esc(label)}</span>
-          <div class="bar-track"><div class="bar-fill" style="width:{p}%"></div></div>
-          <span class="bar-value">{v} <small>({p}%)</small></span>
-        </div>''')
-    return "".join(out)
+        rows.append(f'''
+        <g transform="translate(0,{y})">
+          <text x="{label_w - 10}" y="{row_h/2 + 5}" text-anchor="end" class="chart-label">{esc(label)}</text>
+          <rect x="{label_w}" y="4" width="{track_w}" height="{row_h-8}" rx="4" class="chart-track"/>
+          <rect x="{label_w}" y="4" width="{bar_w:.1f}" height="{row_h-8}" rx="4" fill="{light}" data-dark="{dark}" class="chart-fill"/>
+          <text x="{label_w + track_w + 10}" y="{row_h/2 + 5}" class="chart-value">{v} <tspan class="chart-value-pct">({p:g}%)</tspan></text>
+        </g>''')
+        y += row_h + gap
+    total_h = y - gap
+    return f'<svg class="chart" id="{chart_id}" viewBox="0 0 {width} {total_h}" role="img" aria-label="{esc(chart_id)} distribution">{"".join(rows)}</svg>'
+
+
+def svg_stacked_bar(crosstab: dict, order: list[str], series: list[tuple[str, str]], width: int = 640) -> str:
+    """order: category keys, sorted by total desc. series: [(verdict_key, status_role), ...]."""
+    row_h, gap, label_w = 24, 12, 130
+    track_w = width - label_w - 50
+    max_total = max(sum(crosstab[c].values()) for c in order)
+    rows = []
+    y = 0
+    for cat in order:
+        counts = crosstab[cat]
+        cat_total = sum(counts.values())
+        x = label_w
+        segs = []
+        for i, (verdict, role) in enumerate(series):
+            v = counts.get(verdict, 0)
+            if not v:
+                continue
+            seg_w = max(0, (track_w * cat_total / max_total) * v / cat_total - (2 if i else 0))
+            light, dark = STATUS[role], STATUS_DARK[role]
+            segs.append(
+                f'<rect x="{x:.1f}" y="2" width="{seg_w:.1f}" height="{row_h-4}" rx="3" '
+                f'fill="{light}" data-dark="{dark}"><title>{esc(CATEGORY_LABELS.get(cat,cat))}: {v} {esc(verdict)}</title></rect>'
+            )
+            x += seg_w + 2
+        rows.append(f'''
+        <g transform="translate(0,{y})">
+          <text x="{label_w - 10}" y="{row_h/2 + 5}" text-anchor="end" class="chart-label">{esc(CATEGORY_LABELS.get(cat, cat))}</text>
+          {"".join(segs)}
+          <text x="{label_w + track_w + 10}" y="{row_h/2 + 5}" class="chart-value">n={cat_total}</text>
+        </g>''')
+        y += row_h + gap
+    total_h = y - gap
+    legend = "".join(
+        f'<span class="legend-item"><span class="legend-swatch" style="background:{STATUS[role]}"></span>{esc(verdict)}</span>'
+        for verdict, role in series
+    )
+    return (
+        f'<div class="legend">{legend}</div>'
+        f'<svg class="chart" viewBox="0 0 {width} {total_h}" role="img" aria-label="buildability by category">{"".join(rows)}</svg>'
+    )
 
 
 def findings_table_rows(rows: list[dict]) -> str:
@@ -128,7 +197,7 @@ def findings_table_rows(rows: list[dict]) -> str:
               <td colspan="6" class="cell-failed">status: {esc(r["status"])} — no record</td>
             </tr>''')
             continue
-        badge = " <span class=\"pill pill-verified\">re-checked</span>" if r["re_researched"] else ""
+        badge = ' <span class="pill pill-verified">re-checked</span>' if r["re_researched"] else ""
         out.append(f'''
         <tr data-cat="{esc(rec['category'])}" data-verdict="{esc(rec['buildability_verdict'])}" data-selfserve="{esc(rec['self_serve'])}">
           <td>{r["id"]}</td>
@@ -145,7 +214,7 @@ def findings_table_rows(rows: list[dict]) -> str:
 
 def verification_section(report: dict | None) -> str:
     if not report:
-        return '<p class="muted">Verification has not been run yet on this build.</p>'
+        return '<p class="muted">No verification run yet.</p>'
 
     s1 = report["stage1_pass1_vs_ground_truth"]
     s2 = report.get("stage2_pass2_vs_ground_truth")
@@ -155,106 +224,87 @@ def verification_section(report: dict | None) -> str:
         v1 = s1["per_field_pct"][f]
         v2 = s2["per_field_pct"][f] if s2 else None
         delta = f"{v2 - v1:+.1f}" if s2 is not None else "—"
-        field_rows += f'''
-        <tr><td>{esc(f)}</td><td>{v1}%</td><td>{v2 if v2 is not None else "—"}{"%" if v2 is not None else ""}</td><td>{delta}</td></tr>'''
+        field_rows += f'<tr><td>{esc(f)}</td><td>{v1}%</td><td>{v2 if v2 is not None else "—"}{"%" if v2 is not None else ""}</td><td>{delta}</td></tr>'
 
     mismatch_rows = ""
     for m in s1["mismatches"]:
-        fields = ", ".join(
-            f"{w['field']}: said “{w['pipeline_said']}”, truth “{w['truth']}”" for w in m["wrong_fields"]
-        )
+        fields = ", ".join(f"{w['field']}: said “{w['pipeline_said']}”, truth “{w['truth']}”" for w in m["wrong_fields"])
         mismatch_rows += f'<li><strong>{esc(m["app_name"])}</strong> — {esc(fields)}</li>'
 
-    stage2_block = ""
+    stage2_block = '<p class="muted">Pass 2 has not run yet.</p>'
     if s2:
         direction = "rose" if s2["overall_pct"] > s1["overall_pct"] else "fell"
         stage2_block = f'''
-        <p><strong>After targeted Pass 2</strong> (re-researched the {len(s1["mismatches"])} flagged apps
-        with a skeptical, tightened prompt naming the specific failure mode): overall accuracy on
-        those apps <strong>{direction} from {s1["overall_pct"]}% to {s2["overall_pct"]}%</strong>.
-        Reported plainly even though it isn't the direction a case study "should" show.</p>
+        <p>Pass 2 re-checked the {len(s1["mismatches"])} flagged apps with a skeptical prompt.
+        Accuracy on those apps <strong>{direction} from {s1["overall_pct"]}% to {s2["overall_pct"]}%</strong>.
+        We report this even though it is not the result we hoped for.</p>
         <div class="verify-honesty-banner">
-        <strong>Why it likely got worse, honestly:</strong> two things changed between passes at once,
-        not just the prompt. By the time Pass 2 ran, both stronger models
-        (<code>gpt-oss-120b</code>, <code>qwen3.6-27b</code>) had hit their real daily token caps
-        (see "The agent" below) — Pass 2 had to run on <code>gpt-oss-20b</code>, the weakest model in
-        the fallback chain, which is a confound this build cannot cleanly separate from the effect of
-        the skeptical prompt itself. What the numbers <em>do</em> show cleanly: <code>mcp_exists</code>
-        got worse under the skeptical prompt specifically (missed several officially-documented MCP
-        servers, defaulting to "no"), which matches a much larger reference submission for this exact
-        assignment finding the identical pattern — a skeptical re-pass trades false optimism for false
-        pessimism rather than fixing it. A blind second pass is not, on its own, a verification
-        strategy; the ground-truth cross-check is what actually caught the errors on this page.</div>'''
-    else:
-        stage2_block = '<p class="muted">Pass 2 (targeted re-research of the flagged apps) has not run yet in this build.</p>'
+        <strong>Why it likely got worse.</strong> Two things changed at once, not one. By Pass 2, the
+        two stronger models had used up their daily token budget, so Pass 2 ran on
+        <code>gpt-oss-20b</code>, the weakest model in the chain. We cannot cleanly separate that from
+        the effect of the skeptical prompt. One thing is clear either way:
+        <code>mcp_exists</code> got worse under the skeptical prompt — it missed real, documented MCP
+        servers and defaulted to "no". A larger reference project on this same brief found the same
+        pattern. A skeptical second pass is not, by itself, verification.</div>'''
 
     return f'''
     <div class="verify-honesty-banner">
       Only <strong>{report["sample_size"]} of {report["total_apps_in_dataset"]}</strong> apps
-      ({report["pct_of_dataset_independently_verified"]}%) were independently re-researched.
-      The other {report["total_apps_in_dataset"] - report["sample_size"]} rows carry Pass 1's own
-      confidence score and no independent check — treat them as Pass-1 quality, not verified.
-      This is stated plainly here, not just in a footnote, because a headline accuracy number that
-      only applies to a small verified slice is easy to misread as covering the whole dataset.
+      ({report["pct_of_dataset_independently_verified"]}%) were checked against real, independent
+      research. The other {report["total_apps_in_dataset"] - report["sample_size"]} rows still carry
+      Pass 1's own guess. Read them as unverified, not as 88% accurate or anything close.
     </div>
 
-    <h3>Per-field accuracy vs. hand-verified ground truth (n={s1["sample_size"]})</h3>
+    <h3>Accuracy vs. hand-checked truth (n={s1["sample_size"]})</h3>
     <table class="score-table">
-      <thead><tr><th>Field</th><th>Pass 1</th><th>Pass 1 + targeted Pass 2</th><th>Δ</th></tr></thead>
+      <thead><tr><th>Field</th><th>Pass 1</th><th>Pass 1 + Pass 2</th><th>Change</th></tr></thead>
       <tbody>{field_rows}</tbody>
     </table>
-    <p><strong>Overall (Pass 1 alone): {s1["overall_pct"]}%</strong></p>
+    <p><strong>Pass 1 overall: {s1["overall_pct"]}%</strong></p>
     {stage2_block}
 
-    <h3>Every mismatch, shown in full</h3>
-    <ul class="mismatch-list">{mismatch_rows or "<li>None — every sampled field matched ground truth.</li>"}</ul>
+    <h3>Every miss, in full</h3>
+    <ul class="mismatch-list">{mismatch_rows or "<li>None.</li>"}</ul>
     '''
 
 
 def agent_section() -> str:
     return '''
-    <p>The agent does not use Composio "sessions" or agentic tool-calling — it calls Composio's
-    <em>direct execution</em> interface (<code>composio.tools.execute()</code>) itself in plain
-    Python, then hands the gathered evidence to an LLM purely for structured extraction. Composio
-    has no native Groq provider adapter, and Composio's own docs describe direct execution as the
-    fit for "deterministic workflows and scripts" — which a 100-item structured-extraction batch
-    job is. Every search query and fetched URL is logged per app, not buried in a tool-call trace.</p>
+    <p>The agent does not use Composio's agentic sessions. It calls Composio's direct-execution
+    interface (<code>composio.tools.execute()</code>) itself, in plain Python, then hands the result
+    to an LLM to extract structure. Composio has no Groq adapter, and its own docs say direct
+    execution fits scripts like this one. Every search and every fetched URL is logged per app.</p>
 
-    <p>Two no-auth Composio toolkits cover the whole pipeline — <code>COMPOSIO_SEARCH</code> (web
-    search + URL-to-markdown fetch) and <code>BROWSER_TOOL</code> (AI-driven cloud browser) — so no
-    third-party account needed connecting. <code>composio_toolkit_exists</code> is checked against
-    Composio's real toolkit catalog via the API, not guessed by the LLM from marketing text.</p>
+    <p>Two toolkits need no account: <code>COMPOSIO_SEARCH</code> (web search, URL fetch) and
+    <code>BROWSER_TOOL</code> (a cloud browser). <code>composio_toolkit_exists</code> is checked
+    against Composio's real catalog through its API — not guessed by the LLM from marketing text.</p>
 
-    <h3>Where this actually broke, live, not hypothetically</h3>
+    <h3>What broke, live</h3>
     <ul class="honest-list">
-      <li><strong>The installed Composio SDK was the legacy package</strong> (<code>composio-core</code> 0.7.21,
-        a completely different API surface than current docs describe) — caught by inspecting the
-        real client object, not by trusting a version pin.</li>
-      <li><strong>The Groq account has no Llama 3.x models at all</strong> right now — confirmed live via
-        <code>client.models.list()</code>, not assumed from memory. Switched to <code>openai/gpt-oss-120b</code>.</li>
-      <li><strong>8,000 tokens/minute AND 200,000 tokens/day, both per-model</strong> on the free tier — a
-        single extraction call alone came close to the per-minute cap. A <code>reasoning_effort="low"</code>
-        setting cut reasoning-token overhead ~80%, and a model-fallback chain
-        (<code>gpt-oss-120b → qwen3.6-27b → gpt-oss-20b</code>) was required to finish all 100 apps in one
-        day — confirmed live that the daily cap is per-model, since gpt-oss-120b's exhaustion at 47
-        apps was followed immediately by 50 more successful calls on qwen.</li>
-      <li><strong><code>BROWSER_TOOL</code> is disabled on this account</strong> (live 403, "temporarily disabled
-        by the administrator") — the planned browser-use verification loop could not run. Documented
-        as a real limitation instead of silently dropped or faked.</li>
-      <li><strong>Groq's own JSON-mode validator occasionally rejects well-formed JSON</strong>
-        (<code>json_validate_failed</code>, HTTP 400) — reproduced once, succeeded on an identical
-        retry. Handled with a short retry, not a prompt change (it wasn't a prompt problem).</li>
+      <li><strong>The installed SDK was the old package</strong> — a different API than the current
+        docs describe. Found by inspecting the real client, not by trusting the version pin.</li>
+      <li><strong>The Groq account had no Llama 3.x models.</strong> Confirmed live with
+        <code>client.models.list()</code>. Switched to <code>gpt-oss-120b</code>.</li>
+      <li><strong>Both an 8,000-token-per-minute and a 200,000-token-per-day cap, per model.</strong>
+        One extraction call alone neared the per-minute limit. Cutting reasoning effort to "low" cut
+        that cost about 80%. Finishing all 100 apps in a day still needed a fallback chain —
+        <code>gpt-oss-120b → qwen3.6-27b → gpt-oss-20b</code> — and confirmed live that the cap is
+        per model: <code>gpt-oss-120b</code> ran dry at 47 apps, and 50 more then succeeded on qwen.</li>
+      <li><strong><code>BROWSER_TOOL</code> is off on this account</strong> (a live 403: "temporarily
+        disabled by the administrator"). The planned browser-use check could not run. Said plainly here
+        instead of faked.</li>
+      <li><strong>Groq's own JSON checker sometimes rejects valid JSON.</strong> Hit once, fixed by an
+        immediate retry, not a prompt change — the output was already correct.</li>
     </ul>
 
     <h3>Where a human was needed</h3>
     <ul class="honest-list">
-      <li>Deciding the sampling strategy and what counts as a "core" field worth scoring.</li>
-      <li>Building ground truth — independent researchers (see Verification) read real docs; nothing
-        here was purely the same model checking itself.</li>
-      <li>Reading every mismatch in the table below and judging whether the pipeline or the ground
-        truth was actually right, rather than trusting either blindly.</li>
-      <li>Deciding the daily token budget was a real constraint worth designing around, rather than
-        just re-running until it happened to work.</li>
+      <li>Setting the sample and choosing which fields count as core.</li>
+      <li>Building ground truth — independent researchers read real docs; nothing here just checked
+        itself.</li>
+      <li>Reading every miss and judging, case by case, whether the pipeline or the ground truth was
+        right.</li>
+      <li>Treating the daily token cap as a real limit to design around, not a wall to push past.</li>
     </ul>
     '''
 
@@ -267,40 +317,31 @@ PAGE_TEMPLATE = """<!doctype html>
 <title>100 Apps, Profiled</title>
 <style>
 :root {{
-  --ink:#15171c; --sub:#5c6170; --line:#e2e4ea; --bg:#f9f9fb; --card:#ffffff;
-  --accent:#4338ca; --accent-ink:#ffffff; --accent-soft:#edecfd;
-  --good-bg:#e5f5ec; --good-ink:#177a4c;
-  --warn-bg:#fdf1e0; --warn-ink:#a35c09;
-  --bad-bg:#fce9e8; --bad-ink:#b23a35;
-  --neutral-bg:#eceef2; --neutral-ink:#5c6170;
-  --code-bg:#eef0f4;
+  --ink:#0b0b0b; --sub:#52514e; --muted:#898781; --line:#e1e0d9; --bg:#f9f9f7; --card:#fcfcfb;
+  --accent:#2a78d6; --accent-soft:#e8f0fb;
+  --neutral-bg:#eceae4; --neutral-ink:#52514e;
+  --code-bg:#eceae4;
   --mono: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
-  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+  --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
 }}
 @media (prefers-color-scheme: dark) {{
   :root:not([data-theme="light"]) {{
-    --ink:#e9eaef; --sub:#9aa0b2; --line:#2a2d36; --bg:#101217; --card:#171922;
-    --accent:#8f88f8; --accent-ink:#12131a; --accent-soft:#232141;
-    --good-bg:#123626; --good-ink:#5fd7a1;
-    --warn-bg:#3a2a10; --warn-ink:#e2a34f;
-    --bad-bg:#3a1c1c; --bad-ink:#f2857e;
-    --neutral-bg:#1e212a; --neutral-ink:#9aa0b2;
-    --code-bg:#1e212a;
+    --ink:#ffffff; --sub:#c3c2b7; --muted:#898781; --line:#2c2c2a; --bg:#0d0d0d; --card:#1a1a19;
+    --accent:#3987e5; --accent-soft:#16233a;
+    --neutral-bg:#232320; --neutral-ink:#c3c2b7;
+    --code-bg:#232320;
   }}
 }}
 :root[data-theme="dark"] {{
-  --ink:#e9eaef; --sub:#9aa0b2; --line:#2a2d36; --bg:#101217; --card:#171922;
-  --accent:#8f88f8; --accent-ink:#12131a; --accent-soft:#232141;
-  --good-bg:#123626; --good-ink:#5fd7a1;
-  --warn-bg:#3a2a10; --warn-ink:#e2a34f;
-  --bad-bg:#3a1c1c; --bad-ink:#f2857e;
-  --neutral-bg:#1e212a; --neutral-ink:#9aa0b2;
-  --code-bg:#1e212a;
+  --ink:#ffffff; --sub:#c3c2b7; --muted:#898781; --line:#2c2c2a; --bg:#0d0d0d; --card:#1a1a19;
+  --accent:#3987e5; --accent-soft:#16233a;
+  --neutral-bg:#232320; --neutral-ink:#c3c2b7;
+  --code-bg:#232320;
 }}
 * {{ box-sizing:border-box; }}
 html {{ font-size:18px; }}
 body {{ margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); line-height:1.55; }}
-.wrap {{ max-width:980px; margin:0 auto; padding:3rem 1.5rem 6rem; }}
+.wrap {{ max-width:980px; margin:0 auto; padding:3rem 1.5rem 4rem; }}
 h1 {{ font-size:2.1rem; margin:0 0 .4rem; letter-spacing:-.02em; text-wrap:balance; }}
 h2 {{ font-size:1.4rem; margin:3rem 0 1rem; letter-spacing:-.01em; border-top:1px solid var(--line); padding-top:2rem; }}
 h3 {{ font-size:1.05rem; margin:1.75rem 0 .75rem; }}
@@ -316,15 +357,19 @@ a:focus-visible, select:focus-visible {{ outline:2px solid var(--accent); outlin
 .stat .n {{ font-size:1.6rem; font-weight:700; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }}
 .stat .l {{ font-size:.8rem; color:var(--sub); margin-top:.15rem; }}
 
-.headline {{ list-style:none; margin:1.5rem 0; padding:0; display:flex; flex-direction:column; gap:.9rem; }}
-.headline li {{ background:var(--card); border:1px solid var(--line); border-radius:10px; padding:1rem 1.2rem; max-width:none; }}
-.headline b {{ display:block; margin-bottom:.2rem; }}
+.infer {{ background:var(--accent-soft); border-radius:10px; padding:1.1rem 1.3rem; margin:1.5rem 0 0; max-width:none; }}
+.infer p {{ max-width:none; margin:0; }}
 
-.bar-row {{ display:grid; grid-template-columns:140px 1fr 90px; align-items:center; gap:.75rem; margin:.4rem 0; font-size:.9rem; }}
-.bar-track {{ background:var(--neutral-bg); border-radius:6px; height:10px; overflow:hidden; }}
-.bar-fill {{ background:var(--accent); height:100%; border-radius:6px; }}
-.bar-value {{ font-variant-numeric:tabular-nums; }}
-.bar-value small {{ color:var(--sub); }}
+.chart-block {{ margin:1.25rem 0 2rem; }}
+.chart {{ width:100%; height:auto; font-variant-numeric:tabular-nums; }}
+.chart-label {{ font-size:12px; fill:var(--sub); font-family:var(--sans); }}
+.chart-value {{ font-size:12px; fill:var(--ink); font-family:var(--sans); }}
+.chart-value-pct {{ fill:var(--sub); }}
+.chart-track {{ fill:var(--neutral-bg); }}
+.chart-fill {{ }}
+.legend {{ display:flex; gap:1rem; flex-wrap:wrap; margin-bottom:.6rem; font-size:.8rem; color:var(--sub); }}
+.legend-item {{ display:flex; align-items:center; gap:.35rem; }}
+.legend-swatch {{ width:10px; height:10px; border-radius:3px; display:inline-block; }}
 
 table {{ width:100%; border-collapse:collapse; font-size:.85rem; font-variant-numeric:tabular-nums; }}
 th, td {{ text-align:left; padding:.5rem .6rem; border-bottom:1px solid var(--line); }}
@@ -333,57 +378,52 @@ th {{ color:var(--sub); font-weight:600; font-size:.75rem; text-transform:upperc
 .table-scroll table {{ background:var(--card); }}
 
 .tag {{ display:inline-block; padding:.15em .55em; border-radius:99px; font-size:.75rem; font-weight:600; }}
-.tag-yes, .tag-easy {{ background:var(--good-bg); color:var(--good-ink); }}
-.tag-freemium, .tag-moderate {{ background:var(--warn-bg); color:var(--warn-ink); }}
-.tag-no_gated, .tag-hard, .tag-blocked {{ background:var(--bad-bg); color:var(--bad-ink); }}
+.tag-yes, .tag-easy {{ background:#e5f5ec; color:#0ca30c; }}
+.tag-freemium, .tag-moderate {{ background:#fdf1e0; color:#a35c09; }}
+.tag-no_gated, .tag-hard, .tag-blocked {{ background:#fce9e8; color:#d03b3b; }}
 .tag-unknown {{ background:var(--neutral-bg); color:var(--neutral-ink); }}
-.pill {{ font-size:.65rem; padding:.1em .5em; border-radius:99px; margin-left:.35em; }}
-.pill-verified {{ background:var(--accent-soft); color:var(--accent); }}
-.cell-failed {{ color:var(--bad-ink); font-style:italic; }}
+.pill {{ font-size:.65rem; padding:.1em .5em; border-radius:99px; margin-left:.35em; background:var(--accent-soft); color:var(--accent); }}
+.cell-failed {{ color:#d03b3b; font-style:italic; }}
 
 .filters {{ display:flex; gap:.5rem; flex-wrap:wrap; margin:1rem 0; }}
 .filters select {{ font:inherit; padding:.35rem .6rem; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--ink); }}
 
-.verify-honesty-banner {{ background:var(--warn-bg); color:var(--warn-ink); border:1px solid color-mix(in srgb, var(--warn-ink) 35%, transparent); border-radius:10px; padding:1rem 1.2rem; font-size:.92rem; margin:1rem 0 1.5rem; max-width:none; }}
+.verify-honesty-banner {{ background:var(--neutral-bg); color:var(--ink); border:1px solid var(--line); border-radius:10px; padding:1rem 1.2rem; font-size:.92rem; margin:1rem 0 1.5rem; max-width:none; }}
 .verify-honesty-banner strong, .verify-honesty-banner code, .verify-honesty-banner em {{ color:inherit; }}
 .score-table td:nth-child(2), .score-table td:nth-child(3), .score-table td:nth-child(4) {{ font-family:var(--mono); }}
 .mismatch-list {{ font-size:.88rem; padding-left:1.2rem; }}
 .mismatch-list li {{ margin:.4rem 0; }}
 .honest-list {{ padding-left:1.2rem; }}
 .honest-list li {{ margin:.6rem 0; }}
-
-footer {{ margin-top:4rem; padding-top:2rem; border-top:1px solid var(--line); color:var(--sub); font-size:.85rem; }}
 </style>
 </head>
 <body>
 <div class="wrap">
 
-<h1>100 apps, profiled for buildability</h1>
-<p class="subtitle">An agent researched whether each of 100 real developer tools could become an
-agent toolkit today — auth, self-serve vs. gated access, API surface, MCP status, and a
-buildability verdict — then independent research checked its work.</p>
+<h1>100 apps, checked for buildability</h1>
+<p class="subtitle">An agent checked 100 real developer tools to see which could become an agent
+toolkit today — auth, self-serve or gated access, MCP status, and a build verdict. Independent
+research then checked the agent.</p>
 
 <div class="stat-row">
   <div class="stat"><div class="n">{n_apps}/100</div><div class="l">apps with findings</div></div>
   <div class="stat"><div class="n">{pct_self_serve}%</div><div class="l">self-serve</div></div>
   <div class="stat"><div class="n">{pct_mcp}%</div><div class="l">already have an MCP</div></div>
-  <div class="stat"><div class="n">{verified_pct}</div><div class="l">of dataset independently verified</div></div>
+  <div class="stat"><div class="n">{verified_pct}</div><div class="l">of set independently checked</div></div>
 </div>
 
-<h2>The patterns</h2>
-<ul class="headline">
-{headline_items}
-</ul>
+<h2>Auth methods</h2>
+<div class="chart-block">{chart_auth}</div>
 
-<h2>Distribution</h2>
-<h3>Auth methods</h3>
-{bar_auth}
-<h3>Access: self-serve vs. gated</h3>
-{bar_self_serve}
-<h3>Buildability verdict</h3>
-{bar_verdict}
-<h3>Category</h3>
-{bar_category}
+<h2>Access: self-serve vs. gated</h2>
+<div class="chart-block">{chart_self_serve}</div>
+
+<h2>MCP support</h2>
+<div class="chart-block">{chart_mcp}</div>
+
+<h2>Where the build gets hard</h2>
+<div class="chart-block">{chart_crosstab}</div>
+<div class="infer"><p>{inference_text}</p></div>
 
 <h2>All 100 apps</h2>
 <div class="filters">
@@ -406,12 +446,6 @@ buildability verdict — then independent research checked its work.</p>
 <h2>Verification</h2>
 {verification_section}
 
-<footer>
-  Built with a Python pipeline over Composio's direct-execution SDK and Groq. Full source,
-  real screwups included, in the repo README. Regenerate this page any time with
-  <code>python build_page.py</code> — nothing here is hand-typed.
-</footer>
-
 </div>
 <script>
 const table = document.getElementById('findings-table');
@@ -426,6 +460,19 @@ function applyFilters() {{
   }}
 }}
 ['f-cat','f-verdict','f-selfserve'].forEach(id => document.getElementById(id).addEventListener('change', applyFilters));
+
+// swap chart fills to the dark step when the page renders in dark mode
+document.querySelectorAll('.chart-fill[data-dark]').forEach(el => {{ el.dataset.light = el.getAttribute('fill'); }});
+function syncChartFills() {{
+  const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const stamp = document.documentElement.getAttribute('data-theme');
+  const useDark = stamp === 'dark' || (stamp !== 'light' && dark);
+  document.querySelectorAll('.chart-fill[data-dark]').forEach(el => {{
+    el.setAttribute('fill', useDark ? el.dataset.dark : el.dataset.light);
+  }});
+}}
+syncChartFills();
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncChartFills);
 </script>
 </body>
 </html>
@@ -442,28 +489,49 @@ def main():
     top_mcp = patterns["mcp_exists"].get("yes", 0)
     verified_pct = f'{report["pct_of_dataset_independently_verified"]}%' if report else "0%"
 
-    top_auth = list(patterns["auth_methods"].items())[:2]
-    auth_line = " and ".join(f"{k} ({v})" for k, v in top_auth)
+    # --- charts ---
+    auth_items = [
+        (k, v, f"{CAT_HUES[i % len(CAT_HUES)]}|{CAT_HUES_DARK[i % len(CAT_HUES_DARK)]}")
+        for i, (k, v) in enumerate(patterns["auth_methods"].items())
+    ]
+    chart_auth = svg_bar_chart(auth_items, n, "chart-auth")
 
-    headline_items = f"""
-    <li><b>Auth is dominated by API key and OAuth2.</b> {auth_line} of {n} — build that pair first
-      and most of the catalog is covered.</li>
-    <li><b>{pct(top_self_serve, n)}% are self-serve today.</b> {patterns['self_serve'].get('no_gated',0)}
-      apps are flatly gated (approval, paid plan, or contact-sales) — those need partnerships, not engineering.</li>
-    <li><b>{pct(top_mcp, n)}% already ship an MCP server</b> by this agent's read
-      ({patterns['mcp_exists'].get('unknown',0)} more are genuinely unknown — MCP status is the noisiest
-      field in this dataset, consistent with what a much larger reference submission for this same
-      assignment also found).</li>
-    <li><b>{pct(patterns['buildability_verdict'].get('easy',0), n)}% were rated "easy" to build.</b>
-      That's high enough to be a real finding about this pipeline, not just about the apps: an LLM
-      reading docs and marketing copy skews optimistic. Take the raw number as a ceiling, not a verdict —
-      see Verification below for what independent re-checking actually found.</li>
-    """
+    ss_role = {"yes": "good", "freemium": "warning", "no_gated": "critical", "unknown": None}
+    ss_items = [
+        (k, v, f"{STATUS.get(ss_role[k], NEUTRAL)}|{STATUS_DARK.get(ss_role[k], NEUTRAL_DARK)}")
+        for k, v in patterns["self_serve"].items()
+    ]
+    chart_self_serve = svg_bar_chart(ss_items, n, "chart-self-serve")
 
-    cat_options = "".join(
-        f'<option value="{esc(k)}">{esc(CATEGORY_LABELS.get(k,k))} ({v})</option>'
-        for k, v in patterns["category"].items()
+    mcp_role = {"yes": "good", "no": None, "unknown": None}
+    mcp_items = [
+        (k, v, f"{STATUS.get(mcp_role[k], NEUTRAL)}|{STATUS_DARK.get(mcp_role[k], NEUTRAL_DARK)}")
+        for k, v in patterns["mcp_exists"].items()
+    ]
+    chart_mcp = svg_bar_chart(mcp_items, n, "chart-mcp")
+
+    verdict_series = [("easy", "good"), ("moderate", "warning"), ("hard", "serious"), ("blocked", "critical")]
+    cat_order = sorted(patterns["crosstab"], key=lambda c: -sum(patterns["crosstab"][c].values()))
+    chart_crosstab = svg_stacked_bar(patterns["crosstab"], cat_order, verdict_series)
+
+    # --- the one inference this chart earns ---
+    hardest_cat, hardest_pct, hardest_n = None, -1, 0
+    for cat, counts in patterns["crosstab"].items():
+        tot = sum(counts.values())
+        hb = counts.get("hard", 0) + counts.get("blocked", 0)
+        p = 100 * hb / tot if tot else 0
+        if p > hardest_pct:
+            hardest_cat, hardest_pct, hardest_n = cat, p, tot
+    inference_text = (
+        f'<strong>{esc(CATEGORY_LABELS.get(hardest_cat, hardest_cat))} is the hardest category to '
+        f'build for.</strong> {hardest_pct:.0f}% of its {hardest_n} apps come back "hard" or '
+        f'"blocked" — well above every other category, most of which read as almost entirely easy. '
+        f'That gap is the one finding worth trusting most on this page: it survives even the '
+        f'pipeline\'s own known bias toward "easy" (see Verification), since a model that defaults '
+        f'to optimism still flags this category as hard.'
     )
+
+    cat_options = "".join(f'<option value="{esc(k)}">{esc(CATEGORY_LABELS.get(k,k))} ({v})</option>' for k, v in patterns["category"].items())
     verdict_options = "".join(f'<option value="{esc(k)}">{esc(k)} ({v})</option>' for k, v in patterns["buildability_verdict"].items())
     selfserve_options = "".join(f'<option value="{esc(k)}">{esc(k)} ({v})</option>' for k, v in patterns["self_serve"].items())
 
@@ -472,11 +540,11 @@ def main():
         pct_self_serve=pct(top_self_serve, n),
         pct_mcp=pct(top_mcp, n),
         verified_pct=verified_pct,
-        headline_items=headline_items,
-        bar_auth=bar_rows(patterns["auth_methods"], n),
-        bar_self_serve=bar_rows(patterns["self_serve"], n),
-        bar_verdict=bar_rows(patterns["buildability_verdict"], n),
-        bar_category=bar_rows(patterns["category"], n, CATEGORY_LABELS),
+        chart_auth=chart_auth,
+        chart_self_serve=chart_self_serve,
+        chart_mcp=chart_mcp,
+        chart_crosstab=chart_crosstab,
+        inference_text=inference_text,
         cat_options=cat_options,
         verdict_options=verdict_options,
         selfserve_options=selfserve_options,

@@ -6,40 +6,31 @@
 <title>100 Apps, Profiled</title>
 <style>
 :root {
-  --ink:#15171c; --sub:#5c6170; --line:#e2e4ea; --bg:#f9f9fb; --card:#ffffff;
-  --accent:#4338ca; --accent-ink:#ffffff; --accent-soft:#edecfd;
-  --good-bg:#e5f5ec; --good-ink:#177a4c;
-  --warn-bg:#fdf1e0; --warn-ink:#a35c09;
-  --bad-bg:#fce9e8; --bad-ink:#b23a35;
-  --neutral-bg:#eceef2; --neutral-ink:#5c6170;
-  --code-bg:#eef0f4;
+  --ink:#0b0b0b; --sub:#52514e; --muted:#898781; --line:#e1e0d9; --bg:#f9f9f7; --card:#fcfcfb;
+  --accent:#2a78d6; --accent-soft:#e8f0fb;
+  --neutral-bg:#eceae4; --neutral-ink:#52514e;
+  --code-bg:#eceae4;
   --mono: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
-  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+  --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --ink:#e9eaef; --sub:#9aa0b2; --line:#2a2d36; --bg:#101217; --card:#171922;
-    --accent:#8f88f8; --accent-ink:#12131a; --accent-soft:#232141;
-    --good-bg:#123626; --good-ink:#5fd7a1;
-    --warn-bg:#3a2a10; --warn-ink:#e2a34f;
-    --bad-bg:#3a1c1c; --bad-ink:#f2857e;
-    --neutral-bg:#1e212a; --neutral-ink:#9aa0b2;
-    --code-bg:#1e212a;
+    --ink:#ffffff; --sub:#c3c2b7; --muted:#898781; --line:#2c2c2a; --bg:#0d0d0d; --card:#1a1a19;
+    --accent:#3987e5; --accent-soft:#16233a;
+    --neutral-bg:#232320; --neutral-ink:#c3c2b7;
+    --code-bg:#232320;
   }
 }
 :root[data-theme="dark"] {
-  --ink:#e9eaef; --sub:#9aa0b2; --line:#2a2d36; --bg:#101217; --card:#171922;
-  --accent:#8f88f8; --accent-ink:#12131a; --accent-soft:#232141;
-  --good-bg:#123626; --good-ink:#5fd7a1;
-  --warn-bg:#3a2a10; --warn-ink:#e2a34f;
-  --bad-bg:#3a1c1c; --bad-ink:#f2857e;
-  --neutral-bg:#1e212a; --neutral-ink:#9aa0b2;
-  --code-bg:#1e212a;
+  --ink:#ffffff; --sub:#c3c2b7; --muted:#898781; --line:#2c2c2a; --bg:#0d0d0d; --card:#1a1a19;
+  --accent:#3987e5; --accent-soft:#16233a;
+  --neutral-bg:#232320; --neutral-ink:#c3c2b7;
+  --code-bg:#232320;
 }
 * { box-sizing:border-box; }
 html { font-size:18px; }
 body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); line-height:1.55; }
-.wrap { max-width:980px; margin:0 auto; padding:3rem 1.5rem 6rem; }
+.wrap { max-width:980px; margin:0 auto; padding:3rem 1.5rem 4rem; }
 h1 { font-size:2.1rem; margin:0 0 .4rem; letter-spacing:-.02em; text-wrap:balance; }
 h2 { font-size:1.4rem; margin:3rem 0 1rem; letter-spacing:-.01em; border-top:1px solid var(--line); padding-top:2rem; }
 h3 { font-size:1.05rem; margin:1.75rem 0 .75rem; }
@@ -55,15 +46,19 @@ a:focus-visible, select:focus-visible { outline:2px solid var(--accent); outline
 .stat .n { font-size:1.6rem; font-weight:700; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
 .stat .l { font-size:.8rem; color:var(--sub); margin-top:.15rem; }
 
-.headline { list-style:none; margin:1.5rem 0; padding:0; display:flex; flex-direction:column; gap:.9rem; }
-.headline li { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:1rem 1.2rem; max-width:none; }
-.headline b { display:block; margin-bottom:.2rem; }
+.infer { background:var(--accent-soft); border-radius:10px; padding:1.1rem 1.3rem; margin:1.5rem 0 0; max-width:none; }
+.infer p { max-width:none; margin:0; }
 
-.bar-row { display:grid; grid-template-columns:140px 1fr 90px; align-items:center; gap:.75rem; margin:.4rem 0; font-size:.9rem; }
-.bar-track { background:var(--neutral-bg); border-radius:6px; height:10px; overflow:hidden; }
-.bar-fill { background:var(--accent); height:100%; border-radius:6px; }
-.bar-value { font-variant-numeric:tabular-nums; }
-.bar-value small { color:var(--sub); }
+.chart-block { margin:1.25rem 0 2rem; }
+.chart { width:100%; height:auto; font-variant-numeric:tabular-nums; }
+.chart-label { font-size:12px; fill:var(--sub); font-family:var(--sans); }
+.chart-value { font-size:12px; fill:var(--ink); font-family:var(--sans); }
+.chart-value-pct { fill:var(--sub); }
+.chart-track { fill:var(--neutral-bg); }
+.chart-fill { }
+.legend { display:flex; gap:1rem; flex-wrap:wrap; margin-bottom:.6rem; font-size:.8rem; color:var(--sub); }
+.legend-item { display:flex; align-items:center; gap:.35rem; }
+.legend-swatch { width:10px; height:10px; border-radius:3px; display:inline-block; }
 
 table { width:100%; border-collapse:collapse; font-size:.85rem; font-variant-numeric:tabular-nums; }
 th, td { text-align:left; padding:.5rem .6rem; border-bottom:1px solid var(--line); }
@@ -72,180 +67,175 @@ th { color:var(--sub); font-weight:600; font-size:.75rem; text-transform:upperca
 .table-scroll table { background:var(--card); }
 
 .tag { display:inline-block; padding:.15em .55em; border-radius:99px; font-size:.75rem; font-weight:600; }
-.tag-yes, .tag-easy { background:var(--good-bg); color:var(--good-ink); }
-.tag-freemium, .tag-moderate { background:var(--warn-bg); color:var(--warn-ink); }
-.tag-no_gated, .tag-hard, .tag-blocked { background:var(--bad-bg); color:var(--bad-ink); }
+.tag-yes, .tag-easy { background:#e5f5ec; color:#0ca30c; }
+.tag-freemium, .tag-moderate { background:#fdf1e0; color:#a35c09; }
+.tag-no_gated, .tag-hard, .tag-blocked { background:#fce9e8; color:#d03b3b; }
 .tag-unknown { background:var(--neutral-bg); color:var(--neutral-ink); }
-.pill { font-size:.65rem; padding:.1em .5em; border-radius:99px; margin-left:.35em; }
-.pill-verified { background:var(--accent-soft); color:var(--accent); }
-.cell-failed { color:var(--bad-ink); font-style:italic; }
+.pill { font-size:.65rem; padding:.1em .5em; border-radius:99px; margin-left:.35em; background:var(--accent-soft); color:var(--accent); }
+.cell-failed { color:#d03b3b; font-style:italic; }
 
 .filters { display:flex; gap:.5rem; flex-wrap:wrap; margin:1rem 0; }
 .filters select { font:inherit; padding:.35rem .6rem; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--ink); }
 
-.verify-honesty-banner { background:var(--warn-bg); color:var(--warn-ink); border:1px solid color-mix(in srgb, var(--warn-ink) 35%, transparent); border-radius:10px; padding:1rem 1.2rem; font-size:.92rem; margin:1rem 0 1.5rem; max-width:none; }
+.verify-honesty-banner { background:var(--neutral-bg); color:var(--ink); border:1px solid var(--line); border-radius:10px; padding:1rem 1.2rem; font-size:.92rem; margin:1rem 0 1.5rem; max-width:none; }
 .verify-honesty-banner strong, .verify-honesty-banner code, .verify-honesty-banner em { color:inherit; }
 .score-table td:nth-child(2), .score-table td:nth-child(3), .score-table td:nth-child(4) { font-family:var(--mono); }
 .mismatch-list { font-size:.88rem; padding-left:1.2rem; }
 .mismatch-list li { margin:.4rem 0; }
 .honest-list { padding-left:1.2rem; }
 .honest-list li { margin:.6rem 0; }
-
-footer { margin-top:4rem; padding-top:2rem; border-top:1px solid var(--line); color:var(--sub); font-size:.85rem; }
 </style>
 </head>
 <body>
 <div class="wrap">
 
-<h1>100 apps, profiled for buildability</h1>
-<p class="subtitle">An agent researched whether each of 100 real developer tools could become an
-agent toolkit today — auth, self-serve vs. gated access, API surface, MCP status, and a
-buildability verdict — then independent research checked its work.</p>
+<h1>100 apps, checked for buildability</h1>
+<p class="subtitle">An agent checked 100 real developer tools to see which could become an agent
+toolkit today — auth, self-serve or gated access, MCP status, and a build verdict. Independent
+research then checked the agent.</p>
 
 <div class="stat-row">
   <div class="stat"><div class="n">100/100</div><div class="l">apps with findings</div></div>
   <div class="stat"><div class="n">63.0%</div><div class="l">self-serve</div></div>
   <div class="stat"><div class="n">33.0%</div><div class="l">already have an MCP</div></div>
-  <div class="stat"><div class="n">25.0%</div><div class="l">of dataset independently verified</div></div>
+  <div class="stat"><div class="n">25.0%</div><div class="l">of set independently checked</div></div>
 </div>
 
-<h2>The patterns</h2>
-<ul class="headline">
+<h2>Auth methods</h2>
+<div class="chart-block"><svg class="chart" id="chart-auth" viewBox="0 0 640 206" role="img" aria-label="chart-auth distribution">
+        <g transform="translate(0,0)">
+          <text x="140" y="18.0" text-anchor="end" class="chart-label">api_key</text>
+          <rect x="150" y="4" width="416" height="18" rx="4" class="chart-track"/>
+          <rect x="150" y="4" width="416.0" height="18" rx="4" fill="#2a78d6" data-dark="#3987e5" class="chart-fill"/>
+          <text x="576" y="18.0" class="chart-value">66 <tspan class="chart-value-pct">(66%)</tspan></text>
+        </g>
+        <g transform="translate(0,36)">
+          <text x="140" y="18.0" text-anchor="end" class="chart-label">oauth2</text>
+          <rect x="150" y="4" width="416" height="18" rx="4" class="chart-track"/>
+          <rect x="150" y="4" width="346.7" height="18" rx="4" fill="#eb6834" data-dark="#d95926" class="chart-fill"/>
+          <text x="576" y="18.0" class="chart-value">55 <tspan class="chart-value-pct">(55%)</tspan></text>
+        </g>
+        <g transform="translate(0,72)">
+          <text x="140" y="18.0" text-anchor="end" class="chart-label">basic_auth</text>
+          <rect x="150" y="4" width="416" height="18" rx="4" class="chart-track"/>
+          <rect x="150" y="4" width="69.3" height="18" rx="4" fill="#1baf7a" data-dark="#199e70" class="chart-fill"/>
+          <text x="576" y="18.0" class="chart-value">11 <tspan class="chart-value-pct">(11%)</tspan></text>
+        </g>
+        <g transform="translate(0,108)">
+          <text x="140" y="18.0" text-anchor="end" class="chart-label">jwt</text>
+          <rect x="150" y="4" width="416" height="18" rx="4" class="chart-track"/>
+          <rect x="150" y="4" width="37.8" height="18" rx="4" fill="#eda100" data-dark="#c98500" class="chart-fill"/>
+          <text x="576" y="18.0" class="chart-value">6 <tspan class="chart-value-pct">(6%)</tspan></text>
+        </g>
+        <g transform="translate(0,144)">
+          <text x="140" y="18.0" text-anchor="end" class="chart-label">unknown</text>
+          <rect x="150" y="4" width="416" height="18" rx="4" class="chart-track"/>
+          <rect x="150" y="4" width="18.9" height="18" rx="4" fill="#e87ba4" data-dark="#d55181" class="chart-fill"/>
+          <text x="576" y="18.0" class="chart-value">3 <tspan class="chart-value-pct">(3%)</tspan></text>
+        </g>
+        <g transform="translate(0,180)">
+          <text x="140" y="18.0" text-anchor="end" class="chart-label">none</text>
+          <rect x="150" y="4" width="416" height="18" rx="4" class="chart-track"/>
+          <rect x="150" y="4" width="6.3" height="18" rx="4" fill="#4a3aa7" data-dark="#9085e9" class="chart-fill"/>
+          <text x="576" y="18.0" class="chart-value">1 <tspan class="chart-value-pct">(1%)</tspan></text>
+        </g></svg></div>
 
-    <li><b>Auth is dominated by API key and OAuth2.</b> api_key (66) and oauth2 (55) of 100 — build that pair first
-      and most of the catalog is covered.</li>
-    <li><b>63.0% are self-serve today.</b> 13
-      apps are flatly gated (approval, paid plan, or contact-sales) — those need partnerships, not engineering.</li>
-    <li><b>33.0% already ship an MCP server</b> by this agent's read
-      (30 more are genuinely unknown — MCP status is the noisiest
-      field in this dataset, consistent with what a much larger reference submission for this same
-      assignment also found).</li>
-    <li><b>82.0% were rated "easy" to build.</b>
-      That's high enough to be a real finding about this pipeline, not just about the apps: an LLM
-      reading docs and marketing copy skews optimistic. Take the raw number as a ceiling, not a verdict —
-      see Verification below for what independent re-checking actually found.</li>
-    
-</ul>
+<h2>Access: self-serve vs. gated</h2>
+<div class="chart-block"><svg class="chart" id="chart-self-serve" viewBox="0 0 640 134" role="img" aria-label="chart-self-serve distribution">
+        <g transform="translate(0,0)">
+          <text x="140" y="18.0" text-anchor="end" class="chart-label">yes</text>
+          <rect x="150" y="4" width="416" height="18" rx="4" class="chart-track"/>
+          <rect x="150" y="4" width="416.0" height="18" rx="4" fill="#0ca30c" data-dark="#0ca30c" class="chart-fill"/>
+          <text x="576" y="18.0" class="chart-value">63 <tspan class="chart-value-pct">(63%)</tspan></text>
+        </g>
+        <g transform="translate(0,36)">
+          <text x="140" y="18.0" text-anchor="end" class="chart-label">freemium</text>
+          <rect x="150" y="4" width="416" height="18" rx="4" class="chart-track"/>
+          <rect x="150" y="4" width="132.1" height="18" rx="4" fill="#fab219" data-dark="#fab219" class="chart-fill"/>
+          <text x="576" y="18.0" class="chart-value">20 <tspan class="chart-value-pct">(20%)</tspan></text>
+        </g>
+        <g transform="translate(0,72)">
+          <text x="140" y="18.0" text-anchor="end" class="chart-label">no_gated</text>
+          <rect x="150" y="4" width="416" height="18" rx="4" class="chart-track"/>
+          <rect x="150" y="4" width="85.8" height="18" rx="4" fill="#d03b3b" data-dark="#e66767" class="chart-fill"/>
+          <text x="576" y="18.0" class="chart-value">13 <tspan class="chart-value-pct">(13%)</tspan></text>
+        </g>
+        <g transform="translate(0,108)">
+          <text x="140" y="18.0" text-anchor="end" class="chart-label">unknown</text>
+          <rect x="150" y="4" width="416" height="18" rx="4" class="chart-track"/>
+          <rect x="150" y="4" width="26.4" height="18" rx="4" fill="#9a988f" data-dark="#6b6a63" class="chart-fill"/>
+          <text x="576" y="18.0" class="chart-value">4 <tspan class="chart-value-pct">(4%)</tspan></text>
+        </g></svg></div>
 
-<h2>Distribution</h2>
-<h3>Auth methods</h3>
+<h2>MCP support</h2>
+<div class="chart-block"><svg class="chart" id="chart-mcp" viewBox="0 0 640 98" role="img" aria-label="chart-mcp distribution">
+        <g transform="translate(0,0)">
+          <text x="140" y="18.0" text-anchor="end" class="chart-label">no</text>
+          <rect x="150" y="4" width="416" height="18" rx="4" class="chart-track"/>
+          <rect x="150" y="4" width="416.0" height="18" rx="4" fill="#9a988f" data-dark="#6b6a63" class="chart-fill"/>
+          <text x="576" y="18.0" class="chart-value">37 <tspan class="chart-value-pct">(37%)</tspan></text>
+        </g>
+        <g transform="translate(0,36)">
+          <text x="140" y="18.0" text-anchor="end" class="chart-label">yes</text>
+          <rect x="150" y="4" width="416" height="18" rx="4" class="chart-track"/>
+          <rect x="150" y="4" width="371.0" height="18" rx="4" fill="#0ca30c" data-dark="#0ca30c" class="chart-fill"/>
+          <text x="576" y="18.0" class="chart-value">33 <tspan class="chart-value-pct">(33%)</tspan></text>
+        </g>
+        <g transform="translate(0,72)">
+          <text x="140" y="18.0" text-anchor="end" class="chart-label">unknown</text>
+          <rect x="150" y="4" width="416" height="18" rx="4" class="chart-track"/>
+          <rect x="150" y="4" width="337.3" height="18" rx="4" fill="#9a988f" data-dark="#6b6a63" class="chart-fill"/>
+          <text x="576" y="18.0" class="chart-value">30 <tspan class="chart-value-pct">(30%)</tspan></text>
+        </g></svg></div>
 
-        <div class="bar-row">
-          <span class="bar-label">api_key</span>
-          <div class="bar-track"><div class="bar-fill" style="width:66.0%"></div></div>
-          <span class="bar-value">66 <small>(66.0%)</small></span>
-        </div>
-        <div class="bar-row">
-          <span class="bar-label">oauth2</span>
-          <div class="bar-track"><div class="bar-fill" style="width:55.0%"></div></div>
-          <span class="bar-value">55 <small>(55.0%)</small></span>
-        </div>
-        <div class="bar-row">
-          <span class="bar-label">basic_auth</span>
-          <div class="bar-track"><div class="bar-fill" style="width:11.0%"></div></div>
-          <span class="bar-value">11 <small>(11.0%)</small></span>
-        </div>
-        <div class="bar-row">
-          <span class="bar-label">jwt</span>
-          <div class="bar-track"><div class="bar-fill" style="width:6.0%"></div></div>
-          <span class="bar-value">6 <small>(6.0%)</small></span>
-        </div>
-        <div class="bar-row">
-          <span class="bar-label">unknown</span>
-          <div class="bar-track"><div class="bar-fill" style="width:3.0%"></div></div>
-          <span class="bar-value">3 <small>(3.0%)</small></span>
-        </div>
-        <div class="bar-row">
-          <span class="bar-label">none</span>
-          <div class="bar-track"><div class="bar-fill" style="width:1.0%"></div></div>
-          <span class="bar-value">1 <small>(1.0%)</small></span>
-        </div>
-<h3>Access: self-serve vs. gated</h3>
-
-        <div class="bar-row">
-          <span class="bar-label">yes</span>
-          <div class="bar-track"><div class="bar-fill" style="width:63.0%"></div></div>
-          <span class="bar-value">63 <small>(63.0%)</small></span>
-        </div>
-        <div class="bar-row">
-          <span class="bar-label">freemium</span>
-          <div class="bar-track"><div class="bar-fill" style="width:20.0%"></div></div>
-          <span class="bar-value">20 <small>(20.0%)</small></span>
-        </div>
-        <div class="bar-row">
-          <span class="bar-label">no_gated</span>
-          <div class="bar-track"><div class="bar-fill" style="width:13.0%"></div></div>
-          <span class="bar-value">13 <small>(13.0%)</small></span>
-        </div>
-        <div class="bar-row">
-          <span class="bar-label">unknown</span>
-          <div class="bar-track"><div class="bar-fill" style="width:4.0%"></div></div>
-          <span class="bar-value">4 <small>(4.0%)</small></span>
-        </div>
-<h3>Buildability verdict</h3>
-
-        <div class="bar-row">
-          <span class="bar-label">easy</span>
-          <div class="bar-track"><div class="bar-fill" style="width:82.0%"></div></div>
-          <span class="bar-value">82 <small>(82.0%)</small></span>
-        </div>
-        <div class="bar-row">
-          <span class="bar-label">moderate</span>
-          <div class="bar-track"><div class="bar-fill" style="width:13.0%"></div></div>
-          <span class="bar-value">13 <small>(13.0%)</small></span>
-        </div>
-        <div class="bar-row">
-          <span class="bar-label">hard</span>
-          <div class="bar-track"><div class="bar-fill" style="width:5.0%"></div></div>
-          <span class="bar-value">5 <small>(5.0%)</small></span>
-        </div>
-<h3>Category</h3>
-
-        <div class="bar-row">
-          <span class="bar-label">CRM</span>
-          <div class="bar-track"><div class="bar-fill" style="width:19.0%"></div></div>
-          <span class="bar-value">19 <small>(19.0%)</small></span>
-        </div>
-        <div class="bar-row">
-          <span class="bar-label">Communication</span>
-          <div class="bar-track"><div class="bar-fill" style="width:15.0%"></div></div>
-          <span class="bar-value">15 <small>(15.0%)</small></span>
-        </div>
-        <div class="bar-row">
-          <span class="bar-label">Data/SEO</span>
-          <div class="bar-track"><div class="bar-fill" style="width:15.0%"></div></div>
-          <span class="bar-value">15 <small>(15.0%)</small></span>
-        </div>
-        <div class="bar-row">
-          <span class="bar-label">Productivity</span>
-          <div class="bar-track"><div class="bar-fill" style="width:13.0%"></div></div>
-          <span class="bar-value">13 <small>(13.0%)</small></span>
-        </div>
-        <div class="bar-row">
-          <span class="bar-label">Dev/Infra</span>
-          <div class="bar-track"><div class="bar-fill" style="width:10.0%"></div></div>
-          <span class="bar-value">10 <small>(10.0%)</small></span>
-        </div>
-        <div class="bar-row">
-          <span class="bar-label">Ecommerce</span>
-          <div class="bar-track"><div class="bar-fill" style="width:9.0%"></div></div>
-          <span class="bar-value">9 <small>(9.0%)</small></span>
-        </div>
-        <div class="bar-row">
-          <span class="bar-label">Finance</span>
-          <div class="bar-track"><div class="bar-fill" style="width:9.0%"></div></div>
-          <span class="bar-value">9 <small>(9.0%)</small></span>
-        </div>
-        <div class="bar-row">
-          <span class="bar-label">Other</span>
-          <div class="bar-track"><div class="bar-fill" style="width:5.0%"></div></div>
-          <span class="bar-value">5 <small>(5.0%)</small></span>
-        </div>
-        <div class="bar-row">
-          <span class="bar-label">AI/Research</span>
-          <div class="bar-track"><div class="bar-fill" style="width:5.0%"></div></div>
-          <span class="bar-value">5 <small>(5.0%)</small></span>
-        </div>
+<h2>Where the build gets hard</h2>
+<div class="chart-block"><div class="legend"><span class="legend-item"><span class="legend-swatch" style="background:#0ca30c"></span>easy</span><span class="legend-item"><span class="legend-swatch" style="background:#fab219"></span>moderate</span><span class="legend-item"><span class="legend-swatch" style="background:#ec835a"></span>hard</span><span class="legend-item"><span class="legend-swatch" style="background:#d03b3b"></span>blocked</span></div><svg class="chart" viewBox="0 0 640 312" role="img" aria-label="buildability by category">
+        <g transform="translate(0,0)">
+          <text x="120" y="17.0" text-anchor="end" class="chart-label">CRM</text>
+          <rect x="130.0" y="2" width="411.6" height="20" rx="3" fill="#0ca30c" data-dark="#0ca30c"><title>CRM: 17 easy</title></rect><rect x="543.6" y="2" width="46.4" height="20" rx="3" fill="#fab219" data-dark="#fab219"><title>CRM: 2 moderate</title></rect>
+          <text x="600" y="17.0" class="chart-value">n=19</text>
+        </g>
+        <g transform="translate(0,36)">
+          <text x="120" y="17.0" text-anchor="end" class="chart-label">Communication</text>
+          <rect x="130.0" y="2" width="363.2" height="20" rx="3" fill="#0ca30c" data-dark="#0ca30c"><title>Communication: 15 easy</title></rect>
+          <text x="600" y="17.0" class="chart-value">n=15</text>
+        </g>
+        <g transform="translate(0,72)">
+          <text x="120" y="17.0" text-anchor="end" class="chart-label">Data/SEO</text>
+          <rect x="130.0" y="2" width="266.3" height="20" rx="3" fill="#0ca30c" data-dark="#0ca30c"><title>Data/SEO: 11 easy</title></rect><rect x="398.3" y="2" width="46.4" height="20" rx="3" fill="#fab219" data-dark="#fab219"><title>Data/SEO: 2 moderate</title></rect><rect x="446.7" y="2" width="46.4" height="20" rx="3" fill="#ec835a" data-dark="#ec835a"><title>Data/SEO: 2 hard</title></rect>
+          <text x="600" y="17.0" class="chart-value">n=15</text>
+        </g>
+        <g transform="translate(0,108)">
+          <text x="120" y="17.0" text-anchor="end" class="chart-label">Productivity</text>
+          <rect x="130.0" y="2" width="290.5" height="20" rx="3" fill="#0ca30c" data-dark="#0ca30c"><title>Productivity: 12 easy</title></rect><rect x="422.5" y="2" width="22.2" height="20" rx="3" fill="#fab219" data-dark="#fab219"><title>Productivity: 1 moderate</title></rect>
+          <text x="600" y="17.0" class="chart-value">n=13</text>
+        </g>
+        <g transform="translate(0,144)">
+          <text x="120" y="17.0" text-anchor="end" class="chart-label">Dev/Infra</text>
+          <rect x="130.0" y="2" width="193.7" height="20" rx="3" fill="#0ca30c" data-dark="#0ca30c"><title>Dev/Infra: 8 easy</title></rect><rect x="325.7" y="2" width="22.2" height="20" rx="3" fill="#fab219" data-dark="#fab219"><title>Dev/Infra: 1 moderate</title></rect><rect x="349.9" y="2" width="22.2" height="20" rx="3" fill="#ec835a" data-dark="#ec835a"><title>Dev/Infra: 1 hard</title></rect>
+          <text x="600" y="17.0" class="chart-value">n=10</text>
+        </g>
+        <g transform="translate(0,180)">
+          <text x="120" y="17.0" text-anchor="end" class="chart-label">Ecommerce</text>
+          <rect x="130.0" y="2" width="145.3" height="20" rx="3" fill="#0ca30c" data-dark="#0ca30c"><title>Ecommerce: 6 easy</title></rect><rect x="277.3" y="2" width="70.6" height="20" rx="3" fill="#fab219" data-dark="#fab219"><title>Ecommerce: 3 moderate</title></rect>
+          <text x="600" y="17.0" class="chart-value">n=9</text>
+        </g>
+        <g transform="translate(0,216)">
+          <text x="120" y="17.0" text-anchor="end" class="chart-label">Finance</text>
+          <rect x="130.0" y="2" width="193.7" height="20" rx="3" fill="#0ca30c" data-dark="#0ca30c"><title>Finance: 8 easy</title></rect><rect x="325.7" y="2" width="22.2" height="20" rx="3" fill="#fab219" data-dark="#fab219"><title>Finance: 1 moderate</title></rect>
+          <text x="600" y="17.0" class="chart-value">n=9</text>
+        </g>
+        <g transform="translate(0,252)">
+          <text x="120" y="17.0" text-anchor="end" class="chart-label">Other</text>
+          <rect x="130.0" y="2" width="72.6" height="20" rx="3" fill="#0ca30c" data-dark="#0ca30c"><title>Other: 3 easy</title></rect><rect x="204.6" y="2" width="46.4" height="20" rx="3" fill="#fab219" data-dark="#fab219"><title>Other: 2 moderate</title></rect>
+          <text x="600" y="17.0" class="chart-value">n=5</text>
+        </g>
+        <g transform="translate(0,288)">
+          <text x="120" y="17.0" text-anchor="end" class="chart-label">AI/Research</text>
+          <rect x="130.0" y="2" width="48.4" height="20" rx="3" fill="#0ca30c" data-dark="#0ca30c"><title>AI/Research: 2 easy</title></rect><rect x="180.4" y="2" width="22.2" height="20" rx="3" fill="#fab219" data-dark="#fab219"><title>AI/Research: 1 moderate</title></rect><rect x="204.6" y="2" width="46.4" height="20" rx="3" fill="#ec835a" data-dark="#ec835a"><title>AI/Research: 2 hard</title></rect>
+          <text x="600" y="17.0" class="chart-value">n=5</text>
+        </g></svg></div>
+<div class="infer"><p><strong>AI/Research is the hardest category to build for.</strong> 40% of its 5 apps come back "hard" or "blocked" — well above every other category, most of which read as almost entirely easy. That gap is the one finding worth trusting most on this page: it survives even the pipeline's own known bias toward "easy" (see Verification), since a model that defaults to optimism still flags this category as hard.</p></div>
 
 <h2>All 100 apps</h2>
 <div class="filters">
@@ -1264,48 +1254,41 @@ buildability verdict — then independent research checked its work.</p>
 
 <h2>The agent</h2>
 
-    <p>The agent does not use Composio "sessions" or agentic tool-calling — it calls Composio's
-    <em>direct execution</em> interface (<code>composio.tools.execute()</code>) itself in plain
-    Python, then hands the gathered evidence to an LLM purely for structured extraction. Composio
-    has no native Groq provider adapter, and Composio's own docs describe direct execution as the
-    fit for "deterministic workflows and scripts" — which a 100-item structured-extraction batch
-    job is. Every search query and fetched URL is logged per app, not buried in a tool-call trace.</p>
+    <p>The agent does not use Composio's agentic sessions. It calls Composio's direct-execution
+    interface (<code>composio.tools.execute()</code>) itself, in plain Python, then hands the result
+    to an LLM to extract structure. Composio has no Groq adapter, and its own docs say direct
+    execution fits scripts like this one. Every search and every fetched URL is logged per app.</p>
 
-    <p>Two no-auth Composio toolkits cover the whole pipeline — <code>COMPOSIO_SEARCH</code> (web
-    search + URL-to-markdown fetch) and <code>BROWSER_TOOL</code> (AI-driven cloud browser) — so no
-    third-party account needed connecting. <code>composio_toolkit_exists</code> is checked against
-    Composio's real toolkit catalog via the API, not guessed by the LLM from marketing text.</p>
+    <p>Two toolkits need no account: <code>COMPOSIO_SEARCH</code> (web search, URL fetch) and
+    <code>BROWSER_TOOL</code> (a cloud browser). <code>composio_toolkit_exists</code> is checked
+    against Composio's real catalog through its API — not guessed by the LLM from marketing text.</p>
 
-    <h3>Where this actually broke, live, not hypothetically</h3>
+    <h3>What broke, live</h3>
     <ul class="honest-list">
-      <li><strong>The installed Composio SDK was the legacy package</strong> (<code>composio-core</code> 0.7.21,
-        a completely different API surface than current docs describe) — caught by inspecting the
-        real client object, not by trusting a version pin.</li>
-      <li><strong>The Groq account has no Llama 3.x models at all</strong> right now — confirmed live via
-        <code>client.models.list()</code>, not assumed from memory. Switched to <code>openai/gpt-oss-120b</code>.</li>
-      <li><strong>8,000 tokens/minute AND 200,000 tokens/day, both per-model</strong> on the free tier — a
-        single extraction call alone came close to the per-minute cap. A <code>reasoning_effort="low"</code>
-        setting cut reasoning-token overhead ~80%, and a model-fallback chain
-        (<code>gpt-oss-120b → qwen3.6-27b → gpt-oss-20b</code>) was required to finish all 100 apps in one
-        day — confirmed live that the daily cap is per-model, since gpt-oss-120b's exhaustion at 47
-        apps was followed immediately by 50 more successful calls on qwen.</li>
-      <li><strong><code>BROWSER_TOOL</code> is disabled on this account</strong> (live 403, "temporarily disabled
-        by the administrator") — the planned browser-use verification loop could not run. Documented
-        as a real limitation instead of silently dropped or faked.</li>
-      <li><strong>Groq's own JSON-mode validator occasionally rejects well-formed JSON</strong>
-        (<code>json_validate_failed</code>, HTTP 400) — reproduced once, succeeded on an identical
-        retry. Handled with a short retry, not a prompt change (it wasn't a prompt problem).</li>
+      <li><strong>The installed SDK was the old package</strong> — a different API than the current
+        docs describe. Found by inspecting the real client, not by trusting the version pin.</li>
+      <li><strong>The Groq account had no Llama 3.x models.</strong> Confirmed live with
+        <code>client.models.list()</code>. Switched to <code>gpt-oss-120b</code>.</li>
+      <li><strong>Both an 8,000-token-per-minute and a 200,000-token-per-day cap, per model.</strong>
+        One extraction call alone neared the per-minute limit. Cutting reasoning effort to "low" cut
+        that cost about 80%. Finishing all 100 apps in a day still needed a fallback chain —
+        <code>gpt-oss-120b → qwen3.6-27b → gpt-oss-20b</code> — and confirmed live that the cap is
+        per model: <code>gpt-oss-120b</code> ran dry at 47 apps, and 50 more then succeeded on qwen.</li>
+      <li><strong><code>BROWSER_TOOL</code> is off on this account</strong> (a live 403: "temporarily
+        disabled by the administrator"). The planned browser-use check could not run. Said plainly here
+        instead of faked.</li>
+      <li><strong>Groq's own JSON checker sometimes rejects valid JSON.</strong> Hit once, fixed by an
+        immediate retry, not a prompt change — the output was already correct.</li>
     </ul>
 
     <h3>Where a human was needed</h3>
     <ul class="honest-list">
-      <li>Deciding the sampling strategy and what counts as a "core" field worth scoring.</li>
-      <li>Building ground truth — independent researchers (see Verification) read real docs; nothing
-        here was purely the same model checking itself.</li>
-      <li>Reading every mismatch in the table below and judging whether the pipeline or the ground
-        truth was actually right, rather than trusting either blindly.</li>
-      <li>Deciding the daily token budget was a real constraint worth designing around, rather than
-        just re-running until it happened to work.</li>
+      <li>Setting the sample and choosing which fields count as core.</li>
+      <li>Building ground truth — independent researchers read real docs; nothing here just checked
+        itself.</li>
+      <li>Reading every miss and judging, case by case, whether the pipeline or the ground truth was
+        right.</li>
+      <li>Treating the daily token cap as a real limit to design around, not a wall to push past.</li>
     </ul>
     
 
@@ -1313,51 +1296,33 @@ buildability verdict — then independent research checked its work.</p>
 
     <div class="verify-honesty-banner">
       Only <strong>25 of 100</strong> apps
-      (25.0%) were independently re-researched.
-      The other 75 rows carry Pass 1's own
-      confidence score and no independent check — treat them as Pass-1 quality, not verified.
-      This is stated plainly here, not just in a footnote, because a headline accuracy number that
-      only applies to a small verified slice is easy to misread as covering the whole dataset.
+      (25.0%) were checked against real, independent
+      research. The other 75 rows still carry
+      Pass 1's own guess. Read them as unverified, not as 88% accurate or anything close.
     </div>
 
-    <h3>Per-field accuracy vs. hand-verified ground truth (n=25)</h3>
+    <h3>Accuracy vs. hand-checked truth (n=25)</h3>
     <table class="score-table">
-      <thead><tr><th>Field</th><th>Pass 1</th><th>Pass 1 + targeted Pass 2</th><th>Δ</th></tr></thead>
-      <tbody>
-        <tr><td>auth_methods</td><td>84.0%</td><td>84.0%</td><td>+0.0</td></tr>
-        <tr><td>self_serve</td><td>64.0%</td><td>48.0%</td><td>-16.0</td></tr>
-        <tr><td>mcp_exists</td><td>32.0%</td><td>24.0%</td><td>-8.0</td></tr>
-        <tr><td>buildability_verdict</td><td>60.0%</td><td>52.0%</td><td>-8.0</td></tr>
-        <tr><td>category</td><td>68.0%</td><td>76.0%</td><td>+8.0</td></tr></tbody>
+      <thead><tr><th>Field</th><th>Pass 1</th><th>Pass 1 + Pass 2</th><th>Change</th></tr></thead>
+      <tbody><tr><td>auth_methods</td><td>84.0%</td><td>84.0%</td><td>+0.0</td></tr><tr><td>self_serve</td><td>64.0%</td><td>48.0%</td><td>-16.0</td></tr><tr><td>mcp_exists</td><td>32.0%</td><td>24.0%</td><td>-8.0</td></tr><tr><td>buildability_verdict</td><td>60.0%</td><td>52.0%</td><td>-8.0</td></tr><tr><td>category</td><td>68.0%</td><td>76.0%</td><td>+8.0</td></tr></tbody>
     </table>
-    <p><strong>Overall (Pass 1 alone): 61.6%</strong></p>
+    <p><strong>Pass 1 overall: 61.6%</strong></p>
     
-        <p><strong>After targeted Pass 2</strong> (re-researched the 24 flagged apps
-        with a skeptical, tightened prompt naming the specific failure mode): overall accuracy on
-        those apps <strong>fell from 61.6% to 56.8%</strong>.
-        Reported plainly even though it isn't the direction a case study "should" show.</p>
+        <p>Pass 2 re-checked the 24 flagged apps with a skeptical prompt.
+        Accuracy on those apps <strong>fell from 61.6% to 56.8%</strong>.
+        We report this even though it is not the result we hoped for.</p>
         <div class="verify-honesty-banner">
-        <strong>Why it likely got worse, honestly:</strong> two things changed between passes at once,
-        not just the prompt. By the time Pass 2 ran, both stronger models
-        (<code>gpt-oss-120b</code>, <code>qwen3.6-27b</code>) had hit their real daily token caps
-        (see "The agent" below) — Pass 2 had to run on <code>gpt-oss-20b</code>, the weakest model in
-        the fallback chain, which is a confound this build cannot cleanly separate from the effect of
-        the skeptical prompt itself. What the numbers <em>do</em> show cleanly: <code>mcp_exists</code>
-        got worse under the skeptical prompt specifically (missed several officially-documented MCP
-        servers, defaulting to "no"), which matches a much larger reference submission for this exact
-        assignment finding the identical pattern — a skeptical re-pass trades false optimism for false
-        pessimism rather than fixing it. A blind second pass is not, on its own, a verification
-        strategy; the ground-truth cross-check is what actually caught the errors on this page.</div>
+        <strong>Why it likely got worse.</strong> Two things changed at once, not one. By Pass 2, the
+        two stronger models had used up their daily token budget, so Pass 2 ran on
+        <code>gpt-oss-20b</code>, the weakest model in the chain. We cannot cleanly separate that from
+        the effect of the skeptical prompt. One thing is clear either way:
+        <code>mcp_exists</code> got worse under the skeptical prompt — it missed real, documented MCP
+        servers and defaulted to "no". A larger reference project on this same brief found the same
+        pattern. A skeptical second pass is not, by itself, verification.</div>
 
-    <h3>Every mismatch, shown in full</h3>
+    <h3>Every miss, in full</h3>
     <ul class="mismatch-list"><li><strong>Attio</strong> — mcp_exists: said “unknown”, truth “yes”</li><li><strong>Twenty</strong> — mcp_exists: said “no”, truth “yes”</li><li><strong>Front</strong> — mcp_exists: said “unknown”, truth “yes”</li><li><strong>Pylon</strong> — self_serve: said “unknown”, truth “no_gated”, mcp_exists: said “unknown”, truth “yes”, buildability_verdict: said “easy”, truth “hard”, category: said “crm”, truth “communication”</li><li><strong>Plain</strong> — mcp_exists: said “no”, truth “yes”, category: said “crm”, truth “communication”</li><li><strong>Gorgias</strong> — mcp_exists: said “unknown”, truth “yes”, category: said “crm”, truth “communication”</li><li><strong>Zoho Cliq</strong> — mcp_exists: said “unknown”, truth “yes”, buildability_verdict: said “easy”, truth “moderate”</li><li><strong>Lark (Larksuite)</strong> — mcp_exists: said “unknown”, truth “yes”, category: said “communication”, truth “productivity”</li><li><strong>GoHighLevel</strong> — mcp_exists: said “no”, truth “yes”, buildability_verdict: said “easy”, truth “moderate”</li><li><strong>Pinterest</strong> — mcp_exists: said “no”, truth “yes”, category: said “other”, truth “communication”</li><li><strong>Threads (Meta)</strong> — self_serve: said “yes”, truth “no_gated”, mcp_exists: said “no”, truth “yes”, buildability_verdict: said “easy”, truth “hard”</li><li><strong>Shopify</strong> — mcp_exists: said “unknown”, truth “yes”</li><li><strong>Magento (Adobe Commerce)</strong> — self_serve: said “no_gated”, truth “freemium”, mcp_exists: said “no”, truth “yes”</li><li><strong>fanbasis</strong> — auth_methods: said “[&#x27;api_key&#x27;]”, truth “[&#x27;unknown&#x27;]”, self_serve: said “yes”, truth “unknown”, mcp_exists: said “no”, truth “unknown”, buildability_verdict: said “easy”, truth “hard”, category: said “ecommerce”, truth “finance”</li><li><strong>SE Ranking</strong> — mcp_exists: said “no”, truth “yes”</li><li><strong>Waterfall.io</strong> — self_serve: said “no_gated”, truth “unknown”, buildability_verdict: said “moderate”, truth “hard”</li><li><strong>Vercel</strong> — mcp_exists: said “unknown”, truth “yes”</li><li><strong>Snowflake</strong> — buildability_verdict: said “easy”, truth “moderate”</li><li><strong>Notion</strong> — self_serve: said “freemium”, truth “yes”</li><li><strong>Harvest</strong> — self_serve: said “yes”, truth “freemium”</li><li><strong>Plaid</strong> — buildability_verdict: said “easy”, truth “moderate”</li><li><strong>Paygent Connect</strong> — auth_methods: said “[&#x27;api_key&#x27;]”, truth “[&#x27;unknown&#x27;]”, self_serve: said “yes”, truth “unknown”, buildability_verdict: said “easy”, truth “blocked”, category: said “ai”, truth “finance”</li><li><strong>PitchBook</strong> — auth_methods: said “[&#x27;unknown&#x27;]”, truth “[&#x27;api_key&#x27;]”, mcp_exists: said “no”, truth “yes”, category: said “data”, truth “finance”</li><li><strong>NotebookLM</strong> — auth_methods: said “[&#x27;none&#x27;]”, truth “[&#x27;oauth2&#x27;]”, self_serve: said “unknown”, truth “no_gated”, buildability_verdict: said “hard”, truth “blocked”</li></ul>
     
-
-<footer>
-  Built with a Python pipeline over Composio's direct-execution SDK and Groq. Full source,
-  real screwups included, in the repo README. Regenerate this page any time with
-  <code>python build_page.py</code>
-</footer>
 
 </div>
 <script>
@@ -1373,6 +1338,19 @@ function applyFilters() {
   }
 }
 ['f-cat','f-verdict','f-selfserve'].forEach(id => document.getElementById(id).addEventListener('change', applyFilters));
+
+// swap chart fills to the dark step when the page renders in dark mode
+document.querySelectorAll('.chart-fill[data-dark]').forEach(el => { el.dataset.light = el.getAttribute('fill'); });
+function syncChartFills() {
+  const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const stamp = document.documentElement.getAttribute('data-theme');
+  const useDark = stamp === 'dark' || (stamp !== 'light' && dark);
+  document.querySelectorAll('.chart-fill[data-dark]').forEach(el => {
+    el.setAttribute('fill', useDark ? el.dataset.dark : el.dataset.light);
+  });
+}
+syncChartFills();
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncChartFills);
 </script>
 </body>
 </html>
